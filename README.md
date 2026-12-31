@@ -68,3 +68,6 @@ python scripts/specimen.py
 
 ### ۷ · جست‌وجو در منابع
 [۳۰ مرجع فنی و آموزشی وب](data/resources.csv) و ۱۸ کانال به ۱۰ زبان در مجموع. با `python3 scripts/catalog.py` بانک را بسازید و مثلاً با `python3 scripts/find.py --topic subtitle` هفت منبع زیرنویس را بیابید. [راهنمای فیلترها و برنامهٔ آزمایش بعدی](docs/discovery.md).
+
+### ۸ · الهام از حروف‌نگاری سفارشی
+[۱۰ مرجع بصری](data/lettering.csv) شامل شش جلد فارسی، سه عنوان عربی و یک برد Pinterest. [روش تشخیص منشأ و وضعیت انتشار فونت](docs/lettering.md). جست‌وجو با `python3 scripts/find.py --topic lettering` پس از بازسازی بانک انجام می‌شود.

@@ -11,7 +11,8 @@ class DiscoveryTest(unittest.TestCase):
     def setUpClass(cls):
         subprocess.run([sys.executable, 'scripts/catalog.py'], check=True)
         cls.rows = []
-        for table, platform in [('resources', 'web'), ('channels', 'telegram')]:
+        for table, platform in [('resources', 'web'), ('channels', 'telegram'),
+                                ('lettering', 'lettering')]:
             with Path('data', table + '.csv').open(encoding='utf8') as stream:
                 for row in csv.DictReader(stream):
                     cls.rows.append(dict(row, platform=platform))
@@ -28,7 +29,7 @@ class DiscoveryTest(unittest.TestCase):
                 self.assertTrue(post.isdigit())
 
     def test_filters(self):
-        for filters in [{}, {'topic': 'subtitle'}, {'lang': 'ar'},
+        for filters in [{}, {'topic': 'lettering'}, {'platform': 'lettering', 'lang': 'fa'}, {'topic': 'subtitle'}, {'lang': 'ar'},
                         {'platform': 'web', 'topic': 'type'},
                         {'platform': 'telegram', 'scope': 'ai'}]:
             with self.subTest(filters=filters):

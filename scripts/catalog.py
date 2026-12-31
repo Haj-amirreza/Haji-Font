@@ -36,7 +36,8 @@ with sqlite3.connect('build/fonts.db') as db:
     tables = [('fonts', catalog, 'family'),
               ('references_only', Path('data/references.csv'), 'family'),
               ('channels', Path('data/channels.csv'), 'handle'),
-              ('resources', Path('data/resources.csv'), 'name')]
+              ('resources', Path('data/resources.csv'), 'name'),
+              ('lettering', Path('data/lettering.csv'), 'name')]
     db.execute('DROP VIEW IF EXISTS discovery')
     for table, file, key in tables:
         with file.open(encoding='utf8', newline='') as stream:
@@ -52,5 +53,7 @@ with sqlite3.connect('build/fonts.db') as db:
                   SELECT handle AS name, lang, topic, 'telegram' AS platform,
                          scope AS kind, experiment AS application, url FROM channels
                   UNION ALL
-                  SELECT name, lang, topic, 'web', kind, application, url FROM resources''')
+                  SELECT name, lang, topic, 'web', kind, application, url FROM resources
+                  UNION ALL
+                  SELECT name, lang, topic, 'lettering', kind, application, url FROM lettering''')
     print('arabic subset', db.execute("SELECT count(*) FROM fonts WHERE ' '||subsets||' ' LIKE '% arabic %'").fetchone()[0])
