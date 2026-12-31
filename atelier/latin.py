@@ -1,6 +1,6 @@
 """Companion Latin drawn on the same stems, shoulders and counters as the Arabic."""
 
-from .ink import box, dots, cap, merge, cut
+from .ink import polygon, box, dots, cap, merge, cut
 from .arabic import glyph_name
 from .numbers import Figures
 
@@ -49,15 +49,22 @@ class Latin(Figures):
                     ),
                     bar(l + 0.13 * outer, mid - s * 0.77, outer * 0.74 - s),
                 )
-            return merge(
+            shell = merge(
                 line(
                     (l, r if self.round else r * 0.43),
-                    (outer * 0.5, y),
+                    (outer * 0.50, y),
                     (right, r if self.round else r * 0.43),
                     join="round" if self.round else "bevel",
                 ),
-                bar(outer * 0.24, h * 0.29, outer * 0.52),
+                box(outer * 0.21, h * 0.265, outer * 0.58, s * 0.83),
             )
+            y0 = h * 0.265 + s * 0.83
+            if s > h * 0.17:
+                shell = cut(
+                    shell,
+                    polygon((outer * 0.5 - 51, y0), (outer * 0.5, y0 + 100), (outer * 0.5 + 51, y0)),
+                )
+            return shell
         if c == "B":
             return merge(
                 vert(0, 0, h),
@@ -187,7 +194,7 @@ class Latin(Figures):
                 return cut(ring(0, 0, w, h, 0.94), box(w * 0.56, h * 0.322, w * 0.53, h * 0.356))
             return merge(
                 cut(ring(0, 0, w, h, 0.77), box(w * 0.62, h * 0.189, w * 0.55, h * 0.269)),
-                box(w * 0.19, h * 0.45, w * 0.81, s * 0.65),
+                box(s * 0.42, h * 0.45, w - s * 0.42, s * 0.65),
             )
         if c == "f":
             return merge(

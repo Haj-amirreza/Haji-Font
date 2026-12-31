@@ -4,13 +4,14 @@ The horizontal joining lane is [0, stroke] in every form of every family.
 """
 
 from math import tan, radians
+from .details import eyes, incisions
 from .ink import box, circle, stroke, merge, cut, polygon, cap, dots
 
 RECIPES = {
     "alef": "اآأإٱ",
     "beh": "بپتثٮ",
     "nun": "ن",
-    "yeh": "يیىئې",
+    "yeh": "يیىئ",
     "jeem": "جچحخ",
     "dal": "دذ",
     "reh": "رزژڕ",
@@ -24,12 +25,12 @@ RECIPES = {
     "lam": "لڵ",
     "meem": "م",
     "heh": "هةۀہۂە",
-    "waw": "وؤۆۇۈ",
+    "waw": "وؤ",
     "hamza": "ء",
     "bar": "ـ",
 }
 GROUP = {c: key for key, letters in RECIPES.items() for c in letters}
-RIGHT_ONLY = set("اآأإٱدذرزژړوؤۆۇۈةۀە")
+RIGHT_ONLY = set("اآأإٱدذرزژڕوؤةۀە")
 BELOW = {"ب": 1, "پ": 3, "ج": 1, "چ": 3}
 ABOVE = {
     "ت": 2,
@@ -86,8 +87,8 @@ class Arabic:
         self.body = kind = direction.body
         self.H = max(round(446 * direction.height / 100), round(2.17 * s + 61))
         self.A = max(round(696 * direction.height / 100), self.H + 134)
-        self.T = max(round(342 * direction.height / 100), s + 135)
-        self.low = round(185 * direction.height / 100 + 0.19 * s)
+        self.T = max(round(342 * direction.height / 100), s + 167)
+        self.low = round(max(185 * direction.height / 100 + 0.30 * s, s + 70))
         self.terminal = direction.terminal
         self.soft = kind in ("orbit", "arch")
         self.angled = kind in ("tech", "prism", "blade")
@@ -106,7 +107,7 @@ class Arabic:
             "horizon": 42,
             "anvil": 32,
             "press": 39,
-        }.get(self.press, 37)
+        }.get(self.press, 41) + round(max(0, s - 125) * 0.1)
 
     def dot_size(self, style):
         return max(
@@ -136,9 +137,20 @@ class Arabic:
             return
         self.add(box(x - r, y0, w, top - y0 - r + 1))
         self.add(cap(x, top, w, term))
+        if self.press == "tread" and top > self.s * 1.2:
+            self.parts[-1] = cut(
+                self.parts[-1],
+                polygon(
+                    (x - r * 0.66, top + 2), (x + r * 0.12, top + 2), (x - r * 0.62, top - r * 0.79)
+                ),
+            )
+        if self.press == "circuit" and top > self.s * 1.27:
+            self.parts[-1] = cut(self.parts[-1], circle(x, top - r * 0.52, r * 0.27))
+        if self.press == "shuttle":
+            self.add(polygon((x, top - r), (x + r, top), (x + r, top + w * 0.20), (x, top - 0.08 * w)))
         if self.press == "stair" and top > self.H:
             self.add(box(x + r - 2, top - w * 0.52, w * 0.42, w * 0.52))
-        if self.press == "scale" and top > self.T:
+        if self.press == "scale" and top >= self.T * 0.7:
             self.add(polygon((x - r, top - w * 0.35), (x - 0.6 * r, top + w * 0.3), (x, top - w * 0.19)))
 
     def turn(self, x0, x1, top0, top1, base=0, rise=0):
@@ -197,7 +209,7 @@ class Arabic:
         a = min(w, h)
         radius = {
             "step": 0,
-            "frame": 5,
+            "frame": 0,
             "tech": 0.2,
             "prism": 0.31,
             "blade": 0.22,
@@ -205,8 +217,6 @@ class Arabic:
             "orbit": 0.5,
             "arch": 0.39,
         }.get(style, 0.21)
-        if radius > 1:
-            radius = 0
         chamfer = style in ("tech", "prism", "blade")
         outer = box(x, y, w, h, a * radius, chamfer)
         sw = min(s * 0.94, (w - 68) / 2)
@@ -221,7 +231,14 @@ class Arabic:
             chamfer,
         )
         if self.press in ["knot", "spear"] and ri > 90:
-            inner = polygon((x + sw, y + sh), (x + w / 2, y + h - sh), (x + w - sw, y + sh))
+            spread = min((w - 2 * sw) * 0.47, 0.31 * w)
+            inner = polygon(
+                (x + w / 2 - spread, y + max(h * 0.25, sh)),
+                (x + w * 0.5, y + h - sh),
+                (x + w / 2 + spread, y + max(h * 0.25, sh)),
+            )
+        if a > 158:
+            outer, inner = eyes(self.press, outer, inner, x, y, w, h, sw, sh)
         self.add(cut(outer, inner))
 
     def lane(self, w, left=True, right=True):
@@ -247,10 +264,16 @@ class Arabic:
                 factor=min(0.6, 60 / a),
                 capstyle="round",
             )
-        elif ch in "ڵڕ":
+        elif ch == "ڕ":
+            low = -self.low - 55
+            self.line(
+                (x - 72, low), (x, low - 61), (x + 72, low), factor=min(0.58, 45 / a), join="round"
+            )
+        elif ch == "ڵ":
             self.line((x - 72, y + 91), (x, y + 40), (x + 72, y + 91), factor=min(0.6, 46 / a))
-        elif ch in "ٱۆۇۈ":
-            self.ring(x - 57, y + 40, 114, 102, "orbit")
+        elif ch == "ٱ":
+            self.ring(x - 49, y + 40, 145, 121, "orbit")
+            self.line((x - 107, y + 56), (x, y + 56), factor=min(0.6, 32 / a))
 
     def tail(self, x, y, span, level):
         r = self.r
@@ -275,19 +298,27 @@ class Arabic:
     def make_beh(self):
         r, s, T = self.r, self.s, self.T
         ch = self.ch
-        yeh = ch in "یيئےىې"
+        yeh = ch in "یيئى"
         upper = ABOVE.get(ch, 0)
         lower = BELOW.get(ch, 0)
-        if yeh and ch != "ئ" and (self.L or ch in "يې"):
+        if yeh and ch != "ئ" and (self.L or ch == "ي"):
             lower = 2
         if self.L:
-            t = max(s + 102, 248, self.diameter * 2 + 46 if max(upper, lower) > 1 else 0)
+            t = max(s + 124, 248, self.diameter * 2 + 78 if max(upper, lower) > 1 else 0)
             x = t / 2 if self.R else t - r
             if not self.R and max(upper, lower) > 1:
-                x = min(x, t - self.diameter)
+                x = min(x, t - self.diameter - 10)
             self.base(-10, t + 10 if self.R else x + r)
-            self.post(x, 0, T)
-            self.set_dot(upper, x, T)
+            rise = {
+                "stair": 1.13,
+                "tower": 1.22,
+                "sand": 0.88,
+                "alley": 1.1,
+                "chip": 1.12,
+                "shuttle": 0.92,
+            }.get(self.press, 1)
+            self.post(x, 0, T * rise)
+            self.set_dot(upper, x, T * rise)
             self.set_dot(lower, x, 0, True)
             if ch == "ئ":
                 self.diacritic(ch, x, T)
@@ -295,7 +326,7 @@ class Arabic:
         if ch == "ن":
             w = max(640, s * 2 + 180)
             self.turn(r, w - r, T * 0.86, T, base=-self.low)
-            self.set_dot(1, w * 0.5, self.s * 1.02)
+            self.set_dot(1, w * 0.5, max(52, self.s - 0.53 * self.low))
         elif yeh:
             w = 681 + s * 0.61
             # A low open bowl with the upper counter folding back through the right stem.
@@ -334,6 +365,8 @@ class Arabic:
         else:
             w = 798 + s * 0.65
             self.turn(r, w - r, T * 0.85, T)
+            if self.R:
+                self.base(w * 0.5, w + 10)
             self.set_dot(upper, w * 0.5, max(T * 0.68, s + 30))
             self.set_dot(lower, w * 0.5, 0, True)
         self.lane(w)
@@ -401,7 +434,16 @@ class Arabic:
         x = w - r
         y = -self.low + r
         self.post(x, r, T)
-        if self.soft or self.body == "wide":
+        if self.press in ("alley", "anvil", "streak", "sand", "drift"):
+            self.line(
+                (x, s),
+                (x, y + 0.28 * self.low),
+                (0, y - 0.38 * r),
+                join="bevel" if self.press == "drift" else "miter",
+            )
+        elif self.press in ("window", "stair"):
+            self.line((x, s), (x, y), (r, y), (r, y + self.low * 0.53), join="miter")
+        elif self.soft or self.body == "wide":
             self.line((x, s), (x, y, x * 0.68, y), (r * 0.75, y), capstyle="round")
         elif self.angled:
             self.line((x, s), (x, y + 72), (x - 83, y), (0, y), join="miter")
@@ -410,13 +452,13 @@ class Arabic:
         if self.R:
             self.base(x, w + 10)
         self.set_dot(ABOVE.get(self.ch, 0), x - r * 0.4, T)
-        self.diacritic(self.ch, x, T)
+        self.diacritic(self.ch, w * 0.49, T)
         return w
 
     def bowl_lead(self):
         r, s, T = self.r, self.s, self.T
         if self.L:
-            return max(r + 54, 119)
+            return max(r + 74, 119)
         x = r + max(408, s + 151)
         self.turn(r, x, T * 0.62, T * 0.86, base=-self.low)
         return x
@@ -425,15 +467,32 @@ class Arabic:
         r, s, T = self.r, self.s, self.T
         x = self.bowl_lead()
         pitch = s + max(72, 146 - s * 0.33)
+        if self.press in ("alley", "stair", "rails", "wire", "streak"):
+            pitch += 55
         w = x + pitch * 2 + r
         self.base(-10 if self.L else x - r, w + 10 if self.R else w)
-        for i in range(3):
-            self.post(
-                x + i * pitch,
-                0,
-                T * (0.85 + i * 0.075) if self.body in ("blade", "orbit", "wide") else T,
-            )
-        self.set_dot(ABOVE.get(self.ch, 0), x + pitch, T)
+        heights = {
+            "alley": (1, 0.81, 1),
+            "stair": (0.8, 0.96, 1.12),
+            "scale": (0.81, 0.98, 1.12),
+            "window": (0.92, 1.21, 0.92),
+            "bridge": (1, 0.85, 1),
+            "anvil": (0.87, 1.17, 0.87),
+            "tread": (0.94, 1, 0.94),
+            "tower": (1.1, 1.1, 1.1),
+            "drift": (1, 0.8, 0.93),
+            "ivy": (0.88, 0.93, 1.08),
+            "heavy": (1, 1, 1),
+            "planet": (0.89, 0.94, 1),
+            "quadrat": (0.8, 1, 0.8),
+            "chip": (0.93, 1.06, 1.1),
+            "streak": (0.78, 0.86, 0.98),
+            "visor": (0.82, 1.07, 0.82),
+            "circuit": (1, 0.93, 1),
+        }.get(self.press, (1, 1, 1))
+        for i, rise in enumerate(heights):
+            self.post(x + i * pitch, 0, T * rise)
+        self.set_dot(ABOVE.get(self.ch, 0), x + pitch, T * max(heights))
         return w
 
     def make_sad(self):
@@ -466,22 +525,27 @@ class Arabic:
 
     def make_ain(self):
         s, r, H = self.s, self.r, self.H
-        w = 485 + 0.57 * s
+        w = 482 + 0.79 * s
         if self.R:
+            # An inverted triangular eye replaces the circular medial meem-like shape.
+            a, b = w * 0.5, s * 0.42
             if self.soft:
-                self.ring(r * 0.35, 0, w - 0.7 * r, H)
-            else:
-                min(86, w * 0.15)
-                self.line(
-                    (w * 0.5, r),
-                    (r, H - r - 39),
-                    (r + 90, H - r),
-                    (w - r - 90, H - r),
-                    (w - r, H - r - 39),
-                    (w * 0.5, r),
-                    factor=0.87,
-                    join="bevel",
+                roof = polygon(
+                    (a, b),
+                    (r * 0.28, H * 0.45, 0, H * 0.67),
+                    (0, H, a, H),
+                    (w, H, w, H * 0.67),
+                    (w - r * 0.28, H * 0.45, a, b),
                 )
+            else:
+                e = min(w * 0.22, 97)
+                roof = polygon((a, b), (0, H - e), (e, H), (w - e, H), (w, H - e))
+            thick = min(s * 0.82, H * 0.335)
+            ym = max(s + 18, b + thick * 0.84)
+            yt = max(ym + 94, H - thick)
+            half = max(79, (w - 2 * thick) * 0.37)
+            eye = polygon((a, ym), (a - half, yt), (a + half, yt))
+            self.add(cut(roof, eye))
             self.base(-10 if self.L else r, w + 10)
         else:
             self.base(-10 if self.L else r, w - 5)
@@ -489,7 +553,7 @@ class Arabic:
                 self.line((w - r, H - r), (r, H - r, r, H / 2), (r, r, w * 0.58, r), capstyle="round")
             else:
                 t = 91 if self.angled else 0
-                self.line((w * 0.88, H - r), (r + t, H - r), (r, H - r - t), (r, r), join="miter")
+                self.line((w * 0.86, H - r), (r + t, H - r), (r, H - r - t), (r, r), join="miter")
         if not self.L:
             self.tail(r, self.s, w * 0.86, -self.low - 75)
         self.set_dot(ABOVE.get(self.ch, 0), w * 0.53, H)
@@ -517,45 +581,49 @@ class Arabic:
     make_qaf = make_feh
 
     def make_kaf(self):
-        s, r, _H, A = self.s, self.r, self.H, self.A
-        w = 618 + s * 0.68
+        s, r, A = self.s, self.r, self.A
+        w = 610 + s * 0.98
         if self.ch == "ك" and not self.L:
             self.turn(r, w - r, self.T * 0.79, A)
             self.add(hamza(w * 0.46, s + 58, 233))
         else:
-            self.base(-10 if self.L else 0, w + 10 if self.R else w)
+            self.base(-10 if self.L else 0, w + 10 if self.R else w - r)
             if not self.L:
                 self.post(r, 0, self.T * 0.78)
-            ridge = A - r * 0.62
-            top = max(self.H - s * 0.36, self.T)
-            a = 0.29 * w
+            # Keep the interior of the elbow open, especially on short, heavy stems.
+            ridge = A - r * 0.42
+            top = max(self.H * 0.7, s + 85 + 0.43 * s)
+            a = w * 0.26
+            end = w - r
             if self.body in ("step", "frame"):
                 self.line(
-                    (w - r, r),
-                    (w - r, top),
-                    (a, top),
-                    (a, ridge - r * 0.51),
-                    (w * 0.87, ridge - r * 0.51),
-                    join="miter",
+                    (end, r), (end, top), (a, top), (a, ridge), (end, ridge), factor=0.83, join="miter"
                 )
+                start = ridge
             elif self.soft:
-                self.line((w - r, r), (w - r, top, a, top), (w - r, ridge), capstyle="round")
+                self.line(
+                    (end, r), (end, top, end - 0.42 * w, top), (a, top), factor=0.89, capstyle="round"
+                )
+                self.line((a, top), (end, ridge), factor=0.83, capstyle="round")
+                start = top
             else:
                 self.line(
-                    (w - r, r),
-                    (w - r, top - 82),
-                    (w - r - 85, top),
-                    (a, top),
-                    (w - r, ridge),
-                    join="bevel",
+                    (end, r), (end, top - 82), (end - 85, top), (a, top), factor=0.92, join="miter"
                 )
-            if self.ch == "گ":
-                up = min(133, 55 + r)
-                y1 = top + up
-                if self.body in ("step", "frame"):
-                    y1 = ridge - r * 0.51 + up
                 self.line(
-                    (a, y1), (w - r, ridge + up), factor=0.42, capstyle="round" if self.soft else "flat"
+                    (a - r * 0.16, top - 4),
+                    (end, ridge),
+                    factor=0.82,
+                    capstyle="round" if self.body == "prism" else "flat",
+                )
+                start = top
+            if self.ch == "گ":
+                up = 46 + s * (0.69 if self.body in ("step", "frame") else 0.78)
+                self.line(
+                    (a - r * 0.06, start + up),
+                    (end, ridge + up),
+                    factor=0.38,
+                    capstyle="round" if self.soft else "flat",
                 )
         self.lane(w)
         return w
@@ -589,42 +657,44 @@ class Arabic:
         return w
 
     def make_heh(self):
-        s, r = self.s, self.r
+        s, r, H = self.s, self.r, self.H
         size = self.main_ring
         w = size + 26
         if self.L and self.R:
-            w = size * 1.05
-            if self.body in ["step", "frame", "prism"]:
-                self.ring(0, -self.low, w, self.H + self.low)
-                self.base(-10, w + 10)
+            w = size * 1.06
+            low = max(self.low, s + 100)
+            if self.soft:
+                self.ring(w * 0.08, 0, w * 0.83, H * 0.95)
+                self.line((w - r, r), (w - r, -low + r, r, -low + r), (r, r), factor=0.82, join="round")
+            else:
+                self.ring(0, -low, w, H + low)
+            self.base(-10, w + 10)
+        elif self.L:
+            # Two visible counters, a round front eye and a smaller rear aperture.
+            w = size * 1.45 + s * 0.67
+            self.ring(s * 0.24, 0, size * 0.93, H * 0.90)
+            rise = H + r * 0.68
+            end = w - r
+            if self.soft:
+                self.line(
+                    (size * 0.39, rise),
+                    (end, rise * 0.68, end, r),
+                    (r, r),
+                    factor=0.82,
+                    join="round",
+                    capstyle="round",
+                )
             else:
                 self.line(
-                    (r, -self.low + r),
-                    (r, self.H - r),
-                    (w - r, self.H - r),
-                    (w - r, -self.low + r),
-                    (r, -self.low + r),
-                    factor=0.86,
-                    join="round",
+                    (size * 0.39, rise), (end, H * 0.58), (end, r), (0, r), factor=0.81, join="bevel"
                 )
-                self.base(-10, w + 10)
-        elif self.L:
-            w = size * 1.52
-            self.ring(s * 0.46, 0, size * 0.88, self.H * 0.86, "orbit" if self.soft else self.body)
-            self.line(
-                (size * 0.43, self.H + r * 0.68),
-                (w - r, self.H * 0.49),
-                (w - r, r),
-                (0, r),
-                join="round" if self.soft else "bevel",
-            )
-            self.base(-10, r)
+            self.base(-10, end)
         else:
-            self.ring(0, 0, size, self.H)
+            self.ring(0, 0, size, H)
             if self.R:
-                self.base(w - r * 1.4, w + 10)
-        self.set_dot(ABOVE.get(self.ch, 0), size * 0.5, self.H)
-        self.diacritic(self.ch, size / 2, self.H)
+                self.base(size * 0.5, w + 10)
+        self.set_dot(ABOVE.get(self.ch, 0), size * 0.5, H)
+        self.diacritic(self.ch, size / 2, H)
         return w
 
     def make_waw(self):
@@ -633,10 +703,14 @@ class Arabic:
         self.ring(0, 0, w, self.H)
         Y = -self.low + r
         if self.soft:
-            self.line((w - r, s), (w - r, Y, w * 0.5, Y), (r * 0.87, Y), capstyle="round")
+            self.line(
+                (w - r, max(s, self.H * 0.45)), (w - r, Y, w * 0.5, Y), (r * 0.87, Y), capstyle="round"
+            )
         else:
             k = 84 if self.angled else 0
-            self.line((w - r, s), (w - r, Y + k), (w - r - k, Y), (1, Y), join="miter")
+            self.line(
+                (w - r, max(s, self.H * 0.45)), (w - r, Y + k), (w - r - k, Y), (1, Y), join="miter"
+            )
         self.lane(w)
         self.diacritic(self.ch, w * 0.5, self.H)
         return w
@@ -653,8 +727,8 @@ class Arabic:
 
     def make_lamalef(self):
         s, r, A = self.s, self.r, self.A
-        w = 579 + s * 0.42
-        self.line((r, A - r), (w - r, r), (r, r), (w - r, A - r), join="bevel")
+        w = 550 + s * 0.86
+        self.line((r, A - r), (w - r, r), (r, r), (w - r, A - r), factor=0.81, join="bevel")
         for x in [r, w - r]:
             self.add(cap(x, A, s, self.terminal))
         self.lane(w)
@@ -669,11 +743,16 @@ class Arabic:
         self.parts = []
         w = self.make_lamalef() if ligature else getattr(self, "make_" + GROUP[char])()
         base = merge(*self.parts)
+        self.ligature = ligature
+        if ligature and self.s >= 118:
+            y = self.s * 0.84
+            mid = w * 0.5
+            base = cut(base, polygon((mid - 75, y), (mid, self.A * 0.455), (mid + 75, y)))
         return self.finish(base, w)
 
     def finish(self, base, w):
         # Individual counters and stem details are cut out of the joined shape only.
-        if self.ch in "اآأإل" and self.A > self.s * 2:
+        if not self.ligature and self.ch in "اآأإل" and self.A > self.s * 2:
             x = self.r if self.ch != "ل" else w - self.r
             r = self.r
             if self.press == "press":
@@ -703,6 +782,7 @@ class Arabic:
                     ),
                 )
         s = self.s
+        base = incisions(self.press, base, s, w, self.H, self.A, self.L, self.R)
         gap = self.gap
         left = 0 if self.L else gap
         right = 0 if self.R else gap
@@ -715,14 +795,14 @@ class Arabic:
         for key, style in [
             ("base", self.d.dots),
             ("ss01", "disc" if self.d.dots != "disc" else "tile"),
-            ("ss02", "bar" if self.d.dots not in ("bar", "block") else "diamond"),
+            ("ss02", "bar" if self.d.dots != "bar" else "block"),
         ]:
             if key != "base" and not self.requests:
                 continue
             path = base
             for n, x, y, down in self.requests:
                 d = self.diameter
-                ygap = max(48, s * 0.30)
+                ygap = max(51, s * 0.32)
                 h = d if n != 3 else d * 1.68
                 dw = d if n == 1 else d * 2.04
                 if style in ["diamond", "lozenge"]:

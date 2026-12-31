@@ -77,17 +77,15 @@ class Figures:
                     (w - r, r),
                     ratio=0.89,
                 )
-            return merge(
-                self.line((r, y), (r, h * 0.67), (w * 0.6, h * 0.67), (w - r, y)),
-                self.line(
-                    (w * 0.55, y),
-                    (w * 0.50, h * 0.68),
-                    (r, h * 0.53),
-                    (r, h * 0.31),
-                    (w - r, r),
-                    ratio=0.86,
-                ),
+            # A Persian open curl, distinct from the three upright teeth of ۳.
+            stem = self.line((r, y), (r, h * 0.60), (r + s * 0.32, r if self.round else 0))
+            curl = self.line(
+                (w - r, h * 0.81),
+                (w * 0.48, h * 1.04, w * 0.37, h * 0.71),
+                (w * 0.29, h * 0.45, w - r, h * 0.52),
+                ratio=0.81,
             )
+            return merge(stem, curl, self.line((r, h * 0.51), (w * 0.63, h * 0.51), ratio=0.85))
         if n == 5:
             if not fa:
                 return self.ring(0, h * 0.095, w, h * 0.79, 1)
