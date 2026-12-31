@@ -22,16 +22,18 @@ details{margin-top:12px;border-top:1px solid #ddd;padding-top:8px}
 summary{cursor:pointer}textarea{width:100%;font:inherit;box-sizing:border-box;resize:vertical}
 fieldset{margin:8px 0;border:0;padding:0;display:flex;gap:8px;flex-wrap:wrap}
 fieldset label{cursor:pointer;padding:4px}fieldset input{accent-color:#09604f}
+.public ul{padding-inline-start:20px}.public li{margin-bottom:10px}
 #notice{margin:0 5vw;color:#08645c}
 </style>
 <header><h1>دفتر دیداری حروف</h1>فرم و ضخامت به تصویر مربوط‌اند. برای جزئیات و مجوز روی نام بزنید.</header>
-<nav><input type="search" placeholder="نام، طراح یا سبک…" aria-label="جست‌وجو">
+<nav><input type="search" placeholder="نام، طراح، سبک یا دیدگاه…" aria-label="جست‌وجو">
 <select id="usage" aria-label="دسته">دسته</select>
 <select id="publisher" aria-label="منبع">منبع</select>
 <select id="form" aria-label="فرم">فرم</select>
 <select id="stroke" aria-label="ضخامت">ضخامت</select>
 <select id="dots" aria-label="نقطه">نقطه</select>
 <select id="trial" aria-label="آزمون پیشنهادی">آزمون پیشنهادی</select>
+<select id="feedback" aria-label="بازخورد عمومی">بازخورد عمومی</select>
 <button type="button">پاک کردن</button><button type="button" id="save">خروجی نظرها</button><output aria-live="polite"></output></nav>
 <p id="notice" aria-live="polite">نظرها فقط در مرورگر شما ذخیره می‌شوند. ۱ یعنی دشوار و ۵ یعنی خوانا.</p>
 <div hidden id="empty">نمونه‌ای پیدا نشد. یکی از فیلترها را بردارید.</div>
@@ -58,9 +60,10 @@ function record(card,details){
  }catch{notice.textContent='برای نگه‌داشتن نظرها پیش از خروج، خروجی بگیرید.'}
 }
 function enableReview(card){
- if(card.querySelector('details'))return
+ if(card.querySelector('details.personal'))return
  const slug=card.dataset.slug, data=reviews.get(slug)
  const details=document.createElement('details')
+ details.className='personal'
  details.innerHTML='<summary>خوانایی و نظر شخصی</summary><fieldset><legend>از ۱ (دشوار) تا ۵ (خوانا)</legend></fieldset><textarea aria-label="نظر شخصی" maxlength="600" placeholder="مثلاً در موبایل نقطه‌ها به هم نزدیک‌اند"></textarea><button type="button">حذف نظر</button>'
  for(let n=1;n<=5;n++){
   const label=document.createElement('label'), input=document.createElement('input')

@@ -63,6 +63,9 @@ def main():
     rows = list(specimens())
     cards = []
     escape = html.escape
+    feedback = {}
+    for item in records('feedback'):
+        feedback.setdefault(item['slug'], []).append(item)
     count = 0
     for row in rows:
         slug, url = row['slug'], row['image']
@@ -102,12 +105,22 @@ def main():
         labels = ' · '.join(row[key] for key in ('form','stroke') if row[key])
         dot = 'نقطه ' + (row['dots'] or 'نامشخص')
         detail = ' · '.join(row[k] for k in ('usage','style','weights') if row[k])
+        notes = feedback.get(slug, [])
+        attrs += ' data-feedback="' + ('دارد' if notes else 'ثبت نشده') + '"'
+        public = ''
+        if notes:
+            entries = ''.join(
+                f'<li><bdi>{escape(note["date"])}</bdi> · {escape(note["signal"])}'
+                f'<br><small>آزمون پیشنهادی ما · {escape(note["experiment"])}</small></li>'
+                for note in notes)
+            public = ('<details class="public"><summary>خلاصهٔ دیدگاه‌های عمومی</summary>'
+                      f'<ul>{entries}</ul>برای منبع روی نام قلم بزنید.</details>')
         cards.append(f'''<article data-slug="{escape(slug)}" {attrs}>
 <a class="pic" href="{escape(src)}">{img}</a>{preview}
 <h2><a href="{escape(row['source'])}">{escape(row['name'])}</a></h2>
 <p>{escape(row['publisher'])} · {escape(row['designers'])}</p>
 <small>{escape(detail)}</small>
-<div class="tags">{escape(labels)} · {escape(dot)} · {escape(row['trial'])}</div></article>''')
+<div class="tags">{escape(labels)} · {escape(dot)} · {escape(row['trial'])}</div>{public}</article>''')
     page = Path('scripts/gallery.html').read_text(encoding='utf8')
     target = Path('docs/gallery.html' if args.portable else 'build/iran.html')
     target.write_text(page.replace('<!--cards-->', '\n'.join(cards)), encoding='utf8')

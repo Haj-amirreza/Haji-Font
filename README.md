@@ -1,6 +1,6 @@
 # کارگاه فونت حاجی | Haji Font
 
-[دانلود فایل گالری ۳۰۵ نمونه](https://github.com/Haj-amirreza/Haji-Font/raw/refs/heads/main/docs/gallery.html) · [روش استفاده](docs/visual.md)
+[راهنمای انتخاب بر اساس کاربرد](docs/applications.md) · [دانلود فایل گالری ۳۰۵ نمونه](https://github.com/Haj-amirreza/Haji-Font/raw/refs/heads/main/docs/gallery.html) · [روش استفاده](docs/visual.md)
 
 [تصاویر ۱۵۴ قلم فونت‌ایران](docs/iran.md) · [مقایسهٔ ۲۱ قلم فارسی](docs/persian-proof.png) · [بازخوردها](docs/field-notes.md)
 
@@ -14,7 +14,7 @@
 [منابع و مرز استفاده](docs/research.md) را بخوانید. برای مرحلهٔ بعد، فهرست عمومی را از نمونه‌های بررسی‌شده جدا کنید. هر ورودی باید نشانی منبع داشته باشد.
 
 ### ۲ · بانک داده
-از ریشه با Python 3.12 دستور `python3 scripts/catalog.py` را اجرا کنید تا `build/fonts.db` از دو جدول متنی ساخته شود. برای دریافت مجدد دادهٔ عمومی گزینهٔ `--refresh` را اضافه کنید و تغییرات را قبل از ثبت بخوانید.
+از ریشه با Python 3.12 دستور `python3 scripts/catalog.py` را اجرا کنید تا `build/fonts.db` از جدول‌های پوشهٔ data ساخته شود. برای دریافت مجدد دادهٔ عمومی گزینهٔ `--refresh` را اضافه کنید و تغییرات را قبل از ثبت بخوانید.
 
 - [۱۹۶۱ خانواده](data/google.csv) با طراح، سبک، محور، نشانی و تاریخ تغییر در مبدأ. ۵۹ خانواده برچسب arabic دارند. این برچسب به‌تنهایی پشتیبانی از فارسی را ثابت نمی‌کند.
 - [۶ مرجع تجاری](data/references.csv) فقط برای مطالعه، در جدول جداگانهٔ references_only.
@@ -86,10 +86,10 @@ python scripts/specimen.py
 ### ۱۰ · بانک فارسی
 [۲۰ منبع قابل‌ویرایش](data/masters.csv) · [گزارش آزمایش](docs/persian.md)
 
-![مقایسه ۱۸ فونت فارسی](docs/persian-proof.png)
+![مقایسه ۲۱ فونت فارسی](docs/persian-proof.png)
 
 ### ۱۱ · بازخورد فارسی
-[مرور دیدگاه‌های هشت خانواده و پیش‌نمایش فهرست اولیه تلگرام](docs/field-notes.md) · [آزمایش‌های پیشنهادی](data/feedback.csv)
+[مرور دیدگاه‌های ۲۰ خانواده و پیش‌نمایش فهرست اولیه تلگرام](docs/field-notes.md) · [آزمایش‌های پیشنهادی](data/feedback.csv)
 
 ### ۱۲ · نمایهٔ تصویری فونت‌ایران
 [گالری و راهنمای جست‌وجو](docs/iran.md) · [۱۵۴ رکورد و لینک مستقیم نمونه](data/iran.csv)
@@ -100,10 +100,16 @@ python scripts/specimen.py
 [تصاویر و صفحات ۹۹ نمونهٔ دیگر](docs/studios.md) از مریم‌سافت، فونتامین، دو مجموعهٔ تخصصی خط عربی و استودیوی عتریسی. [جدول منابع](data/studios.csv)
 
 ### ۱۴ · فیلترهای دیداری
-[راهنما، محدودیت‌ها و تمرین طراحی](docs/visual.md) · [برچسب‌های ۲۵۳ تصویر](data/visual.csv) · [نسخهٔ سبک گالری](docs/gallery.html)
+[راهنما، محدودیت‌ها و تمرین طراحی](docs/visual.md) · [برچسب‌های ۳۰۵ تصویر](data/visual.csv) · [نسخهٔ سبک گالری](docs/gallery.html)
 
 ### ۱۵ و ۱۶ · آرشیو ارسالی و پژوهش
 [آلبوم تصاویر](docs/typo/README.md) · [گزارش جست‌وجو](docs/research-update.md) · [مخازن و مهارت‌ها](data/research.csv) · [منابع قابل‌ویرایش](data/source_archives.csv) · [بررسی ۳۰ کانال](data/channel_review.csv)
 
 ### ۱۷ · خوانایی و ثبت نظر
 [جدول خوانایی ماشینی و روش ارزیابی انسانی](docs/readability.md) · [دادهٔ بازخوانی ۲۸۸ تصویر رندرشده](data/ocr.csv). در گالری پس از نمایش تصویر می‌توانید نظر شخصی ثبت کنید و فایل JSON بگیرید.
+
+### ۱۸ · انتخاب بر اساس کاربرد
+
+[سورس، آزمون و نظر کاربران برای شش کاربرد](docs/applications.md) · [اتودها و شواهد انتشار](data/design_cases.csv) · [۲۹ بازخورد و تمرین](data/feedback.csv)
+
+برای بازسازی راهنما ابتدا `python scripts/catalog.py` و سپس `python scripts/applications.py` را اجرا کنید. انتخاب اولیهٔ منابع هر کاربرد در [جدول کاربردها](data/applications.csv) ثبت شده است. برای آزمون بعدی هر بار فقط یک متغیر مثل شکل نقطه را تغییر دهید و زمان خواندن، خطا و ترجیح را جدا ثبت کنید.
