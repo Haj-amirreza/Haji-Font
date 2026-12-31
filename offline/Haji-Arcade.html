@@ -13,9 +13,9 @@
  0%,100%{box-shadow:0 0 #f43,0 0 #18ee78,0 0 #3673ff}
  28%{box-shadow:calc(-1 * var(--split)) -1px #ff333f,0 calc(.72 * var(--split)) #20eb72,var(--split) -1px #3a75ff}
 }
-@media (hover:hover){.tri-zone .tri:not(:disabled,[aria-disabled=true]):hover::before{animation:tri-pulse var(--duration) ease-out}}
-.tri-zone .tri:is(:focus-visible,:has(:focus-visible),.tri-fire,:active):not(:disabled,[aria-disabled=true])::before{animation:tri-pulse var(--duration) ease-out}
-.tri-zone .tri:not(:disabled,[aria-disabled=true]):active{transform:translateY(1px) scale(.98)}
+@media (hover:hover){.tri-zone .tri:not(:disabled,[aria-disabled=true],:has(:disabled)):hover::before{animation:tri-pulse var(--duration) ease-out}}
+.tri-zone .tri:is(:focus-visible,:has(:focus-visible),.tri-fire,:active):not(:disabled,[aria-disabled=true],:has(:disabled))::before{animation:tri-pulse var(--duration) ease-out}
+.tri-zone .tri:not(:disabled,[aria-disabled=true],:has(:disabled)):active{transform:translateY(1px) scale(.98)}
 .tri-zone .tri:is(.primary,[aria-selected=true],[aria-pressed=true]){background:var(--fg);color:var(--base);font-weight:700}
 .tri-zone .tri:is(:disabled,[aria-disabled=true],:has(input:disabled)){opacity:.55;cursor:not-allowed;animation:none}
 .tri-zone .tri[aria-busy=true]{cursor:wait;opacity:1}
@@ -41,6 +41,11 @@
 .tri-zone .tri.volume{font-size:15px}
 .tri-zone .tri.volume::after{content:'×';display:none}
 .tri-zone .tri.volume[aria-pressed=true]::after{display:inline}
+/* Native selects cannot paint a pseudo-element in every browser. */
+@media(hover:hover){.tri-zone select.tri:enabled:hover{animation:tri-pulse var(--duration) ease-out}}
+.tri-zone select.tri:enabled:is(:active,:focus-visible,.tri-fire){animation:tri-pulse var(--duration) ease-out}
+.tri-zone .tri:has(:disabled) input{cursor:not-allowed}
+.tri-zone .tri:focus-visible,.tri-zone .slider:has(:focus-visible){outline:3px solid #ffd970;outline-offset:4px}
 @media(prefers-reduced-motion:reduce){.tri-zone *,.tri-zone *::before,.tri-zone *::after{animation:none!important;transition:none!important;transform:none!important}.tri-zone .switcher[aria-checked=true]:after{margin-left:auto}}
 @media(forced-colors:active){.tri-zone .tri{border-color:ButtonText}.tri-zone .slider input{appearance:auto}.tri-zone .switcher:after{background:ButtonText}}
 

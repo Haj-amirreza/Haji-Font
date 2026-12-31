@@ -3,7 +3,7 @@ function setupTri(root=document){
   for(const z of root.querySelectorAll('.tri-zone')){
     function pulse(e){
       const el=e.target.closest('.tri')
-      if(!el||el.matches(':disabled,[aria-disabled=true]')||el.classList.contains('tri-fire')||matchMedia('(prefers-reduced-motion: reduce)').matches)return
+      if(!el||el.matches(':disabled,[aria-disabled=true],:has(:disabled)')||el.classList.contains('tri-fire')||matchMedia('(prefers-reduced-motion: reduce)').matches)return
       el.classList.add('tri-fire')
       // Restart the short shot even if hover was already held.
       el.getAnimations({subtree:true}).filter(a=>a.animationName==='tri-pulse').forEach(a=>a.currentTime=0)
@@ -20,14 +20,17 @@ function setupTri(root=document){
     }
     for(const list of z.querySelectorAll('[role=tablist]')){
       const tabs=Array.from(list.querySelectorAll('[role=tab]'))
+      const enabled=t=>!t.disabled&&t.getAttribute('aria-disabled')!=='true'
+      if(!tabs.some(enabled))continue
       const select=t=>tabs.forEach(b=>{
         b.setAttribute('aria-selected',b===t);b.tabIndex=b===t?0:-1
         document.getElementById(b.getAttribute('aria-controls')).hidden=b!==t
       })
       for(const b of tabs){
-        b.addEventListener('click',()=>select(b))
+        b.addEventListener('click',()=>enabled(b)&&select(b))
         b.addEventListener('keydown',e=>{
-          const active=tabs.filter(t=>!t.disabled)
+          const active=tabs.filter(enabled)
+          if(!active.length)return
           const right=getComputedStyle(list).direction==='rtl'?-1:1
           const delta={ArrowRight:right,ArrowLeft:-right,Home:0,End:0}[e.key]
           if(delta===undefined)return
@@ -36,7 +39,7 @@ function setupTri(root=document){
           t.focus();t.click()
         })
       }
-      select(tabs.find(b=>b.getAttribute('aria-selected')==='true')||tabs[0])
+      select(tabs.find(b=>enabled(b)&&b.getAttribute('aria-selected')==='true')||tabs.find(enabled))
     }
     for(const box of z.querySelectorAll('[data-volume]')){
       const b=box.querySelector('button'),sl=box.querySelector('input')
