@@ -39,7 +39,9 @@ with sqlite3.connect('build/fonts.db') as db:
               ('resources', Path('data/resources.csv'), 'name'),
               ('lettering', Path('data/lettering.csv'), 'name'),
               ('masters', Path('data/masters.csv'), 'key'),
-              ('persian_checks', Path('data/persian_checks.csv'), 'name')]
+              ('persian_checks', Path('data/persian_checks.csv'), 'name'),
+              ('iran', Path('data/iran.csv'), 'slug'),
+              ('feedback', Path('data/feedback.csv'), 'slug,date')]
     db.execute('DROP VIEW IF EXISTS discovery')
     for table, file, key in tables:
         with file.open(encoding='utf8', newline='') as stream:
@@ -48,7 +50,8 @@ with sqlite3.connect('build/fonts.db') as db:
             if not all(c.isidentifier() for c in columns):
                 raise ValueError(columns)
             db.execute(f'DROP TABLE IF EXISTS {table}')
-            db.execute(f'CREATE TABLE {table} ({",".join(columns)}, PRIMARY KEY({key} COLLATE NOCASE))')
+            keys = ','.join(f'{k} COLLATE NOCASE' for k in key.split(','))
+            db.execute(f'CREATE TABLE {table} ({",".join(columns)}, PRIMARY KEY({keys}))')
             db.executemany(f'INSERT INTO {table} VALUES ({",".join("?" for _ in columns)})', reader)
         print(table, db.execute(f'SELECT count(*) FROM {table}').fetchone()[0])
     db.execute('''CREATE VIEW discovery AS
