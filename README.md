@@ -2,6 +2,8 @@
 
 [دانلود استودیو به صورت HTML آفلاین](https://github.com/Haj-amirreza/Haji-Font/raw/refs/heads/main/offline/Haji-Font.html) · [دانلود ZIP استودیوی آفلاین](https://github.com/Haj-amirreza/Haji-Font/raw/refs/heads/main/offline/Haji-Font-Offline.zip) · [۶۰ فایل فونت و مجوزها](https://github.com/Haj-amirreza/Haji-Font/raw/main/docs/studio/Haji-All.zip) · [راهنمای ۱۲ کاربرد](docs/studio-guide.md)
 
+![پیش‌نمایش استودیوی حاجی فونت](docs/studio-preview.png)
+
 [راهنمای انتخاب بر اساس کاربرد](docs/applications.md) · [دانلود فایل گالری ۳۰۵ نمونه](https://github.com/Haj-amirreza/Haji-Font/raw/refs/heads/main/docs/gallery.html) · [روش استفاده](docs/visual.md)
 
 [تصاویر ۱۵۴ قلم فونت‌ایران](docs/iran.md) · [مقایسهٔ ۲۱ قلم فارسی](docs/persian-proof.png) · [بازخوردها](docs/field-notes.md)
