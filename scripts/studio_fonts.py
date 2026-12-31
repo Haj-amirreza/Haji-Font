@@ -20,6 +20,7 @@ FAMILIES = [
     ('Moj','موج','Mikhak',600,'موشن‌تکست'),
     ('Kadr UI','کادر','Vazirmatn',400,'رابط کاربری'),
     ('Rava Text','روا','Parastoo',400,'زیرنویس'),
+    ('Pixel','پیکسل','Vazirmatn',400,'بازی'),
     ('Zarb Display','ضرب','Vazirmatn',600,'کاور ویدیو'),
 ]
 
@@ -127,6 +128,10 @@ def build(family,base,weight,source):
             del t[key]
     if family=='Boresh':
         boresh(t)
+    elif family=='Pixel':
+        from pixel import pixelize
+        tabular_persian(t)
+        pixelize(t)
     elif family=='Moj':
         moj(t)
     else:

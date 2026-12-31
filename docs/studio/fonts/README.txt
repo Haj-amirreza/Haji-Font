@@ -14,3 +14,4 @@ These three studies change dots, Persian digits and tabular alternates.
 See manifest.json for pinned inputs. Original copyrights are in the license
 files and font metadata. No endorsement is implied.
 The smart tools run in the web app. Fonts alone do not run any code or model.
+Pixel converts Vazirmatn outlines into a 32-cell grid with unhinted raster sampling.

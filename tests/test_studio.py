@@ -12,7 +12,7 @@ class StudioTest(unittest.TestCase):
     def test_studio_fonts(self):
         root = Path('docs/studio/fonts')
         manifest = json.loads((root/'manifest.json').read_text())
-        self.assertEqual(len(manifest), 5)
+        self.assertEqual(len(manifest), 6)
         names = set()
         with zipfile.ZipFile(root.parent/'Haji-Studio.zip') as archive:
             self.assertIsNone(archive.testzip())
@@ -30,4 +30,4 @@ class StudioTest(unittest.TestCase):
                     font = hb.Font(hb.Face(path.read_bytes()))
                     for line in ['مِثْلِ آسمان','خانۀ پویا','پاییز ۱۴۰۵','ریلز ۷ / Reel 7']:
                         self.assertNotIn(0,shape(font,line))
-        self.assertEqual(len(names),20)
+        self.assertEqual(len(names),24)
