@@ -71,3 +71,8 @@ python scripts/specimen.py
 
 ### ۸ · الهام از حروف‌نگاری سفارشی
 [۱۰ مرجع بصری](data/lettering.csv) شامل شش جلد فارسی، سه عنوان عربی و یک برد Pinterest. [روش تشخیص منشأ و وضعیت انتشار فونت](docs/lettering.md). جست‌وجو با `python3 scripts/find.py --topic lettering` پس از بازسازی بانک انجام می‌شود.
+
+### ۹ · شب
+[پیش‌نمایش](docs/shab.png) · [طرح چهارلایهٔ SVG](lettering/shab.svg) · [گزارش آزمون و گام بعد](docs/lettering.md)
+
+این طرح یک واژهٔ نمایشی است. برای استفاده در پوستر و موشن، زمینه و نقطه‌ها لایه‌های مستقل دارند.

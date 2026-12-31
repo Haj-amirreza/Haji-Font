@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" viewBox="0 0 1080 900" width="1080" height="900" role="img" aria-labelledby="title desc">
+  <title id="title">شب</title>
+  <desc id="desc">حروف‌نگاری فارسی با دندانه‌های پلکانی و نقطه‌های ستاره‌ای</desc>
+  <g id="background" inkscape:groupmode="layer" inkscape:label="زمینه">
+    <rect width="1080" height="900" fill="#100e31"/>
+  </g>
+  <g id="body" transform="translate(25 0)" inkscape:groupmode="layer" inkscape:label="بدنه شب" fill="#eae7ff">
+    <path d="M109 364 Q129 340 199 334
+      L199 473 Q199 541 266 541
+      H452 Q492 541 492 498 V400 L587 369
+      V505 Q587 541 623 541 Q659 541 659 505
+      V354 L754 323 V505 Q754 541 790 541 Q826 541 826 505
+      V308 L921 277 V510
+      Q921 643 790 643 Q731 643 706 608
+      Q681 643 623 643 Q563 643 539 608
+      Q514 643 451 643 H267 Q109 643 109 485 Z"/>
+  </g>
+  <g id="dots-sheen" transform="translate(25 0)" inkscape:groupmode="layer" inkscape:label="سه نقطه شین" fill="#ff975e">
+    <path id="spark" d="M688 227 Q694 264 730 270 Q694 276 688 313 Q682 276 646 270 Q682 264 688 227 Z"/>
+    <path d="M777 200 Q783 237 819 243 Q783 249 777 286 Q771 249 735 243 Q771 237 777 200 Z"/>
+    <path d="M720 134 Q726 171 762 177 Q726 183 720 220 Q714 183 678 177 Q714 171 720 134 Z"/>
+  </g>
+  <g id="dot-beh" transform="translate(25 0)" inkscape:groupmode="layer" inkscape:label="نقطه ب" fill="#ff975e">
+    <path d="M325 679 Q332 724 377 731 Q332 738 325 783 Q318 738 273 731 Q318 724 325 679 Z"/>
+  </g>
+</svg>
