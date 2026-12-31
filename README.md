@@ -76,3 +76,8 @@ python scripts/specimen.py
 [پیش‌نمایش](docs/shab.png) · [طرح چهارلایهٔ SVG](lettering/shab.svg) · [گزارش آزمون و گام بعد](docs/lettering.md)
 
 این طرح یک واژهٔ نمایشی است. برای استفاده در پوستر و موشن، زمینه و نقطه‌ها لایه‌های مستقل دارند.
+
+### ۱۰ · بانک فارسی
+[۲۰ منبع قابل‌ویرایش](data/masters.csv) · [گزارش آزمایش](docs/persian.md)
+
+![مقایسه ۱۸ فونت فارسی](docs/persian-proof.png)

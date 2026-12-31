@@ -37,7 +37,9 @@ with sqlite3.connect('build/fonts.db') as db:
               ('references_only', Path('data/references.csv'), 'family'),
               ('channels', Path('data/channels.csv'), 'handle'),
               ('resources', Path('data/resources.csv'), 'name'),
-              ('lettering', Path('data/lettering.csv'), 'name')]
+              ('lettering', Path('data/lettering.csv'), 'name'),
+              ('masters', Path('data/masters.csv'), 'key'),
+              ('persian_checks', Path('data/persian_checks.csv'), 'name')]
     db.execute('DROP VIEW IF EXISTS discovery')
     for table, file, key in tables:
         with file.open(encoding='utf8', newline='') as stream:
