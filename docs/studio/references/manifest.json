@@ -1,0 +1,78 @@
+[
+  {
+    "id": "Vazirmatn",
+    "label": "وزیرمتن",
+    "usage": "مرجع",
+    "files": {
+      "100": "Vazirmatn-Thin.ttf",
+      "200": "Vazirmatn-ExtraLight.ttf",
+      "300": "Vazirmatn-Light.ttf",
+      "400": "Vazirmatn-Regular.ttf",
+      "500": "Vazirmatn-Medium.ttf",
+      "600": "Vazirmatn-SemiBold.ttf",
+      "700": "Vazirmatn-Bold.ttf",
+      "800": "Vazirmatn-ExtraBold.ttf",
+      "900": "Vazirmatn-Black.ttf"
+    },
+    "source": "https://codeload.github.com/rastikerdar/vazirmatn/zip/082fd58575a641950b7e466a45cca5922e9e1e6a"
+  },
+  {
+    "id": "Arad",
+    "label": "آراد",
+    "usage": "مرجع",
+    "files": {
+      "100": "Arad-Thin.ttf",
+      "200": "Arad-ExtraLight.ttf",
+      "300": "Arad-Light.ttf",
+      "400": "Arad-Regular.ttf",
+      "500": "Arad-Medium.ttf",
+      "600": "Arad-SemiBold.ttf",
+      "700": "Arad-Bold.ttf",
+      "800": "Arad-ExtraBold.ttf",
+      "900": "Arad-Black.ttf",
+      "1000": "Arad-ExtraBlack.ttf"
+    },
+    "source": "https://codeload.github.com/MohamadDarvishi/Arad/zip/ae04bf3cbf6bf5c7ad29d2a13c535119a433d817"
+  },
+  {
+    "id": "Estedad",
+    "label": "استعداد",
+    "usage": "مرجع",
+    "files": {
+      "100": "Estedad-Thin.ttf",
+      "200": "Estedad-ExtraLight.ttf",
+      "300": "Estedad-Light.ttf",
+      "400": "Estedad-Regular.ttf",
+      "500": "Estedad-Medium.ttf",
+      "600": "Estedad-SemiBold.ttf",
+      "700": "Estedad-Bold.ttf",
+      "800": "Estedad-ExtraBold.ttf",
+      "900": "Estedad-Black.ttf"
+    },
+    "source": "https://codeload.github.com/aminabedi68/Estedad/zip/cec98500d306944a613b4622f2f8cc126be6c864"
+  },
+  {
+    "id": "Samim",
+    "label": "صمیم",
+    "usage": "مرجع",
+    "files": {
+      "400": "Samim.ttf",
+      "500": "Samim-Medium.ttf",
+      "700": "Samim-Bold.ttf"
+    },
+    "source": "https://codeload.github.com/rastikerdar/samim-font/zip/ee3ab5791d96818e0311d82e43a4887a059507e4"
+  },
+  {
+    "id": "Sahel",
+    "label": "ساحل",
+    "usage": "مرجع",
+    "files": {
+      "300": "Sahel-Light.ttf",
+      "400": "Sahel.ttf",
+      "600": "Sahel-SemiBold.ttf",
+      "700": "Sahel-Bold.ttf",
+      "900": "Sahel-Black.ttf"
+    },
+    "source": "https://codeload.github.com/rastikerdar/sahel-font/zip/81ea305068b028ce311807c574fef50f3d4e2c54"
+  }
+]
