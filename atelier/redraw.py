@@ -47,7 +47,7 @@ def dot_code(key, glyph):
 
 def outline(t, glyph):
     pen = Path()
-    t["glyf"][glyph].draw(pen.getPen(), t["glyf"])
+    t["glyf"][glyph].draw(pen.getPen(t.getGlyphSet()), t["glyf"])
     return pen
 
 

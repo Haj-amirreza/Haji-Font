@@ -1,0 +1,188 @@
+{
+  "Boresh": {
+    "counts": {
+      "(not finished)": 0,
+      "INFO": 12,
+      "PASS": 270,
+      "SKIP": 162,
+      "WARN": 28
+    },
+    "findings": {
+      "WARN alt_caron": 4,
+      "WARN contour_count": 4,
+      "WARN opentype/caret_slope": 4,
+      "WARN overlapping_path_segments": 4,
+      "WARN soft_hyphen": 4,
+      "WARN unreachable_glyphs": 4,
+      "WARN valid_glyphnames": 4
+    }
+  },
+  "Code": {
+    "counts": {
+      "(not finished)": 0,
+      "INFO": 12,
+      "PASS": 277,
+      "SKIP": 154,
+      "WARN": 29
+    },
+    "findings": {
+      "WARN arabic_high_hamza": 4,
+      "WARN caps_vertically_centered": 4,
+      "WARN contour_count": 4,
+      "WARN math_signs_width": 4,
+      "WARN opentype/gdef_mark_chars": 4,
+      "WARN opentype/monospace": 4,
+      "WARN overlapping_path_segments": 1,
+      "WARN soft_hyphen": 4
+    }
+  },
+  "Kadr": {
+    "counts": {
+      "(not finished)": 0,
+      "INFO": 12,
+      "PASS": 285,
+      "SKIP": 146,
+      "WARN": 29
+    },
+    "findings": {
+      "WARN arabic_high_hamza": 4,
+      "WARN caps_vertically_centered": 4,
+      "WARN contour_count": 4,
+      "WARN ligature_carets": 4,
+      "WARN math_signs_width": 4,
+      "WARN opentype/gdef_mark_chars": 4,
+      "WARN overlapping_path_segments": 1,
+      "WARN soft_hyphen": 4
+    }
+  },
+  "Moj": {
+    "counts": {
+      "(not finished)": 0,
+      "INFO": 12,
+      "PASS": 282,
+      "SKIP": 158,
+      "WARN": 20
+    },
+    "findings": {
+      "WARN contour_count": 4,
+      "WARN math_signs_width": 4,
+      "WARN opentype/caret_slope": 4,
+      "WARN overlapping_path_segments": 4,
+      "WARN soft_hyphen": 4
+    }
+  },
+  "Pixel": {
+    "counts": {
+      "(not finished)": 0,
+      "INFO": 12,
+      "PASS": 274,
+      "SKIP": 146,
+      "WARN": 40
+    },
+    "findings": {
+      "WARN alt_caron": 4,
+      "WARN arabic_high_hamza": 4,
+      "WARN caps_vertically_centered": 4,
+      "WARN contour_count": 4,
+      "WARN ligature_carets": 4,
+      "WARN math_signs_width": 4,
+      "WARN opentype/gdef_mark_chars": 4,
+      "WARN overlapping_path_segments": 4,
+      "WARN soft_hyphen": 4,
+      "WARN unreachable_glyphs": 4
+    }
+  },
+  "Pocket": {
+    "counts": {
+      "(not finished)": 0,
+      "INFO": 12,
+      "PASS": 281,
+      "SKIP": 146,
+      "WARN": 33
+    },
+    "findings": {
+      "WARN arabic_high_hamza": 4,
+      "WARN caps_vertically_centered": 4,
+      "WARN contour_count": 4,
+      "WARN ligature_carets": 4,
+      "WARN linegaps": 4,
+      "WARN math_signs_width": 4,
+      "WARN opentype/gdef_mark_chars": 4,
+      "WARN overlapping_path_segments": 1,
+      "WARN soft_hyphen": 4
+    }
+  },
+  "Proof": {
+    "counts": {
+      "(not finished)": 0,
+      "INFO": 3,
+      "PASS": 79,
+      "SKIP": 38,
+      "WARN": 7
+    },
+    "findings": {
+      "WARN arabic_high_hamza": 1,
+      "WARN caps_vertically_centered": 1,
+      "WARN contour_count": 1,
+      "WARN ligature_carets": 1,
+      "WARN math_signs_width": 1,
+      "WARN opentype/gdef_mark_chars": 1,
+      "WARN soft_hyphen": 1
+    }
+  },
+  "Rava": {
+    "counts": {
+      "(not finished)": 0,
+      "INFO": 12,
+      "PASS": 282,
+      "SKIP": 150,
+      "WARN": 28
+    },
+    "findings": {
+      "WARN alt_caron": 4,
+      "WARN arabic_high_hamza": 4,
+      "WARN contour_count": 4,
+      "WARN linegaps": 4,
+      "WARN math_signs_width": 4,
+      "WARN opentype/unitsperem": 4,
+      "WARN unreachable_glyphs": 4
+    }
+  },
+  "SignalCode": {
+    "counts": {
+      "(not finished)": 0,
+      "INFO": 3,
+      "PASS": 77,
+      "SKIP": 40,
+      "WARN": 7
+    },
+    "findings": {
+      "WARN arabic_high_hamza": 1,
+      "WARN caps_vertically_centered": 1,
+      "WARN contour_count": 1,
+      "WARN math_signs_width": 1,
+      "WARN opentype/gdef_mark_chars": 1,
+      "WARN opentype/monospace": 1,
+      "WARN soft_hyphen": 1
+    }
+  },
+  "Zarb": {
+    "counts": {
+      "(not finished)": 0,
+      "INFO": 12,
+      "PASS": 284,
+      "SKIP": 146,
+      "WARN": 30
+    },
+    "findings": {
+      "WARN arabic_high_hamza": 4,
+      "WARN caps_vertically_centered": 4,
+      "WARN contour_count": 4,
+      "WARN ligature_carets": 4,
+      "WARN math_signs_width": 4,
+      "WARN opentype/gdef_mark_chars": 4,
+      "WARN overlapping_path_segments": 2,
+      "WARN soft_hyphen": 4
+    }
+  }
+}
