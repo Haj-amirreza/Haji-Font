@@ -1,5 +1,7 @@
 # کارگاه فونت حاجی | Haji Font
 
+[دانلود استودیو به صورت HTML آفلاین](https://github.com/Haj-amirreza/Haji-Font/releases/download/studio-v0.200/Haji-Font.html) · [۶۰ فایل فونت و مجوزها](https://github.com/Haj-amirreza/Haji-Font/raw/main/docs/studio/Haji-All.zip) · [راهنمای ۱۲ کاربرد](docs/studio-guide.md)
+
 [راهنمای انتخاب بر اساس کاربرد](docs/applications.md) · [دانلود فایل گالری ۳۰۵ نمونه](https://github.com/Haj-amirreza/Haji-Font/raw/refs/heads/main/docs/gallery.html) · [روش استفاده](docs/visual.md)
 
 [تصاویر ۱۵۴ قلم فونت‌ایران](docs/iran.md) · [مقایسهٔ ۲۱ قلم فارسی](docs/persian-proof.png) · [بازخوردها](docs/field-notes.md)
@@ -119,3 +121,6 @@ python scripts/specimen.py
 
 ### ۲۰ · اولین اصلاح بر اساس بازخورد
 [فونت‌های آزمایشی ۰٫۱۰۱ و مجوزها](prototypes/) · [رفتار ارقام هم‌عرض برای شمارندهٔ بازی](docs/tabular.md) · [الگوی قابل‌ویرایش ارقام](sources/)
+
+### ۲۱ تا ۲۴ · استودیو و خانواده‌های جدید
+شش خانوادهٔ آزمایشی در چهار وزن برای هر خانواده، پنج خانوادهٔ مرجع در ۳۶ وزن، ترکیب‌بندی فارسی و خروجی تصویر، چاپ و ویدیو. [منابع و گزارش مرحله‌ای](docs/studio-guide.md) · [فایل‌های فونت](docs/studio/fonts) · [کد سایت](docs/index.html)

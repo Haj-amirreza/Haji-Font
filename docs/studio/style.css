@@ -126,3 +126,11 @@ h1{flex:none}.heading{flex-wrap:nowrap;gap:24px}
 #samples{grid-template-rows:repeat(5,minmax(88px,1fr))}
 @media(max-width:930px){#samples{grid-template-rows:110px}}
 @media(max-width:730px){#samples{grid-template-rows:clamp(56px,16vw,86px)}}
+@media(max-width:366px){
+ .top{gap:6px}.brand{font-size:17px}.brand img{width:28px;height:28px}.download{font-size:11px;padding:7px}.download svg{width:15px}
+ .dimensions{font-size:10px}.primary{padding:0 8px;min-width:76px}.bottom{padding-inline:6px;gap:4px}
+ .tools{padding:13px}#swatches{gap:7px}#swatches button,.custom{width:22px;height:22px}.colors{gap:7px}
+}
+.jump{display:none}.titleRow{flex:none}
+@media(max-width:730px){.jump{display:flex}.titleRow{width:100%}#tools{scroll-margin-top:10px}}
+@media print{.jump{display:none!important}}

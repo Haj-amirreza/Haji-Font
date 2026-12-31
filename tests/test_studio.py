@@ -31,3 +31,22 @@ class StudioTest(unittest.TestCase):
                     for line in ['مِثْلِ آسمان','خانۀ پویا','پاییز ۱۴۰۵','ریلز ۷ / Reel 7']:
                         self.assertNotIn(0,shape(font,line))
         self.assertEqual(len(names),24)
+
+    def test_complete_kit(self):
+        root = Path('docs/studio')
+        with zipfile.ZipFile(root/'Haji-All.zip') as archive:
+            self.assertIsNone(archive.testzip())
+            catalog = json.loads((root/'catalog.js').read_text().split('=',1)[1].strip().rstrip(';'))
+            self.assertEqual(len(catalog),11)
+            expected = []
+            for f in catalog:
+                folder = 'references' if f['usage']=='مرجع' else 'fonts'
+                for weight,name in f['files'].items():
+                    key = folder+'/'+name
+                    expected.append(key)
+                    self.assertEqual(archive.read(key),(root/key).read_bytes())
+                    with TTFont(root/key) as face:
+                        self.assertEqual(face['OS/2'].usWeightClass,int(weight))
+                        self.assertTrue(all(ord(ch) in face.getBestCmap() for ch in 'پچژگکی'))
+            self.assertEqual(len(expected),60)
+            self.assertCountEqual(expected,[n for n in archive.namelist() if n.endswith('.ttf')])

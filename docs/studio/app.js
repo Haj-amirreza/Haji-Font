@@ -90,6 +90,7 @@ function chooseUse(i){
  $('adfield').hidden=i!==5;setSmart([0,2,4,6].includes(i))
  $('copy').maxLength=isDocument()?1600:100
  $('copy').rows=isDocument()?5:2
+ $('css').hidden=![1,10].includes(i)
  $('print').hidden=!isDocument()
  $('play').disabled=isDocument()
  $('play').hidden=isDocument()
@@ -126,6 +127,7 @@ function proof(){
 }
 async function update(){
  if(recording)return
+ sceneState=null
  cancelAnimationFrame(playback);playback=0;$('play').innerHTML=icon('play')
  const serial=++token,s=state(),canvas=$('art')
  $('count').textContent=fa(s.text.length)+' / '+fa($('copy').maxLength)
@@ -246,6 +248,24 @@ function init(){
  }
  moods.forEach(([label],i)=>$('theme').add(new Option(label,i)))
  $('face').onchange=()=>{chooseFace($('face').value,weight);update()}
+ $('css').onclick=()=>{
+  const name=family.id,w=weight,css=`@font-face {
+  font-family: '${name}';
+  src: url('./${family.files[w]}') format('truetype');
+  font-weight: ${w};
+  font-display: swap;
+}
+.haji-fa {
+  font-family: '${name}', sans-serif;
+  font-weight: ${w};
+  line-height: 1.9;
+  direction: rtl;
+}
+.haji-counter { font-variant-numeric: tabular-nums; }
+`
+  download(new Blob([css],{type:'text/css'}),name+'-'+w+'.css')
+  toast('فایل CSS و فونت را در یک پوشه قرار بده.')
+ }
  $('play').onclick=preview;$('save').onclick=save
  $('copy').oninput=$('sub').oninput=$('size').oninput=$('bg').oninput=update
  $('theme').onchange=$('ratio').onchange=update

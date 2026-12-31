@@ -16,11 +16,11 @@
 </div></header>
 <main class="shell" id="studio">
 <div class="heading">
-<h1>استودیوی تایپوگرافی</h1>
+<div class="row titleRow"><h1>استودیوی تایپوگرافی</h1><a href="#tools" class="lilac jump">ویرایش متن ↓</a></div>
 <div class="usewrap"><button class="icon" id="prevUses" aria-label="کاربردهای قبلی"><i data-i="chev"></i></button><div class="uses" id="uses" aria-label="نوع پروژه"></div><button class="icon" id="nextUses" aria-label="کاربردهای بیشتر"><i data-i="chev"></i></button></div>
 </div>
 <div class="workspace">
-<section class="tools surface">
+<section class="tools surface" id="tools">
 <div class="row"><h2>تنظیمات متن</h2><button id="reset" class="muted"><i data-i="reset"></i>بازنشانی</button></div>
 <div class="switch"><button id="smart" aria-pressed="true"><i data-i="spark"></i>هوشمند</button><button id="plain" aria-pressed="false"><i data-i="type"></i>رسمی</button></div>
 <div class="row"><label for="copy">متن شما</label><button id="example" class="lilac"><i data-i="shuffle"></i>متن نمونه</button></div>
@@ -34,6 +34,7 @@
 </div>
 <div class="row"><label for="face">خانوادهٔ فونت</label><a id="ttf" class="lilac" download><i data-i="down"></i>دریافت فونت</a></div>
 <div class="select"><select id="face"></select><i data-i="chev"></i></div>
+<button hidden class="lilac" id="css"><i data-i="down"></i>دریافت CSS همین وزن برای وب</button>
 <div class="row"><label>وزن فونت</label><bdi id="wn"></bdi></div>
 <div id="weights" class="segments"></div>
 <div class="row"><label for="size">اندازهٔ متن</label><output for="size" id="percent"></output></div>
@@ -45,6 +46,7 @@
 <div class="row colors"><label>رنگ متن</label><div id="swatches"></div><label class="custom" title="رنگ دلخواه"><i data-i="plus"></i><input id="color" type="color" aria-label="رنگ دلخواه"></label></div>
 <div class="row photo"><button id="photoBtn" class="muted"><i data-i="image"></i>تصویر زمینهٔ دلخواه</button><input hidden id="photo" type="file" accept="image/jpeg,image/png,image/webp"><button hidden id="remove" class="lilac">حذف تصویر</button></div>
 <div id="paper" hidden><div class="row"><label for="bg">رنگ زمینه</label><input type="color" value="#faf7ef" id="bg"></div></div>
+<a href="#studio" class="jump primary">دیدن نتیجه ↑</a>
 </section>
 <section class="board surface" aria-label="پیش‌نمایش">
 <div class="bar row">
@@ -77,7 +79,7 @@
 <div class="row"><h2>راهنمای استودیو</h2><button class="icon" id="close"><i data-i="x"></i>بستن</button></div>
 <h3>ساخت طرح</h3><p>کاربرد را انتخاب کن. برای تغییر سطر از اینتر استفاده کن. اندازه بر اساس فضای قاب محدود می‌شود. می‌توانی با نشان حاشیهٔ امن، جای نوشته را بررسی کنی. خطوط راهنما در خروجی نمی‌آیند.</p>
 <h3>رسمی و هوشمند</h3><p>حالت رسمی فقط متن و زمینهٔ ساده دارد. حالت هوشمند با مدل محلی شباهت متن، یکی از ۸ فضای تصویری را پیشنهاد می‌کند. تصویر با کد و متناسب با متن روی دستگاه ساخته می‌شود. این ابزار مدل مولد عمومی یا AGI نیست. پیشنهادهای غلط‌گیر محدود به چند خطای رایج‌اند و فقط با تأیید شما اعمال می‌شوند. متن به سرور فرستاده نمی‌شود.</p>
-<h3>تدوین و نصب</h3><p>برای قرار دادن نوشته روی ویدیو، PNG شفاف بگیر. گزینهٔ ویدیو یک کلیپ بی‌صدا از حرکت حروف می‌سازد و به پشتیبانی مرورگر وابسته است. فایل‌های TTF در برنامه‌های دیگر به‌صورت عادی کار می‌کنند. ابزارهای هوشمند مخصوص همین صفحه‌اند.</p>
+<h3>تدوین و نصب</h3><p>برای قرار دادن نوشته روی ویدیو، PNG شفاف بگیر. گزینهٔ ویدیو یک کلیپ بی‌صدا از حرکت حروف می‌سازد و به پشتیبانی مرورگر وابسته است. برای وب یا رابط کاربری، فایل CSS و فونت انتخابی را در یک پوشه نگه دار و کلاس haji-fa را روی متن بگذار. فایل‌های TTF در برنامه‌های دیگر به‌صورت عادی کار می‌کنند. ابزارهای هوشمند مخصوص همین صفحه‌اند.</p>
 <h3>مجوزها و اعتبار</h3><p>خانواده‌های این کارگاه بازطراحی‌هایی بر پایهٔ قاهره، میخک، وزیرمتن و پرستو هستند. برای بازتوزیع، مجوزهای همراه بسته را نگه دار. نمونه‌های ارسالی مرجع فرم و کاربرد بوده‌اند.</p><a href="studio/fonts/README.txt">جزئیات مجوزها</a> · <a href="studio/fonts/manifest.json">فهرست منابع</a>
 </dialog>
 <div id="status" role="status" aria-live="polite" hidden></div>
