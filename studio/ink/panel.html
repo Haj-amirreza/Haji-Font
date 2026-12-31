@@ -1,0 +1,61 @@
+<div class="ink-app tri-zone" id="ink-app">
+  <div class="ink-head">
+    <strong><span class="rgb" aria-hidden="true"><b></b><b></b><b></b></span> کارگاه خط</strong>
+    <div role="tablist" aria-label="محیط کار" class="tri-tabs">
+      <button class="tri" id="ink-a" role="tab" aria-selected="true" aria-controls="ink-draw">طراحی</button>
+      <button class="tri" id="ink-b" role="tab" aria-controls="ink-settings">کنترل‌ها</button>
+    </div>
+    <button class="tri primary" id="ink-save" aria-label="ذخیرهٔ خطوط پذیرفته‌شده به صورت PNG">SAVE ↓</button>
+  </div>
+  <div class="ink-banner"><h1>تکمیل طرح</h1><span dir="ltr">DOODLE FINISHER &nbsp; / &nbsp; 01</span></div>
+  <div id="ink-draw" class="ink-draw" role="tabpanel" aria-labelledby="ink-a">
+    <div class="ink-paper">
+      <div class="ink-key" dir="ltr"><b>X</b><span>خط شما</span><b>F(X)</b><span>پیشنهاد</span></div>
+      <canvas id="ink-canvas" width="1000" height="700" aria-label="کاغذ رسم با ماوس، قلم یا لمس"></canvas>
+      <div class="ink-side"><span id="ink-info" role="status" aria-live="polite"></span><span id="ink-count" dir="ltr"></span></div>
+    </div>
+    <div class="ink-tools">
+      <div class="ink-actions tri-row">
+        <button id="ink-accept" class="tri primary">پذیرش ✓</button>
+        <button id="ink-reject" class="tri">رد</button>
+        <button id="ink-undo" aria-label="واگرد" class="tri icon" title="واگرد">↶</button>
+        <button id="ink-clear" class="tri">پاک کردن</button>
+      </div>
+      <div class="tri-row" id="ink-picks"></div>
+      <div class="ink-sep"></div>
+      <div class="ink-label"><label for="ink-example">الگوی تمرین</label><span class="small">۱۲ طرح</span></div>
+      <div class="tri-row">
+        <select id="ink-example" class="tri"></select>
+        <button class="tri" id="ink-load">باز کردن</button>
+      </div>
+      <div class="ink-label"><label for="ink-progress">بخش رسم‌شده از نمونه</label></div>
+      <label class="tri slider"><input type="range" min="14" max="90" value="54" id="ink-progress" data-unit="%"><output for="ink-progress"></output></label>
+      <div class="ink-label"><span id="ink-hlabel">ویرایش نقاط مسیر</span><button class="tri switcher" id="ink-edit" role="switch" aria-checked="false" aria-labelledby="ink-hlabel"></button></div>
+      <p class="small" id="ink-hint">برای شروع تازه، پاک کردن را بزن و با یک حرکت شکل بکش. بنفش فقط پیش‌نمایش است. برای شکل ناشناخته ممکن است پیشنهادی نباشد.</p>
+    </div>
+  </div>
+  <div id="ink-settings" class="ink-set" role="tabpanel" aria-labelledby="ink-b" hidden>
+    <div>
+      <h2>ابزار رسم</h2>
+      <div class="ink-label"><label for="ink-weight">ضخامت قلم</label></div>
+      <label class="tri slider"><input id="ink-weight" type="range" min="2" max="22" value="10"><output for="ink-weight"></output></label>
+      <div class="ink-label"><span id="ink-gl">شبکهٔ راهنما</span><button id="ink-grid" class="tri switcher" role="switch" aria-checked="true" aria-labelledby="ink-gl"></button></div>
+      <div class="ink-label"><label for="ink-gain">حجم صدای آزمایشی</label></div>
+      <div class="tri-row" data-volume>
+        <button class="tri volume" aria-label="بی‌صدا">صدا</button>
+        <label class="tri slider"><input type="range" id="ink-gain" min="0" max="100" value="35" data-unit="%"><output for="ink-gain"></output></label>
+      </div>
+      <button class="tri" id="ink-beep">پخش صدای کوتاه</button>
+    </div>
+    <div>
+      <h2>جدایی رنگ‌ها</h2>
+      <div class="ink-label"><label for="ink-split">شدت افکت</label></div>
+      <label class="tri slider"><input type="range" id="ink-split" min="0" max="10" value="5"><output for="ink-split"></output></label>
+      <div class="ink-label"><label for="ink-duration">زمان بر حسب میلی‌ثانیه</label></div>
+      <label class="tri slider"><input type="range" id="ink-duration" min="150" max="900" step="10" value="430"><output for="ink-duration"></output></label>
+      <div class="tri-row"><button class="tri" id="ink-busy">آزمون بارگذاری</button><button class="tri" disabled>غیرفعال</button></div>
+      <p class="small">با کلیدهای جهت مقدار را تغییر بده. تنظیم «کاهش حرکت» دستگاه، افکت را خاموش می‌کند.</p>
+    </div>
+  </div>
+  <div class="ink-foot"><span>پیاده‌سازی مستقل · تطبیق هندسی محلی</span><span dir="ltr">HAJI FONT &nbsp; / &nbsp; OFFLINE</span></div>
+</div>
