@@ -1,33 +1,70 @@
 <!doctype html>
 <html lang="fa" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>دفتر دیداری حروف فارسی</title>
+<title>دفتر دیداری حروف</title>
 <style>
 *{box-sizing:border-box}body{background:#faf6ec;color:#142332;font:16px/1.8 Tahoma,sans-serif;margin:0}
 header{background:#142332;color:white;padding:26px 5vw}h1,h2,p{margin:0}h1{font-size:clamp(24px,4vw,45px)}
-nav{padding:12px 5vw;position:sticky;top:0;background:#baffb5;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+nav{padding:12px 5vw;background:#baffb5;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 input,select{font:inherit;padding:6px 10px;border:1px solid #142332;border-radius:8px;background:white;min-width:0}
 input{flex:1}main{margin:22px 5vw;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(330px,100%),1fr));gap:18px}
 article{background:white;border-radius:12px;padding:14px;border:1px solid #ddd}
 .pic{display:grid;place-items:center;background:#f3f3f3;height:230px;border-radius:6px;overflow:hidden}
 img{width:100%;height:230px;object-fit:contain}a{color:inherit}h2{font-size:20px;margin-top:12px}small{color:#08645c}
 article p{font-size:14px}output{font-weight:bold}
+
+.tags{margin-top:8px;padding:6px 10px;background:#e8f2ed;border-radius:6px;font-size:14px}
+button{background:#142332;color:white;font:inherit;border:0;padding:7px 14px;border-radius:8px;cursor:pointer}
+.pic{background:#f0efe9;text-align:center}.pic:focus-visible,a:focus-visible{outline:3px solid #066}
+input{flex-basis:220px}select{max-width:100%;text-overflow:ellipsis}.pic:not(:has(img)){height:54px}.show{width:100%;margin-top:6px}article{overflow-wrap:anywhere}
+#empty{text-align:center;padding:20px}
+@media(max-width:600px){select{flex:1 1 42%}header{font-size:14px}}
 </style>
-<header><h1>دفتر دیداری حروف فارسی</h1>نمونه‌های فونت‌ایران برای مطالعهٔ طراحی · برای جزئیات و مجوز روی نام بزنید.</header>
+<header><h1>دفتر دیداری حروف</h1>فرم و ضخامت به تصویر مربوط‌اند. برای جزئیات و مجوز روی نام بزنید.</header>
 <nav><input type="search" placeholder="نام، طراح یا سبک…" aria-label="جست‌وجو">
-<select aria-label="کاربرد"><option value="">همه</option><option>تیتر</option><option>متن</option><option value="unknown">نامشخص</option></select>
-<output aria-live="polite"></output></nav>
+<select id="usage" aria-label="دسته">دسته</select>
+<select id="publisher" aria-label="منبع">منبع</select>
+<select id="form" aria-label="فرم">فرم</select>
+<select id="stroke" aria-label="ضخامت">ضخامت</select>
+<select id="dots" aria-label="نقطه">نقطه</select>
+<select id="trial" aria-label="آزمون پیشنهادی">آزمون پیشنهادی</select>
+<button type="button">پاک کردن</button><output aria-live="polite"></output></nav>
+<div hidden id="empty">نمونه‌ای پیدا نشد. یکی از فیلترها را بردارید.</div>
 <main><!--cards--></main>
 <script>
-const q=document.querySelector('input'), use=document.querySelector('select')
+const q=document.querySelector('input'), picks=[...document.querySelectorAll('select')]
+const cards=[...document.querySelectorAll('article')]
 const norm=x=>x.replace(/ي/g,'ی').replace(/ك/g,'ک').replace(/[\s\u200cـ]/g,'').toLowerCase()
+for(const el of picks){
+ const label=el.getAttribute('aria-label')
+ el.replaceChildren(new Option(label+' · همه',''))
+ const values=new Set(cards.map(c=>c.dataset[el.id]||'نامشخص'))
+ for(const v of [...values].sort((a,b)=>a.localeCompare(b,'fa'))) el.add(new Option(label+' · '+v,v))
+ el.onchange=filter
+}
 function filter(){
  let count=0
- for(const card of document.querySelectorAll('article')){
-  card.hidden=Boolean((use.value && use.value!==(card.dataset.use||'unknown')) || !norm(card.textContent).includes(norm(q.value)))
+ const text=norm(q.value)
+ for(const card of cards){
+  card.hidden=picks.some(el=>el.value && el.value!==(card.dataset[el.id]||'نامشخص')) || !norm(card.textContent).includes(text)
   if(!card.hidden)count++
  }
- document.querySelector('output').textContent=count.toLocaleString('fa')+' قلم'
+ document.querySelector('output').textContent=count.toLocaleString('fa')+' نمونه'
+ document.getElementById('empty').hidden=!!count
 }
-q.oninput=use.onchange=filter
+for(const button of document.querySelectorAll('.show')){
+ button.onclick=()=>{
+  const link=button.previousElementSibling
+  const image=new Image()
+  image.referrerPolicy='no-referrer'
+  image.alt=button.closest('article').querySelector('h2').textContent
+  button.disabled=true
+  button.textContent='در حال دریافت…'
+  image.onload=()=>{link.replaceChildren(image);button.remove()}
+  image.onerror=()=>{button.textContent='تصویر باز نشد. لینک ناشر را ببینید.'}
+  image.src=link.href
+ }
+}
+q.oninput=filter
+document.querySelector('button').onclick=()=>{q.value='';for(const el of picks)el.value='';filter()}
 filter()
 </script></html>

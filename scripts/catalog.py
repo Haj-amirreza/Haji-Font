@@ -42,7 +42,8 @@ with sqlite3.connect('build/fonts.db') as db:
               ('persian_checks', Path('data/persian_checks.csv'), 'name'),
               ('iran', Path('data/iran.csv'), 'slug'),
               ('feedback', Path('data/feedback.csv'), 'slug,date'),
-              ('studios', Path('data/studios.csv'), 'slug')]
+              ('studios', Path('data/studios.csv'), 'slug'),
+              ('visual', Path('data/visual.csv'), 'slug')]
     db.execute('DROP VIEW IF EXISTS discovery')
     for table, file, key in tables:
         with file.open(encoding='utf8', newline='') as stream:
@@ -62,4 +63,15 @@ with sqlite3.connect('build/fonts.db') as db:
                   SELECT name, lang, topic, 'web', kind, application, url FROM resources
                   UNION ALL
                   SELECT name, lang, topic, 'lettering', kind, application, url FROM lettering''')
+    db.execute('DROP VIEW IF EXISTS specimens')
+    db.execute('''CREATE VIEW specimens AS
+        WITH sources AS (
+          SELECT slug, name, 'فونت‌ایران' AS publisher, 'fa' AS lang, designers,
+                 usage, style, weights, source, image, sha256 FROM iran
+          UNION ALL
+          SELECT slug, name, publisher, lang, designers, usage, style, weights,
+                 source, image, sha256 FROM studios
+        )
+        SELECT sources.*, form, stroke, dots, trial
+        FROM sources JOIN visual USING(slug, name)''')
     print('arabic subset', db.execute("SELECT count(*) FROM fonts WHERE ' '||subsets||' ' LIKE '% arabic %'").fetchone()[0])
