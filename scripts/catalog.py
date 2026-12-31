@@ -40,6 +40,8 @@ with sqlite3.connect('build/fonts.db') as db:
               ('lettering', Path('data/lettering.csv'), 'name'),
               ('design_cases', Path('data/design_cases.csv'), 'id'),
               ('applications', Path('data/applications.csv'), 'scenario'),
+              ('history', Path('data/history.csv'), 'source'),
+              ('revisions', Path('data/revisions.csv'), 'source,change'),
               ('masters', Path('data/masters.csv'), 'key'),
               ('persian_checks', Path('data/persian_checks.csv'), 'name'),
               ('iran', Path('data/iran.csv'), 'slug'),

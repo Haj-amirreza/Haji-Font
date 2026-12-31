@@ -113,3 +113,6 @@ python scripts/specimen.py
 [سورس، آزمون و نظر کاربران برای شش کاربرد](docs/applications.md) · [اتودها و شواهد انتشار](data/design_cases.csv) · [۲۹ بازخورد و تمرین](data/feedback.csv)
 
 برای بازسازی راهنما ابتدا `python scripts/catalog.py` و سپس `python scripts/applications.py` را اجرا کنید. انتخاب اولیهٔ منابع هر کاربرد در [جدول کاربردها](data/applications.csv) ثبت شده است. برای آزمون بعدی هر بار فقط یک متغیر مثل شکل نقطه را تغییر دهید و زمان خواندن، خطا و ترجیح را جدا ثبت کنید.
+
+### ۱۹ · تجربهٔ طراحان در ارتقای فونت
+[اولویت‌های طراحی و روش مقایسه](docs/upgrades.md) · [۲۴ تغییر و آزمایش بعدی](data/revisions.csv) · [۵۲۶ مدخل تاریخچه](data/history.csv)
