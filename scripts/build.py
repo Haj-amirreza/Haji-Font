@@ -136,6 +136,39 @@ def apply_sources(t, family):
         t['hmtx'][name] = (width, g.xMin)
 
 
+def tabular_persian(t):
+    """Reuse the reference font's tnum lookup and center the Persian designs."""
+    gsub = t['GSUB'].table
+    feature, = [r.Feature for r in gsub.FeatureList.FeatureRecord if r.FeatureTag == 'tnum']
+    lookup_index, = feature.LookupListIndex
+    lookup = gsub.LookupList.Lookup[lookup_index]
+    if lookup.LookupType != 1 or any(
+            lookup_index in r.Feature.LookupListIndex and r.FeatureTag != 'tnum'
+            for r in gsub.FeatureList.FeatureRecord):
+        raise ValueError('Expected a dedicated tnum single substitution')
+    subtable, = lookup.SubTable
+    mapping = subtable.mapping
+    gly, metrics = t['glyf'], t['hmtx']
+    digits = [t.getBestCmap()[ord(ch)] for ch in '۰۱۲۳۴۵۶۷۸۹']
+    cell = max(metrics[mapping.get(name, name)][0] for name in digits)
+    for i, name in enumerate(digits):
+        if name in mapping and i not in (0, 7, 8):
+            continue
+        alternate = mapping.get(name, name + '.tnum')
+        if name not in mapping and alternate in gly:
+            raise ValueError('Unexpected existing alternate: ' + alternate)
+        if any(k != name and v == alternate for k, v in mapping.items()):
+            raise ValueError('Shared tabular glyph: ' + alternate)
+        pen = TTGlyphPen(gly)
+        shift = round((cell - metrics[name][0]) / 2)
+        pen.addComponent(name, (1, 0, 0, 1, shift, 0))
+        gly[alternate] = pen.glyph()
+        gly[alternate].recalcBounds(gly)
+        metrics[alternate] = (cell, gly[alternate].xMin)
+        mapping[name] = alternate
+    t.setGlyphOrder(list(gly.glyphOrder))
+
+
 def generate(family, source, weight, cut, scale, stem):
     folder = fetch(inputs()[source])
     copyfile(folder/'OFL.txt', OUT/f'{source}-OFL.txt')
@@ -144,19 +177,20 @@ def generate(family, source, weight, cut, scale, stem):
     t.save(Path('build') / (family + '-base.ttf'))
     redraw(t, cut, scale, stem)
     apply_sources(t, family)
+    tabular_persian(t)
     if 'STAT' in t:
         del t['STAT']
     ps = family.replace(' ', '') + '-Regular'
     names = t['name']
     for n in [1, 2, 3, 4, 5, 6, 8, 16, 17, 25]:
         names.removeNames(nameID=n)
-    values = {1: family, 2: 'Regular', 3: '0.100;HAJI;' + ps, 4: family + ' Regular',
-              5: 'Version 0.100', 6: ps, 8: 'Haji Font project',
-              10: f'Modified {source} at weight {weight} by Haji Font. New dots and Persian 0, 7, 8. '
+    values = {1: family, 2: 'Regular', 3: '0.101;HAJI;' + ps, 4: family + ' Regular',
+              5: 'Version 0.101', 6: ps, 8: 'Haji Font project',
+              10: f'Modified {source} at weight {weight} by Haji Font. New dots and Persian 0, 7, 8. Updated Persian tabular digits. '
                   + (names.getDebugName(10) or 'See accompanying notices.')}
     for key, value in values.items():
         names.setName(value, key, 3, 1, 0x409)
-    t['head'].fontRevision = .1
+    t['head'].fontRevision = .101
     t['head'].macStyle &= ~3
     t['OS/2'].fsSelection = (t['OS/2'].fsSelection & ~33) | 64
     t['OS/2'].achVendID = 'HAJI'
