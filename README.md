@@ -1,10 +1,12 @@
 # کارگاه فونت حاجی | Haji Font
 
-[دانلود فایل گالری ۲۵۳ نمونه](https://github.com/Haj-amirreza/Haji-Font/raw/refs/heads/main/docs/gallery.html) · [روش استفاده](docs/visual.md)
+[دانلود فایل گالری ۳۰۵ نمونه](https://github.com/Haj-amirreza/Haji-Font/raw/refs/heads/main/docs/gallery.html) · [روش استفاده](docs/visual.md)
 
 [تصاویر ۱۵۴ قلم فونت‌ایران](docs/iran.md) · [مقایسهٔ ۱۸ قلم فارسی](docs/persian-proof.png) · [بازخوردها](docs/field-notes.md)
 
 اول فارسی برای زیرنویس، بازی، ریلز، پوستر و موشن‌تکست. بعد عربی و لاتین، با ارزیابی جداگانهٔ اهل زبان. هدف ساخت طرح قابل‌ویرایش، قابل‌آزمایش و دارای منشأ روشن است.
+
+[آلبوم ۵۲ نمونهٔ حروف‌نگاری از typo.zip](docs/typo/README.md) · [اطلاعات هر تصویر](data/typo.csv)
 
 ## دفتر کار
 

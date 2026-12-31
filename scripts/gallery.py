@@ -11,7 +11,9 @@ from urllib.request import urlopen
 from PIL import Image
 
 
+TYPO = 'https://raw.githubusercontent.com/Haj-amirreza/Haji-Font/main/docs/typo/'
 ALLOWED = (
+    TYPO,
     'https://fontiran.com/storage/uploads/images/',
     'https://maryamsoft.com/FontShop/fonts/',
     'https://fontamin.com/wp-content/uploads/',
@@ -28,7 +30,7 @@ def records(table):
 
 def specimens():
     visuals = {row['slug']: row for row in records('visual')}
-    for item in records('iran') + records('studios'):
+    for item in records('typo') + records('iran') + records('studios'):
         item.setdefault('publisher', 'فونت‌ایران')
         item.setdefault('lang', 'fa')
         tags = visuals.pop(item['slug'])
@@ -66,13 +68,19 @@ def main():
         slug, url = row['slug'], row['image']
         if not slug.replace('-', '').isalnum() or not url.startswith(ALLOWED):
             raise ValueError(slug)
+        uploaded = url.startswith(TYPO)
         file = cache / (slug + '.img')
+        if uploaded:
+            filename = slug.removeprefix('typo-') + '.jpg'
+            if url != TYPO + filename:
+                raise ValueError(slug)
+            file = Path('docs/typo') / filename
         local = False
         try:
             if file.exists() and not args.portable:
                 verify(file.read_bytes(), row)
                 local = True
-            elif args.fetch:
+            elif args.fetch and not uploaded:
                 time.sleep(1)
                 with urlopen(url, timeout=20) as r:
                     data = r.read(8000000)
@@ -86,6 +94,8 @@ def main():
         count += local
         src = '../' + file.as_posix() if local else url
         img = f'<img loading="lazy" alt="{escape(row["name"])}" src="{escape(src)}">' if local else 'دیدن تصویر در سایت ناشر ↗'
+        if uploaded and not local:
+            img = 'دیدن تصویر در مخزن ↗'
         preview = '' if local else '<button class="show" type="button">نمایش نمونه در کارت</button>'
         attrs = ' '.join(f'data-{key}="{escape(row[key])}"'
                          for key in ('publisher','usage','form','stroke','dots','trial'))

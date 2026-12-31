@@ -36,7 +36,7 @@ class IranCatalogTest(unittest.TestCase):
             self.assertTrue(row['image'].startswith(ALLOWED))
             self.assertNotIn(' ', row['source'] + row['image'])
             self.assertRegex(row['sha256'], '^[0-9a-f]{64}$')
-            self.assertIn(row['trial'], {'بازی', 'پوستر', 'زیرنویس', 'موشن', 'ریلز', 'بازبینی'})
+            self.assertIn(row['trial'], {'برند', 'بازی', 'پوستر', 'زیرنویس', 'موشن', 'ریلز', 'بازبینی'})
 
     def test_portable_gallery(self):
         from html.parser import HTMLParser

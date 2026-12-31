@@ -43,6 +43,7 @@ with sqlite3.connect('build/fonts.db') as db:
               ('iran', Path('data/iran.csv'), 'slug'),
               ('feedback', Path('data/feedback.csv'), 'slug,date'),
               ('studios', Path('data/studios.csv'), 'slug'),
+              ('typo', Path('data/typo.csv'), 'slug'),
               ('visual', Path('data/visual.csv'), 'slug')]
     db.execute('DROP VIEW IF EXISTS discovery')
     for table, file, key in tables:
@@ -71,6 +72,9 @@ with sqlite3.connect('build/fonts.db') as db:
           UNION ALL
           SELECT slug, name, publisher, lang, designers, usage, style, weights,
                  source, image, sha256 FROM studios
+          UNION ALL
+          SELECT slug, name, publisher, lang, designers, usage, style, weights,
+                 source, image, sha256 FROM typo
         )
         SELECT sources.*, form, stroke, dots, trial
         FROM sources JOIN visual USING(slug, name)''')
