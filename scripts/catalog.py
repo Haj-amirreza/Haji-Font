@@ -33,14 +33,24 @@ if '--refresh' in sys.argv:
 Path('build').mkdir(exist_ok=True)
 with sqlite3.connect('build/fonts.db') as db:
     db.execute('BEGIN')
-    for table, file in [('fonts', catalog), ('references_only', Path('data/references.csv'))]:
+    tables = [('fonts', catalog, 'family'),
+              ('references_only', Path('data/references.csv'), 'family'),
+              ('channels', Path('data/channels.csv'), 'handle'),
+              ('resources', Path('data/resources.csv'), 'name')]
+    db.execute('DROP VIEW IF EXISTS discovery')
+    for table, file, key in tables:
         with file.open(encoding='utf8', newline='') as stream:
             reader = csv.reader(stream)
             columns = next(reader)
             if not all(c.isidentifier() for c in columns):
                 raise ValueError(columns)
             db.execute(f'DROP TABLE IF EXISTS {table}')
-            db.execute(f'CREATE TABLE {table} ({",".join(columns)}, PRIMARY KEY(family))')
+            db.execute(f'CREATE TABLE {table} ({",".join(columns)}, PRIMARY KEY({key} COLLATE NOCASE))')
             db.executemany(f'INSERT INTO {table} VALUES ({",".join("?" for _ in columns)})', reader)
         print(table, db.execute(f'SELECT count(*) FROM {table}').fetchone()[0])
+    db.execute('''CREATE VIEW discovery AS
+                  SELECT handle AS name, lang, topic, 'telegram' AS platform,
+                         scope AS kind, experiment AS application, url FROM channels
+                  UNION ALL
+                  SELECT name, lang, topic, 'web', kind, application, url FROM resources''')
     print('arabic subset', db.execute("SELECT count(*) FROM fonts WHERE ' '||subsets||' ' LIKE '% arabic %'").fetchone()[0])

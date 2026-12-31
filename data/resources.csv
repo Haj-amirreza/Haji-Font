@@ -1,0 +1,31 @@
+name,lang,kind,topic,application,url
+وزیرمتن,fa,specimen,type,مرجع فارسی برای مقایسه کادر با پایه,https://rastikerdar.github.io/vazirmatn/
+ویراستاران,fa,editorial,proof,ویرایش و درست‌نویسی متن آزمون,https://virastaran.net/
+Parsivar,en,code,proof,اصلاح نیم‌فاصله فارسی پیش از چیدمان با تأیید انسانی,https://github.com/ICTRC/Parsivar
+ParsBERT,en,model,proof,مدل پایه فهم فارسی برای پژوهش تشخیص خطا و ابهام,https://github.com/hooshvare/parsbert
+ALReq,en,spec,layout,اتصال وابسته به بافت در فارسی و عربی,https://www.w3.org/TR/alreq/#multi-context-joining
+عرب‌آیز,ar,community,layout,تجربه بومی‌سازی رابط عربی در نرم‌افزار آزاد,https://www.arabeyes.org/
+CAMeL Tools,en,code,proof,تحلیل زبان و گویش‌های عربی در دیالوگ,https://github.com/CAMeL-Lab/camel_tools
+دليل هندسة التلقين,ar,guide,prompt,طراحی و تغییر کنترل‌شده دستور عربی ویراستار,https://www.promptingguide.ai/ar
+Khatt Foundation,en,community,type,پژوهش طراحی حروف و آشنایی با طراحان خط عربی,https://www.khtt.net/
+Glyphsets,en,code,type,شروع چک‌لیست پوشش نویسه برای توسعه خانواده,https://github.com/googlefonts/glyphsets
+FontDiffuser,en,research,type,تولید تصویر گلیف از یک نمونه و بررسی محدودیت در فرم متصل,https://github.com/yeungchenwa/FontDiffuser
+FFG benchmarks,en,research,type,مقایسه روش‌های تولید گلیف با نمونه کم,https://github.com/clovaai/fewshot-font-generation
+AnyText2,en,research,image,آزمون کنترل شکل و رنگ متن در تصویر,https://github.com/tyxsspa/AnyText2
+TextDiffuser-2,en,research,image,مقایسه رندر مولد متن با حروف‌چینی واقعی,https://github.com/microsoft/unilm/tree/master/textdiffuser-2
+ruDALL-E,en,model,image,مطالعه نمونه‌های تصویرسازی از متن روسی,https://github.com/ai-forever/ru-dalle
+Whisper,en,code,subtitle,نسخه پایه پیاده‌سازی گفتار و زمان‌بندی اولیه,https://github.com/openai/whisper
+faster-whisper,en,code,subtitle,اندازه‌گیری سرعت و حافظه روی همان فایل صدا,https://github.com/SYSTRAN/faster-whisper
+Subtitle Edit,en,code,subtitle,بازبینی دستی زمان‌بندی و شکست سطر,https://github.com/SubtitleEdit/subtitleedit
+Tesseract fas,en,model,ocr,مدل فارسی برای سنجش بازخوانی زیرنویس رندرشده,https://github.com/tesseract-ocr/tessdata_best/blob/main/fas.traineddata
+PaddleOCR,en,code,ocr,گزینه دوم تشخیص متن با بررسی پشتیبانی زبان هر مدل,https://github.com/PaddlePaddle/PaddleOCR
+manga-ocr,en,code,ocr,نمونه تخصصی خواندن نوشته ژاپنی در تصویر داستانی,https://github.com/kha-white/manga-ocr
+Design avec FontForge,fr,guide,type,کتاب طراحی فونت با ابزار متن‌باز,https://designwithfontforge.com/fr-FR/
+Unos Tipos Duros,es,editorial,type,تاریخ و تمرین تایپوگرافی لاتین,https://www.unostiposduros.com/
+Tipografos,pt,editorial,type,ترکیب‌بندی و تناسب الفبای لاتین,https://www.tipografos.net/
+type.today,ru,editorial,type,مطالعه مقایسه‌ای فونت‌های تیتر و متن,https://type.today/ru
+CLReq,zh,spec,layout,فاصله و عرض نشانه‌ها در چینی,https://www.w3.org/TR/clreq/#punctuation_width_adjustment
+JLReq,ja,spec,layout,ممنوعیت شروع خط با بعضی نشانه‌های ژاپنی,https://www.w3.org/TR/jlreq/#characters_not_starting_a_line
+KLReq,ko,spec,layout,پهنای متناسب حروف هانگول,https://www.w3.org/TR/klreq/#fonts-proportional
+Hello Agents,zh,guide,automation,مطالعه ساخت دستیار برای طبقه‌بندی گزارش آزمون,https://github.com/datawhalechina/hello-agents
+Hugging Face LLM Course,es,guide,proof,مبانی مدل‌های زبانی برای طراحی آزمون غلط‌یاب,https://huggingface.co/learn/llm-course/es/chapter1/1

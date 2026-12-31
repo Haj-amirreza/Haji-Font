@@ -65,3 +65,6 @@ python scripts/specimen.py
 
 ### ۶ · جست‌وجوی چندزبانه
 [۱۸ کانال تازه به ۶ زبان](data/channels.csv) همراه با پست نمونه و [پیشنهاد آزمون برای هر سه فونت](docs/discovery.md). کانال تخصصی، رسانه و مرجع طراحی از هم جدا شده‌اند.
+
+### ۷ · جست‌وجو در منابع
+[۳۰ مرجع فنی و آموزشی وب](data/resources.csv) و ۱۸ کانال به ۱۰ زبان در مجموع. با `python3 scripts/catalog.py` بانک را بسازید و مثلاً با `python3 scripts/find.py --topic subtitle` هفت منبع زیرنویس را بیابید. [راهنمای فیلترها و برنامهٔ آزمایش بعدی](docs/discovery.md).
