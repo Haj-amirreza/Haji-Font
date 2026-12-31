@@ -1,6 +1,6 @@
 # راهنمای استودیوی فارسی ۰٫۲۰۰
 
-[نسخهٔ تک‌فایلی HTML](https://github.com/Haj-amirreza/Haji-Font/releases/download/studio-v0.200/Haji-Font.html) · [بستهٔ کامل فونت‌ها](studio/Haji-All.zip) · [فقط خانواده‌های حاجی](studio/Haji-Studio.zip)
+[نسخهٔ تک‌فایلی HTML](https://github.com/Haj-amirreza/Haji-Font/raw/refs/heads/main/offline/Haji-Font.html) · [دانلود ZIP استودیوی آفلاین](https://github.com/Haj-amirreza/Haji-Font/raw/refs/heads/main/offline/Haji-Font-Offline.zip) · [بستهٔ کامل فونت‌ها](studio/Haji-All.zip) · [فقط خانواده‌های حاجی](studio/Haji-Studio.zip)
 
 فایل HTML را دانلود و با یک نسخهٔ به‌روز از Chrome، Firefox یا Safari باز کنید. نمایشگر داخلی بعضی پیام‌رسان‌ها اجرای جاوااسکریپت را محدود می‌کند. کارگاه به سرور هوش مصنوعی متصل نمی‌شود. متن، نظر و تصویر شخصی به جایی ارسال نمی‌شود. برای باز کردن دوبارهٔ طرح، متن و تنظیمات را جدا نگه دارید. صفحه پروژه‌ها را ذخیره نمی‌کند.
 
