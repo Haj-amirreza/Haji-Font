@@ -1,5 +1,19 @@
 # کارگاه فونت حاجی | Haji Font
 
+## نسخهٔ آزمایشی ۰٫۳۰۰
+
+[دانلود استودیوی آفلاین](https://github.com/Haj-amirreza/Haji-Font/raw/refs/heads/feature/haji-readable-ui/offline/Haji-Next.html) · [دموی سه‌رنگ و تکمیل نقاشی](https://github.com/Haj-amirreza/Haji-Font/raw/refs/heads/feature/haji-readable-ui/offline/Haji-Doodle.html) · [آرکید آفلاین](https://github.com/Haj-amirreza/Haji-Font/raw/refs/heads/feature/haji-readable-ui/offline/Haji-Arcade.html)
+
+[۳۴ وزن و آزمایش خوانایی](https://github.com/Haj-amirreza/Haji-Font/raw/refs/heads/feature/haji-readable-ui/docs/next/Haji-Next.zip) · [۲۲۰ وزن اطلس](https://github.com/Haj-amirreza/Haji-Font/raw/refs/heads/feature/haji-readable-ui/docs/next/Haji-Atlas.zip) · [فونت سه‌بازی](https://github.com/Haj-amirreza/Haji-Font/raw/refs/heads/feature/haji-readable-ui/docs/next/Haji-Arcade.zip) · [سورس کنترل‌ها و تکمیل‌گر](https://github.com/Haj-amirreza/Haji-Font/raw/refs/heads/feature/haji-readable-ui/docs/next/Haji-Doodle.zip)
+
+HTML را دانلود و با مرورگر باز کنید. استودیو متن نمونه را در دو نسخه کنار هم می‌سنجد. در دموی نقاشی برای امتحان کردن اسلایدر، حجم و حرکت، تب «کنترل‌ها» را بزنید. هیچ حساب یا API لازم نیست.
+
+[مقایسهٔ قبل و بعد و گزارش آزمون](docs/next/) · [ساخت از سورس](docs/next/build.md) · [منابع و مجوزها](docs/next/research.md)
+
+![دموی تکمیل‌گر با کنترل‌های سه‌رنگ](docs/next/controls.png)
+
+## نسخهٔ قبلی ۰٫۲۰۰
+
 [دانلود استودیو به صورت HTML آفلاین](https://github.com/Haj-amirreza/Haji-Font/raw/refs/heads/main/offline/Haji-Font.html) · [دانلود ZIP استودیوی آفلاین](https://github.com/Haj-amirreza/Haji-Font/raw/refs/heads/main/offline/Haji-Font-Offline.zip) · [۶۰ فایل فونت و مجوزها](https://github.com/Haj-amirreza/Haji-Font/raw/main/docs/studio/Haji-All.zip) · [راهنمای ۱۲ کاربرد](docs/studio-guide.md)
 
 ![پیش‌نمایش استودیوی حاجی فونت](docs/studio-preview.png)
