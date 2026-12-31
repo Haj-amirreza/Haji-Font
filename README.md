@@ -20,3 +20,15 @@
 SELECT family, axes, source FROM fonts
 WHERE ' '||subsets||' ' LIKE '% arabic %' AND axes LIKE '%wght:%';
 ```
+
+### ۳ · آزمون و کاربرد
+[شواهد و طرح آزمون انسانی](docs/uses.md) و [خروجی هشت فونت](data/checks.csv). پنج فایل تمام معیارهای محدود را گذراندند. Cairo فاقد «ۀ»، Markazi Text فاقد «ۀ٪» و Oswald نمونهٔ کنترل لاتین است. سپس ابزار طراحی و بازبینی را انتخاب کنید.
+
+```sh
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements.txt
+python scripts/check.py
+```
+
+بار اول فایل‌های باز را با مجوز در `.cache` دریافت می‌کند. اجراهای بعدی محلی هستند و هش دوباره کنترل می‌شود.
