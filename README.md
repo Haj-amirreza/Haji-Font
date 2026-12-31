@@ -81,3 +81,6 @@ python scripts/specimen.py
 [۲۰ منبع قابل‌ویرایش](data/masters.csv) · [گزارش آزمایش](docs/persian.md)
 
 ![مقایسه ۱۸ فونت فارسی](docs/persian-proof.png)
+
+### ۱۱ · بازخورد فارسی
+[مرور دیدگاه‌های هشت خانواده و پیش‌نمایش فهرست اولیه تلگرام](docs/field-notes.md) · [آزمایش‌های پیشنهادی](data/feedback.csv)
