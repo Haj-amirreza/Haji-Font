@@ -17,11 +17,15 @@ class DiscoveryTest(unittest.TestCase):
                 for row in csv.DictReader(stream):
                     cls.rows.append(dict(row, platform=platform))
 
+        with Path('data/research.csv').open(encoding='utf8') as stream:
+            for row in csv.DictReader(stream):
+                cls.rows.append(dict(row, platform='github', lang='mul', url=row['evidence']))
+
     def test_evidence(self):
         self.assertEqual(len(self.rows), len({r['url'].lower() for r in self.rows}))
         for row in self.rows:
             self.assertNotIn(None, row)
-            self.assertTrue(all(row.values()))
+            self.assertTrue(all(v for k, v in row.items() if k != "license_file"))
             self.assertTrue(row['url'].startswith('https://'))
             if row['platform'] == 'telegram':
                 channel, post = row['url'].rsplit('/', 1)
@@ -29,7 +33,7 @@ class DiscoveryTest(unittest.TestCase):
                 self.assertTrue(post.isdigit())
 
     def test_filters(self):
-        for filters in [{}, {'topic': 'lettering'}, {'platform': 'lettering', 'lang': 'fa'}, {'topic': 'subtitle'}, {'lang': 'ar'},
+        for filters in [{}, {'platform':'github','kind':'مهارت'}, {'topic': 'lettering'}, {'platform': 'lettering', 'lang': 'fa'}, {'topic': 'subtitle'}, {'lang': 'ar'},
                         {'platform': 'web', 'topic': 'type'},
                         {'platform': 'telegram', 'scope': 'ai'}]:
             with self.subTest(filters=filters):

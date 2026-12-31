@@ -44,6 +44,10 @@ with sqlite3.connect('build/fonts.db') as db:
               ('feedback', Path('data/feedback.csv'), 'slug,date'),
               ('studios', Path('data/studios.csv'), 'slug'),
               ('typo', Path('data/typo.csv'), 'slug'),
+              ('source_archives', Path('data/source_archives.csv'), 'key'),
+              ('research', Path('data/research.csv'), 'repo'),
+              ('font_index', Path('data/font_index.csv'), 'family'),
+              ('channel_review', Path('data/channel_review.csv'), 'handle'),
               ('visual', Path('data/visual.csv'), 'slug')]
     db.execute('DROP VIEW IF EXISTS discovery')
     for table, file, key in tables:
@@ -63,7 +67,9 @@ with sqlite3.connect('build/fonts.db') as db:
                   UNION ALL
                   SELECT name, lang, topic, 'web', kind, application, url FROM resources
                   UNION ALL
-                  SELECT name, lang, topic, 'lettering', kind, application, url FROM lettering''')
+                  SELECT name, lang, topic, 'lettering', kind, application, url FROM lettering
+                  UNION ALL
+                  SELECT repo, 'mul', topic, 'github', kind, application, evidence FROM research''')
     db.execute('DROP VIEW IF EXISTS specimens')
     db.execute('''CREATE VIEW specimens AS
         WITH sources AS (

@@ -34,13 +34,18 @@ def render():
         fetch(row['license_url'], row['license_sha256'])
         if row['render_url']:
             fonts[row['name']] = fetch(row['render_url'], row['render_sha256'])
+    checks = []
+    for name, path in list(fonts.items()):
+        cmap, _, _, zwnj, samples = inspect_font(path)
+        checks.append([name,cmap,zwnj,samples])
+        if not zwnj or any(ch in cmap for ch in 'پشتپنجرهشبمیگذرد۰۱۲۳۴۵۶۷۸۹'):
+            del fonts[name]
     navy, beige, green = '#142332', '#faf6ec', '#baffb5'
     image = Image.new('RGB', (1440, 160 + 118*len(fonts)), navy)
     draw = ImageDraw.Draw(image)
     label = lambda size: ImageFont.truetype(str(fonts['وزیرمتن']), size)
     draw.text((1380, 70), 'یک عبارت، چند قلم', anchor='rm', font=label(49), fill=green)
     draw.text((60, 70), 'HAJI   /   FA     +     48 PX', anchor='lm', font=label(28), fill=green)
-    checks = []
     for i, (name, path) in enumerate(fonts.items()):
         y = 140 + i*118
         draw.rectangle((26,y,1414,y+115), fill=beige if i%2 == 0 else '#e7eee9')
@@ -51,8 +56,6 @@ def render():
             if bounds[0] < (485 if x==1110 else 30) or bounds[3] >= y+115:
                 raise ValueError((name, text, bounds))
             draw.text((x,y+70), text, anchor='rs', font=sample, language='fa', fill=navy)
-        cmap, _, _, zwnj, samples = inspect_font(path)
-        checks.append([name,cmap,zwnj,samples])
     with open('data/persian_checks.csv','w',encoding='utf8',newline='') as out:
         csv.writer(out, lineterminator='\n').writerows([
             ['name','missing_fa','zwnj_changes_join','samples_no_notdef'],*checks])

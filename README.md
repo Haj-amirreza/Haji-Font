@@ -2,7 +2,7 @@
 
 [دانلود فایل گالری ۳۰۵ نمونه](https://github.com/Haj-amirreza/Haji-Font/raw/refs/heads/main/docs/gallery.html) · [روش استفاده](docs/visual.md)
 
-[تصاویر ۱۵۴ قلم فونت‌ایران](docs/iran.md) · [مقایسهٔ ۱۸ قلم فارسی](docs/persian-proof.png) · [بازخوردها](docs/field-notes.md)
+[تصاویر ۱۵۴ قلم فونت‌ایران](docs/iran.md) · [مقایسهٔ ۲۱ قلم فارسی](docs/persian-proof.png) · [بازخوردها](docs/field-notes.md)
 
 اول فارسی برای زیرنویس، بازی، ریلز، پوستر و موشن‌تکست. بعد عربی و لاتین، با ارزیابی جداگانهٔ اهل زبان. هدف ساخت طرح قابل‌ویرایش، قابل‌آزمایش و دارای منشأ روشن است.
 
@@ -101,3 +101,6 @@ python scripts/specimen.py
 
 ### ۱۴ · فیلترهای دیداری
 [راهنما، محدودیت‌ها و تمرین طراحی](docs/visual.md) · [برچسب‌های ۲۵۳ تصویر](data/visual.csv) · [نسخهٔ سبک گالری](docs/gallery.html)
+
+### ۱۵ و ۱۶ · آرشیو ارسالی و پژوهش
+[آلبوم تصاویر](docs/typo/README.md) · [گزارش جست‌وجو](docs/research-update.md) · [مخازن و مهارت‌ها](data/research.csv) · [منابع قابل‌ویرایش](data/source_archives.csv) · [بررسی ۳۰ کانال](data/channel_review.csv)
