@@ -1,0 +1,51 @@
+/* Adapt the existing editor without changing its layout or A4 print sheet. */
+@media screen {
+ :root{--wash:#09090b;--ink:#fafafa;--v:#cbbaff;--muted:#c0bfc9;--lav:#302345;--line:#39393d;--split:5px;--duration:430ms;color-scheme:dark}
+ header,.surface,#library button,.usewrap .icon,.switch,.select,dialog{background:var(--wash);color:var(--ink);box-shadow:none}
+ header{border-top:1px solid var(--line)}
+ #stage{background:radial-gradient(#39393d .8px,transparent 1px) 0 0/18px 18px,#151518}
+ #stage.big{background:#121215}
+ #tools textarea{color:var(--ink);background:#19191c;border-color:#aaa}
+ #studio :is(button,a,select,input),header :is(a,button),footer :is(a,button),dialog button{min-height:44px;min-width:44px}
+ #studio :is(button,a,select),header :is(button,a),footer :is(button,a){color:inherit}
+ #studio :is(.bar,.bottom,.colors),footer{flex-wrap:wrap}
+ #studio .colors>label:first-child{width:100%}
+ #swatches{gap:4px;flex-wrap:wrap}
+ #swatches button,.custom{width:44px;height:44px;box-shadow:none;border:1px solid white}
+ #studio :is(#size,#bg),#studio .custom{flex-shrink:0}
+ #studio #size{height:44px;margin:0;background:none!important}
+ #studio .editor-range label{width:100%}
+ #workbench .license-list{min-height:44px;width:fit-content;margin-top:12px;white-space:normal;color:var(--dim);font-size:14px;text-decoration:underline;text-underline-offset:4px}
+ #size::-webkit-slider-thumb{height:23px;width:23px;border:0}
+ #size::-moz-range-thumb{height:23px;width:23px;border:0;border-radius:50%;background:white}
+ #studio :is(.switch,.segments){gap:9px;padding:0}
+ #studio .segments button{flex:1 0 50px}
+ #studio :is(.select,.chooser,.export){height:auto;overflow:visible}
+ #studio :is(.uses,.segments){padding:6px;gap:8px}
+ #studio :is(.bar,.bottom){gap:12px}
+ #studio :is(.icon,.switch button,.segments button,.uses button,.select,.chooser,.export,.primary,#print),header .download{
+  position:relative;border:1px solid white;border-radius:40px;color:white;background:#09090b;isolation:isolate;box-shadow:none
+ }
+ #studio :is(.icon,.switch button,.segments button,.uses button,.select,.chooser,.export,.primary,#print)::before,header .download::before{
+  content:'';position:absolute;inset:-1px;z-index:-1;border-radius:inherit;pointer-events:none
+ }
+ #studio :is(button,[href],.select,.chooser,.export):not(:disabled):is(:focus-within,:active)::before,header .download:focus-visible::before{animation:tri-pulse var(--duration) ease-out}
+ @media (hover:hover){
+  #studio :is(button,[href],.select,.chooser,.export):not(:disabled):hover::before,header .download:hover::before{animation:tri-pulse var(--duration) ease-out}
+ }
+ #studio :is(.primary,.icon[aria-pressed=true],.switch button[aria-pressed=true],.segments button[aria-pressed=true],.uses button[aria-pressed=true]),header .download{color:#09090b;background:#fff}
+ #studio :is(#proof,#docNote,#count),dialog p,#library small{color:#ceccd6}
+ #studio .custom:focus-within,:focus-visible{outline:3px solid #ffd970;outline-offset:3px}
+ #studio :is(.icon,.custom){flex:none}
+ #studio .bar .actions{gap:9px}
+ #studio .bottom #print{padding-inline:10px}
+ #studio .row.titleRow a{min-width:auto}
+ #studio #library button{border:1px solid var(--line)}
+ #studio #library button:hover{border-color:white}
+ #studio .jump.primary{width:100%}
+ #workbench .slider output,#workbench #atlasCards small{color:inherit}
+ @media(max-width:370px){header .top{flex-wrap:wrap;height:auto;padding-block:9px}header .download{margin:0}}
+ @media(prefers-reduced-motion:reduce){
+  *::before,*::after,*{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+ }
+}

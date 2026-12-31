@@ -1,0 +1,60 @@
+<section class="tri-zone" id="workbench" aria-label="کارگاه سنجش">
+<div class="lab-in">
+<div class="lab-head">
+ <strong><span class="rgb" aria-hidden="true"><b></b><b></b><b></b></span> حاجی فونت</strong>
+ <div role="tablist" aria-label="کارگاه" class="tri-tabs">
+  <button class="tri" id="tRead" role="tab" aria-selected="true" aria-controls="reading">خوانایی</button>
+  <button class="tri" id="tAtlas" role="tab" aria-controls="allAtlas">اطلس ۵۵</button>
+  <button class="tri" id="tCopy" role="tab" aria-controls="words">نگارش</button>
+  <button class="tri" id="tCode" role="tab" aria-controls="syntax">کد</button>
+ </div>
+ <a class="tri" href="#studio">استودیو ↓</a>
+</div>
+<div role="tabpanel" aria-labelledby="tRead" id="reading">
+ <div class="lab-title"><h1>آزمون خوانایی</h1><span>TYPE PROOF &nbsp; / &nbsp; 0.3</span></div>
+ <div class="lab-grid">
+  <div class="lab-panel">
+   <label for="lf">خانواده و کاربرد</label><select class="tri" id="lf"></select>
+   <div class="tri-row" id="lw"></div>
+   <label for="ls">اندازهٔ حروف به پیکسل</label>
+   <label class="tri slider"><input id="ls" type="range" min="11" max="90" value="28"><output for="ls"></output></label>
+   <div class="tri-row" id="langs"></div>
+   <textarea id="draft" aria-label="متن نمونه" dir="auto" maxlength="850" rows="3"></textarea>
+   <div class="tri-row"><button id="night" role="switch" aria-checked="false" class="tri switcher" aria-label="نمای تیره"></button>نمای تیره</div>
+  </div>
+  <div class="lab-paper" id="comparison">
+   <div><small id="oldName"></small><div class="proofline" id="oldLine" dir="auto"></div></div>
+   <div><small id="newName"></small><div class="proofline" id="newLine" dir="auto"></div></div>
+   <div class="lab-under"><span id="labNote"></span><span id="labMeasure" dir="ltr"></span></div>
+  </div>
+ </div>
+ <div class="tri-row lab-tools"><button class="tri primary" id="labApply">ارسال به استودیو</button><a class="tri" id="labDl" download>دریافت WOFF2 ↓</a><button class="tri" id="labSave" dir="ltr">SAVE PNG</button></div>
+</div>
+<div role="tabpanel" aria-labelledby="tAtlas" id="allAtlas" hidden>
+ <div class="lab-title"><h1>اطلس حروف</h1><span>۵۵ خانواده · ۲۲۰ وزن</span></div>
+ <div class="tri-row"><input id="atlasText" placeholder="متن دلخواه برای همهٔ طرح‌ها" maxlength="55" aria-label="متن دلخواه"><select id="atlasUse" class="tri" aria-label="کاربرد"></select><button class="tri" id="sameText">پخش زنده</button></div>
+ <p class="small">هر طرح را برای مشاهدهٔ چهار وزن و مقایسه با تصویر مرجع باز کن. شماره‌های ۴۰ و ۴۹ برداشت دوم‌اند.</p>
+ <div id="atlasCards"></div>
+ <dialog id="atlasView"><div class="lab-head"><strong id="atlasName"></strong><button class="tri icon" id="atlasClose" aria-label="بستن">×</button></div>
+ <div id="atlasDetails"><img id="atlasPhoto" alt="عکس مرجع ارسالی"><div id="atlasCuts"></div></div><p id="atlasNote"></p></dialog>
+</div>
+<div role="tabpanel" id="words" aria-labelledby="tCopy" hidden>
+ <div class="lab-title"><h1>بازبینی فارسی</h1><span>RULES &nbsp; / &nbsp; LOCAL</span></div>
+ <div class="lab-grid"><div class="lab-panel"><p>برای هر تغییر دلیل را بررسی کن. بررسی هکسره قطعی نیست.</p><div id="hints"></div></div>
+ <div><textarea id="editText" aria-label="متن نگارش" rows="6" dir="auto" maxlength="4000">من  می روم كتابه من را بگیرم ،بعد می نویسم. «في كتابي»</textarea>
+ <div class="tri-row"><button class="tri" id="editBack">واگرد</button><button class="tri" id="editSend">ارسال به استودیو</button></div>
+ <p class="small">فونت نگارش می‌تواند زیر فاصلهٔ اضافه خط بکشد. فهرست پیشنهادها مستقل از پشتیبانی مرورگر است. وضعیت ادعاهای متن بدون شاهد نامشخص است.</p></div></div>
+</div>
+<div role="tabpanel" id="syntax" aria-labelledby="tCode" hidden>
+ <div class="lab-title"><h1>حاجی کد</h1><span>ASCII &nbsp; / &nbsp; 1229 UNITS</span></div>
+ <p>نمونهٔ جاوااسکریپت را ویرایش کن. ردیف اول از خود فونت رنگی استفاده می‌کند. ردیف دوم با واژه‌خوان محلی رنگ می‌گیرد.</p>
+ <textarea id="codeDraft" rows="5" spellcheck="false" dir="ltr" aria-label="ویرایش کد">// بررسی عدد و حرف
+const id = "0Ol1I";
+if (id = 7) return id != 8;
+const ok = value => value == 12;</textarea>
+ <pre id="lexed" dir="ltr"></pre><p id="lint" aria-live="polite"></p>
+ <p class="small">این بررسی محدود است. کد اجرا نمی‌شود و همهٔ خطاهای زبان را نمی‌یابد. فارسیِ توضیحات اتصال طبیعی دارد.</p>
+</div>
+<div id="labStatus" role="status"></div>
+<a class="license-list" href="data:text/plain;charset=utf-8;base64,{{CREDITS}}" download="Haji-Notices.txt">دریافت مجوزها و منابع فونت‌های تازه ↓</a>
+</div></section>

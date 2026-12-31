@@ -1,0 +1,53 @@
+#workbench{padding:22px 0 42px;font-family:ui,Tahoma,sans-serif}
+.lab-in{width:min(1210px,93%);margin:auto}
+.lab-head,.lab-title,.lab-under{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px}
+.lab-head{padding-bottom:20px;border-bottom:1px solid var(--line)}
+.lab-head strong{display:flex;align-items:center;gap:14px;font-size:23px}
+.lab-title{padding:28px 0}
+#workbench h1{font:clamp(34px,4vw,55px)/1.45 brand,ui,Tahoma}
+.lab-title>span,.lab-under span+span{font:14px ui,monospace;color:#aaa}
+.lab-grid{display:grid;grid-template-columns: minmax(290px,30%) minmax(0,1fr);gap:4%}
+.lab-panel{display:flex;flex-direction:column;gap:14px}
+#workbench .tri.slider{flex:none}
+#workbench .tri-row{gap:9px}
+#workbench select{appearance:auto;padding-inline:15px;max-width:100%}
+#workbench textarea,#atlasText{background:#18181c;min-height:90px;max-height:380px;color:white;border:1px solid #838388;font:17px/1.8 ui;padding:12px 17px;border-radius:14px}
+#atlasText{min-height:46px;min-width:0;flex:1}
+#workbench .lab-paper{border-radius:24px;padding:24px 4%;display:grid;grid-template-rows:1fr 1fr auto;background:#faf9f5;color:#18171b}
+#workbench .lab-paper.night{background:#1b1b1e;color:white}
+.lab-paper>div{padding-block:14px}
+.lab-paper>div+div{border-top:1px solid #918c8a77}
+.lab-paper small,.lab-under{font:14px ui,Tahoma;color:#6031aa}
+.lab-paper.night :is(small,.lab-under){color:#c4a4ff}
+.lab-paper:not(.night) .lab-under span+span{color:#585463}
+.proofline{margin:12px 0;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.9;font-weight:400}
+.lab-tools{margin-top:24px}
+#workbench .small,#workbench p,#workbench pre{margin:14px 0}
+#lw button,#langs button{flex:1;padding-inline:10px}
+#atlasCards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(302px,100%),1fr));gap:16px}
+#atlasCards button{border:1px solid #ffffff55;display:grid;white-space:normal;overflow-wrap:anywhere;padding:16px;border-radius:19px;width:100%;text-align:right;justify-content:stretch;min-height:224px}
+#atlasCards span{font-size:clamp(24px,3vw,38px);text-align:center;line-height:2.6;font-weight:400}
+#atlasCards small:last-child{text-align:left}
+#atlasView{background:#111;color:white;max-width:min(880px,94%);width:100%;max-height:90dvh;overflow:auto;border:1px solid white;padding:20px;border-radius:18px}
+#atlasView::backdrop{background:#090909de}
+#atlasDetails{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);align-items:center;gap:16px}
+#atlasPhoto{width:100%;border-radius:12px}
+#atlasCuts>div{border-bottom:1px solid #555;display:flex;gap:10px;justify-content:space-between;align-items:center;padding:10px 0;flex-wrap:wrap}
+#atlasCuts span{font-size:29px;overflow-wrap:anywhere;line-height:2.5}
+#workbench #editText,#workbench #codeDraft,#lexed{font-size:21px;max-height:none;line-height:2}
+#lexed{background:#17181b;color:white;white-space:pre-wrap;overflow-wrap:anywhere;border-radius:18px;padding:20px}
+#lexed .comment{color:#b0b4be}#lexed .str{color:#77f3a5}#lexed .key{color:#ca9eff}#lexed .num{color:#ffb36e}#lexed .op{color:#82d8ff}#lexed .suspect{background:#a50536;color:white}
+#hints>div{border-bottom:1px solid #666;padding:12px 0;font-size:14px}
+#hints button{margin-top:8px;white-space:pre-wrap}
+#labStatus{color:#ffc86e}
+@media(max-width:820px){
+ .lab-grid,#atlasDetails{grid-template-columns:minmax(0,1fr);gap:20px}
+ .lab-head .tri-tabs{order:3;flex:1 0 100%;gap:7px}
+ #workbench .tri-tabs button{font-size:14px;padding:6px;flex:1}
+ #workbench .lab-title{padding:17px 0}
+ .lab-title>span{font-size:12px}
+ #atlasPhoto{width:50%;margin:auto}
+ #atlasText{flex:1 0 100%}
+ #workbench #codeDraft,#lexed{font-size:16px}
+}
+@media print{#workbench{display:none!important}}

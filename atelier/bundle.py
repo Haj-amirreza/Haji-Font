@@ -26,7 +26,11 @@ def pack(file, entries):
 
 def archives():
     DEST.mkdir(parents=True, exist_ok=True)
-    kit = {p.name: p.read_bytes() for p in PRO.iterdir() if p.suffix in (".ttf", ".woff2", ".json")}
+    kit = {
+        p.name: p.read_bytes()
+        for p in PRO.iterdir()
+        if p.suffix in (".ttf", ".woff2", ".json")
+    }
     kit.update({"licenses/" + p.name: p.read_bytes() for p in OLD.glob("*.txt")})
     kit["licenses/JetBrainsMono-OFL.txt"] = Path(".cache/mono/OFL.txt").read_bytes()
     kit["licenses/upstream.json"] = (OLD / "manifest.json").read_bytes()
@@ -67,7 +71,11 @@ Copyright 2026 Haji Font Project Authors (new work)."""
             + "\n"
             + d.design
             + "\n"
-            + ("Modified from " + src.family + "\n" + src.url if src else "Original paths")
+            + (
+                "Modified from " + src.family + "\n" + src.url
+                if src
+                else "Original paths"
+            )
             + "\nCopyright 2026 The Haji Font Project Authors (modifications). SIL OFL 1.1.\n"
         )
         for w in d.weights:
@@ -116,14 +124,50 @@ def portable():
     images = {p.stem: encoded(p) for p in Path("docs/typo").glob("*.jpg")}
     html = (WEB / "lab.html").read_text()
     page = page.replace("<body>", "<body>\n" + html).replace(
-        "</head>", "<style>" + (WEB / "lab.css").read_text() + "</style></head>"
+        "</head>",
+        "<style>"
+        + (WEB.parent / "controls/tri.css").read_text()
+        + (WEB / "lab.css").read_text()
+        + (WEB / "editor.css").read_text()
+        + "</style></head>",
     )
     page = page.replace(
         "function source(f,w){return localFiles[",
         "function source(f,w){if(f.next)return nextBlob(f.files[w]);return localFiles[",
     )
-    page = page.replace("{400:'معمولی'", "{300:'سبک',400:'معمولی'").replace("تدوین و نصب", "تدوین و نصب")
+    page = page.replace("{400:'معمولی'", "{300:'سبک',400:'معمولی'")
+    page = page.replace(
+        "const fa=n=>n.toLocaleString", "const fa=n=>Number(n).toLocaleString"
+    )
+    page = page.replace(
+        "const out=proofread($('copy').value),changed=out!==$('copy').value",
+        "const changed=editorialHints($('copy').value).length>0",
+    )
+    page = page.replace(
+        'href="#studio" class="brand"', 'href="#workbench" class="brand"'
+    )
+    page = page.replace("<span>خروجی</span>", "<span>SAVE</span>")
     page = page.replace("دانلود همهٔ فونت‌ها", "دریافت نسخهٔ قبلی")
+    # Carry the notices even when only the standalone HTML is shared.
+    notices = {}
+    for family in ("Next", "Atlas"):
+        with ZipFile(DEST / f"Haji-{family}.zip") as z:
+            for name in z.namelist():
+                if name.endswith((".txt", ".json", ".csv")):
+                    notices.setdefault(z.read(name).decode(), []).append(
+                        f"{family}/{name}"
+                    )
+    report = "\n\n".join(
+        "\n".join(paths) + "\n" + text for text, paths in notices.items()
+    )
+    page = page.replace("{{CREDITS}}", b64encode(report.encode()).decode())
+    page = page.replace(
+        '<input id="size" type="range"',
+        '<div class="tri-zone editor-range"><label class="tri slider"><input id="size" type="range"',
+    ).replace(
+        'value="100" aria-label="اندازهٔ متن">',
+        'value="100" aria-label="اندازهٔ متن"></label></div>',
+    )
     js = (
         "const nextCatalog="
         + json.dumps(catalog, ensure_ascii=False)
@@ -133,9 +177,21 @@ def portable():
         + json.dumps(images)
         + ";\n"
     )
-    js += (WEB / "rules.js").read_text() + "\n" + (WEB / "lab.js").read_text()
-    page = page.replace("boot().catch(", "boot().then(startLab).catch(")
+    js += (
+        (WEB.parent / "controls/tri.js").read_text()
+        + "\n"
+        + (WEB / "rules.js").read_text()
+        + "\n"
+        + (WEB / "lab.js").read_text()
+    )
+    page = page.replace(
+        "boot().catch(",
+        "new Promise(resolve=>window.addEventListener('DOMContentLoaded',resolve,{once:true})).then(boot).then(()=>startLab()).catch(",
+    )
     page = page.replace("</body>", "<script>" + js + "</script>\n</body>")
+    page = page.replace(
+        "format('truetype');", "format('${family.next?'woff2':'truetype'}');"
+    )
     path = Path("offline/Haji-Next.html")
     path.write_text(page)
     print(path, path.stat().st_size)
