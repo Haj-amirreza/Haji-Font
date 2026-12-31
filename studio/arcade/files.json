@@ -1,0 +1,58 @@
+{
+  "accelb.js": [
+    "https://raw.githubusercontent.com/abagames/crisp-game-lib-games/cfb39d2f988feb5918eb83697145b5a35adabf58/docs/accelb/main.js",
+    "00364fd40d235fe31c2f4a4bcc60903e6296e0d9fa880397f2a7141673ecd1bb"
+  ],
+  "balloon.js": [
+    "https://raw.githubusercontent.com/abagames/crisp-game-lib-games/cfb39d2f988feb5918eb83697145b5a35adabf58/docs/balloon/main.js",
+    "c6e6977b902fd217939b291a5be0ee652e6112b379aff9577d798eb23452a0e4"
+  ],
+  "balltour.js": [
+    "https://raw.githubusercontent.com/abagames/crisp-game-lib-games/cfb39d2f988feb5918eb83697145b5a35adabf58/docs/balltour/main.js",
+    "804519e729644397cd4d65abd825ea3c084cde874bc9697f373e62296494d260"
+  ],
+  "jumpon.js": [
+    "https://raw.githubusercontent.com/abagames/crisp-game-lib-games/cfb39d2f988feb5918eb83697145b5a35adabf58/docs/jumpon/main.js",
+    "c3649098cd5022182a6cf67f9a766bc0ffa45ff2d909032fe0e2943e24e6d014"
+  ],
+  "lib.js": [
+    "https://unpkg.com/crisp-game-lib@1.0.2/docs/bundle.js",
+    "369a482a5341968f66c8f3df31a8fbdf4e39b92aa49b536faaa11d12d10ce6d2"
+  ],
+  "license": [
+    "https://unpkg.com/crisp-game-lib@1.0.2/LICENSE.txt",
+    "1aa5e08f6a0fdc0c1646ae61f1d1b60e03e6995801faaa79d64e217ee92531b1"
+  ],
+  "minilicense": [
+    "https://raw.githubusercontent.com/abagames/crisp-game-lib-games/cfb39d2f988feb5918eb83697145b5a35adabf58/LICENSE.txt",
+    "ddc67bc26d4cbf406256e3848129869020bc8bc4631078b8955c1f758eee88ae"
+  ],
+  "pileup.js": [
+    "https://raw.githubusercontent.com/abagames/crisp-game-lib-games/cfb39d2f988feb5918eb83697145b5a35adabf58/docs/pileup/main.js",
+    "f9d5d3938ddf73873427d54172793207fdb1e1742cafc3b6516549bcb964840b"
+  ],
+  "pillars3d.js": [
+    "https://raw.githubusercontent.com/abagames/crisp-game-lib-games/cfb39d2f988feb5918eb83697145b5a35adabf58/docs/pillars3d/main.js",
+    "6378bd94751ac1f7c1a5ea2ab488ff32a2e5508cfd29f1e730bee3458faaf114"
+  ],
+  "scrambird.js": [
+    "https://raw.githubusercontent.com/abagames/crisp-game-lib-games/cfb39d2f988feb5918eb83697145b5a35adabf58/docs/scrambird/main.js",
+    "5cd06738f6b42c96b6e0cd0c951c738dce71344bdd15076512fd3b4e0d81163e"
+  ],
+  "star.html": [
+    "https://raw.githubusercontent.com/mujahidul80/starfighter-3d-space-shooter/8df915f20fb43b4c52da1be8f076f8f8a9d6196a/index.html",
+    "d1bf318c996af050c9a921554323ca52d2cfe61c83c160380e8ef694071c1482"
+  ],
+  "starlicense": [
+    "https://raw.githubusercontent.com/mujahidul80/starfighter-3d-space-shooter/8df915f20fb43b4c52da1be8f076f8f8a9d6196a/LICENSE",
+    "6bfa1da84f37feace66c88668a62cf2a1cba1edc5bb0f26a7573193dd1582145"
+  ],
+  "thunder.js": [
+    "https://raw.githubusercontent.com/abagames/crisp-game-lib-games/cfb39d2f988feb5918eb83697145b5a35adabf58/docs/thunder/main.js",
+    "7eee20fe9baf14069f079e59da79a3cf669cae72f6e3bfd707b79d02fed7f10d"
+  ],
+  "udcave.js": [
+    "https://raw.githubusercontent.com/abagames/crisp-game-lib-games/cfb39d2f988feb5918eb83697145b5a35adabf58/docs/udcave/main.js",
+    "f26d88817f277766fe4809aefa74ed3d99354340295aec2ce845e9b1918b464b"
+  ]
+}

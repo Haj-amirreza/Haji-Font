@@ -3,3 +3,4 @@
 build/
 __pycache__/
 .env*
+studio/arcade/node_modules/
