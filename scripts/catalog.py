@@ -48,6 +48,7 @@ with sqlite3.connect('build/fonts.db') as db:
               ('research', Path('data/research.csv'), 'repo'),
               ('font_index', Path('data/font_index.csv'), 'family'),
               ('channel_review', Path('data/channel_review.csv'), 'handle'),
+              ('ocr', Path('data/ocr.csv'), 'name,scenario,expected'),
               ('visual', Path('data/visual.csv'), 'slug')]
     db.execute('DROP VIEW IF EXISTS discovery')
     for table, file, key in tables:
@@ -70,6 +71,11 @@ with sqlite3.connect('build/fonts.db') as db:
                   SELECT name, lang, topic, 'lettering', kind, application, url FROM lettering
                   UNION ALL
                   SELECT repo, 'mul', topic, 'github', kind, application, evidence FROM research''')
+    db.execute('DROP VIEW IF EXISTS ocr_summary')
+    db.execute('''CREATE VIEW ocr_summary AS
+        SELECT name, scenario, count(*) AS samples, sum(psm='13') AS retries,
+               round(avg(CAST(ocr_score AS REAL)),1) AS mean_score
+        FROM ocr GROUP BY name,scenario''')
     db.execute('DROP VIEW IF EXISTS specimens')
     db.execute('''CREATE VIEW specimens AS
         WITH sources AS (

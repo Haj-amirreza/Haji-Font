@@ -6,7 +6,10 @@ from urllib.request import urlopen
 
 from PIL import Image, ImageDraw, ImageFont, features
 
-from check import inspect_font
+if __package__:
+    from .check import inspect_font
+else:
+    from check import inspect_font
 
 
 def fetch(url, digest):

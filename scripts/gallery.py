@@ -102,7 +102,7 @@ def main():
         labels = ' · '.join(row[key] for key in ('form','stroke') if row[key])
         dot = 'نقطه ' + (row['dots'] or 'نامشخص')
         detail = ' · '.join(row[k] for k in ('usage','style','weights') if row[k])
-        cards.append(f'''<article {attrs}>
+        cards.append(f'''<article data-slug="{escape(slug)}" {attrs}>
 <a class="pic" href="{escape(src)}">{img}</a>{preview}
 <h2><a href="{escape(row['source'])}">{escape(row['name'])}</a></h2>
 <p>{escape(row['publisher'])} · {escape(row['designers'])}</p>

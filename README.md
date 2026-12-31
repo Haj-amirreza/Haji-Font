@@ -104,3 +104,6 @@ python scripts/specimen.py
 
 ### ۱۵ و ۱۶ · آرشیو ارسالی و پژوهش
 [آلبوم تصاویر](docs/typo/README.md) · [گزارش جست‌وجو](docs/research-update.md) · [مخازن و مهارت‌ها](data/research.csv) · [منابع قابل‌ویرایش](data/source_archives.csv) · [بررسی ۳۰ کانال](data/channel_review.csv)
+
+### ۱۷ · خوانایی و ثبت نظر
+[جدول خوانایی ماشینی و روش ارزیابی انسانی](docs/readability.md) · [دادهٔ بازخوانی ۲۸۸ تصویر رندرشده](data/ocr.csv). در گالری پس از نمایش تصویر می‌توانید نظر شخصی ثبت کنید و فایل JSON بگیرید.
