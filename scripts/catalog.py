@@ -1,0 +1,46 @@
+"""From the repository root: python scripts/catalog.py [--refresh]."""
+import csv
+import json
+import sqlite3
+import sys
+from pathlib import Path
+from urllib.parse import quote_plus
+from urllib.request import urlopen
+
+source = 'https://fonts.google.com/metadata/fonts'
+catalog = Path('data/google.csv')
+if '--refresh' in sys.argv:
+    with urlopen(source, timeout=30) as response:
+        entries = json.load(response)['familyMetadataList']
+    rows = []
+    for item in entries:
+        if not item['isOpenSource']:
+            continue
+        name = item['family']
+        axes = ' '.join(f"{a['tag']}:{a['min']}..{a['max']}" for a in item['axes'])
+        rows.append([name, item['category'], ' | '.join(item['designers']),
+                     ' '.join(sorted(set(item['subsets']) - {'menu'})), axes,
+                     item['lastModified'], 'https://fonts.google.com/specimen/' + quote_plus(name)])
+    if not rows or len(rows) != len({r[0] for r in rows}):
+        raise ValueError('Empty or duplicate family list')
+    temp = catalog.with_suffix('.tmp')
+    with temp.open('w', newline='', encoding='utf8') as out:
+        csv.writer(out, lineterminator='\n').writerows([
+            ['family', 'category', 'designers', 'subsets', 'axes', 'modified', 'source'],
+            *sorted(rows)])
+    temp.replace(catalog)
+
+Path('build').mkdir(exist_ok=True)
+with sqlite3.connect('build/fonts.db') as db:
+    db.execute('BEGIN')
+    for table, file in [('fonts', catalog), ('references_only', Path('data/references.csv'))]:
+        with file.open(encoding='utf8', newline='') as stream:
+            reader = csv.reader(stream)
+            columns = next(reader)
+            if not all(c.isidentifier() for c in columns):
+                raise ValueError(columns)
+            db.execute(f'DROP TABLE IF EXISTS {table}')
+            db.execute(f'CREATE TABLE {table} ({",".join(columns)}, PRIMARY KEY(family))')
+            db.executemany(f'INSERT INTO {table} VALUES ({",".join("?" for _ in columns)})', reader)
+        print(table, db.execute(f'SELECT count(*) FROM {table}').fetchone()[0])
+    print('arabic subset', db.execute("SELECT count(*) FROM fonts WHERE ' '||subsets||' ' LIKE '% arabic %'").fetchone()[0])
