@@ -21,6 +21,7 @@
       state.nick = String(stored.nick || "").slice(0, 40)
       state.effects = stored.effects !== false
       state.dark = !!stored.dark
+      state.reader = DeskDesign.restore(stored.reader)
     }
   } catch {
     /* Browser policy may disallow persistence for file URLs. */
@@ -61,7 +62,7 @@
     { rootMargin: "200px" },
   )
   function load(el = root) {
-    el.querySelectorAll("[data-font]").forEach((x) => watch.observe(x))
+    el.querySelectorAll("[data-font]:not(.live[data-managed])").forEach((x) => watch.observe(x))
   }
   const weights = (f) => Object.keys(f.files)
   const heavy = (f) => weights(f).at(-1)
@@ -137,12 +138,14 @@
     save(archive(entries), "Haji-" + (list.length === 1 ? list[0].id : "Collection") + ".zip")
   }
   function theme() {
+    DeskDesign.apply(state)
     body.classList.toggle("dark", !!state.dark)
+    $("theme").innerHTML = DeskDesign.icon(state.dark ? "sun" : "moon")
     $("theme").setAttribute("aria-pressed", !!state.dark)
     body.classList.toggle("quiet", !state.effects)
   }
   $("theme").onclick = () => {
-    state.dark = !state.dark
+    state.reader.mode = state.dark ? "light" : "dark"
     theme()
     persist()
     window.dispatchEvent(new Event("desk-theme"))
@@ -151,10 +154,10 @@
     action(
       "saved",
       f.id,
-      state.saved.includes(f.id) ? "♥" : "♡",
+      "",
       "icon",
       'aria-label="علاقه‌مندی ' + esc(f.name) + '" aria-pressed="' + state.saved.includes(f.id) + '"',
-    )
+    ).replace("</button>", DeskDesign.icon("heart") + "</button>")
   const cart = (f) =>
     action(
       "cart",
@@ -728,7 +731,31 @@
     }
     const f = get(arg) || items[0]
     if ($("dialog").open) $("dialog").close()
-    if (page === "home" || !page) home()
+    page ||= "home"
+    const desk = {
+      root,
+      items,
+      get,
+      active,
+      sample,
+      heavy,
+      font,
+      favorites,
+      load,
+      save,
+      state,
+      persist,
+      theme,
+      toast,
+      cuts,
+      label,
+    }
+    DeskDesign.nav(page)
+    if (page === "home") DeskDesign.home(desk)
+    else if (page === "explore") cleanup = DeskDesign.explore(desk)
+    else if (page === "reader") DeskDesign.reader(desk)
+    else if (page === "studio") cleanup = PenStudio(desk, arg)
+    else if (page === "showcase") home()
     else if (page === "fonts") catalog()
     else if (page === "tag") catalog(arg)
     else if (page === "top") root.innerHTML = ranking(+arg)
@@ -776,6 +803,11 @@
     }
     if (act === "print") {
       window.print()
+      return
+    }
+    if (act === "install") {
+      const bytes = Uint8Array.from(atob($("install-pack").textContent), (c) => c.charCodeAt(0))
+      save(new Blob([bytes], { type: "application/zip" }), "Haji-Focus.zip")
       return
     }
     if (act === "top") {
@@ -855,6 +887,10 @@
     })
   })
   menu()
+  state.reader ||= DeskDesign.restore({ mode: state.dark ? "dark" : "light" })
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => {
+    if (state.reader.mode === "system") theme()
+  })
   theme()
   $("qty").textContent = fa(state.cart.length)
   for (const weight of [400, 700]) {

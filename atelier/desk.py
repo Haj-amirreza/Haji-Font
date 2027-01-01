@@ -1,6 +1,7 @@
 """Generate an offline Persian catalog from checked-in OFL archives, with no external page assets."""
 
 import json
+import re
 from base64 import b64encode
 from hashlib import sha256
 from pathlib import Path
@@ -66,6 +67,47 @@ PLAN = {
         "e6d1ff",
     ),
 }
+
+
+def workbenches():
+    # Keep scripts inert until the user opens a specific tool.
+    focus = b64encode((OUT / "Haji-Focus.zip").read_bytes()).decode()
+    sections = [
+        f'<script type="application/octet-stream" id="install-pack">{focus}</script>'
+    ]
+    for key, name in (
+        ("next", "Next"),
+        ("doodle", "Doodle"),
+        ("arcade", "Arcade"),
+        ("classic", "Font"),
+        ("archive", None),
+    ):
+        if name:
+            data = Path(f"offline/Haji-{name}.html").read_text()
+        else:
+            data = Path("docs/gallery.html").read_text()
+            for photo in Path("docs/typo").glob("*.jpg"):
+                url = (
+                    "https://raw.githubusercontent.com/Haj-amirreza/Haji-Font/main/docs/typo/"
+                    + photo.name
+                )
+                data = data.replace(
+                    url,
+                    "data:image/jpeg;base64," + b64encode(photo.read_bytes()).decode(),
+                )
+            data = data.replace(
+                "image.src=link.href",
+                """if(!link.href.startsWith("data:image/")){
+              button.textContent="تصویر خارجی است. از لینک ناشر استفاده کنید.";return
+            }
+            image.src=link.href""",
+            )
+            data = data.replace("<a ", '<a target="_blank" rel="noopener noreferrer" ')
+        safe = json.dumps(data, ensure_ascii=False).replace("<", "\\u003c")
+        sections.append(
+            f'<script id="part-{key}" type="application/json">{safe}</script>'
+        )
+    return "\n".join(sections)
 
 
 def main():
@@ -174,11 +216,30 @@ def main():
     style = (SRC.parent / "controls/tri.css").read_text() + (
         SRC / "desk.css"
     ).read_text()
+    pen = SRC.parent / "pen"
+    style += (pen / "design.css").read_text()
+    credits = "\n".join(p.read_text() for p in sorted(pen.glob("LICENSE-*.txt")))
+    main = main.replace(
+        "{{ICONS}}",
+        (pen / "icons.svg").read_text() + "<!--" + credits.replace("--", "—") + "-->",
+    )
+    main = re.sub(
+        r"\{\{([a-z-]+)\}\}",
+        lambda m: (
+            f'<svg aria-hidden="true" class="glyph"><use href="#i-{m[1]}"/></svg>'
+        ),
+        main,
+    )
     scripts = [
         SRC.parent / "controls/tri.js",
         SRC / "model.js",
         SRC / "charts.js",
         SRC / "widgets.js",
+        pen / "weights.js",
+        pen / "model.js",
+        pen / "typing.js",
+        pen / "app.js",
+        pen / "design.js",
         SRC / "desk.js",
     ]
     payload = json.dumps(
@@ -192,9 +253,16 @@ def main():
         + ";\n"
         + "\n;\n".join(p.read_text() for p in scripts)
     )
+    js = js.replace("{{NIB}}", (pen / "nib.svg").read_text()).replace(
+        "{{REEL}}", b64encode(Path("docs/pen/Five.mp4").read_bytes()).decode()
+    )
     assert "</script" not in js.lower()
     target = Path("offline/Haji-Desk.html")
-    target.write_text(main.replace("{{STYLE}}", style).replace("{{CODE}}", js))
+    target.write_text(
+        main.replace("{{TOOLS}}", workbenches())
+        .replace("{{STYLE}}", style)
+        .replace("{{CODE}}", js)
+    )
     print(target, target.stat().st_size)
 
 

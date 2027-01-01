@@ -1,5 +1,13 @@
 # کارگاه فونت حاجی | Haji Font
 
+## سایت یکپارچهٔ حاجی فونت
+
+[دریافت HTML آفلاین](https://github.com/Haj-amirreza/Haji-Font/raw/refs/heads/feature/haji-readable-ui/offline/Haji-Desk.html) · [نمای موبایل](docs/pen/home.png) · [اکسپلور](docs/pen/explore.png) · [ویدیوی عمودی پنج قلم](docs/pen/Five.mp4) · [راهنما و گزارش آزمون](docs/pen/)
+
+از نوار شناور بین خانه، اکسپلور، استودیو و ذخیره‌ها جابه‌جا شوید. در اکسپلور هر ۱۱ قالب را با متن خودتان امتحان کنید. برای ابزارهای نگارش، خروجی تصویر و ویدیو، دست‌خط لاتین، نقاشی، بانک دیداری و بازی‌ها به استودیو بروید.
+
+![نمای خانه](docs/pen/desktop.png)
+
 ## پنج قلم منتخب ۰٫۴۰۰ و کتابخانهٔ فارسی
 
 [دریافت ۲۰ وزن TTF و WOFF2](https://github.com/Haj-amirreza/Haji-Font/raw/refs/heads/feature/haji-readable-ui/docs/desk/Haji-Focus.zip) · [دریافت سایت آفلاین](https://github.com/Haj-amirreza/Haji-Font/raw/refs/heads/feature/haji-readable-ui/offline/Haji-Desk.html) · [مستندات و نتایج آزمون](docs/desk/) · [رده‌بندی](docs/desk/rank.csv)

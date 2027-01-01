@@ -1,0 +1,17 @@
+<svg viewBox="0 0 360 340" class="nib" aria-hidden="true" fill="none">
+<defs>
+ <linearGradient id="steel"><stop stop-color="#161420"/><stop offset=".08" stop-color="#eef1f7"/><stop offset=".19" stop-color="#787e89"/><stop offset=".36" stop-color="white"/><stop offset=".47" stop-color="#e7e4dd"/><stop offset=".54" stop-color="#444146"/><stop offset=".68" stop-color="#12121b"/><stop offset=".9" stop-color="#fff"/><stop offset="1" stop-color="#3d3843"/></linearGradient>
+ <linearGradient id="ebony"><stop stop-color="#06060b"/><stop offset=".08" stop-color="#25252b"/><stop offset=".18" stop-color="#55585f"/><stop offset=".26" stop-color="#242329"/><stop offset=".62" stop-color="#040409"/><stop offset=".89" stop-color="#141216"/><stop offset="1" stop-color="#575056"/></linearGradient>
+</defs>
+<path d="M302 298C101 339 27 245 92 213C204 159 213 323 48 349" stroke="#18181a" stroke-width="4" stroke-linecap="round" pathLength="1" class="flourish"/>
+<g class="floatNib"><g transform="translate(302 298) rotate(-44)">
+ <path d="M-52 -185 Q-54 -143 -70 -116 Q-28 -66 -3 -1 Q0 5 4 -1 Q32 -67 70 -116 Q54 -143 52 -185Z" fill="url(#steel)" stroke="#14111b" stroke-width="2"/>
+ <path d="M-44 -165 Q-46 -138 -58 -117 L-14 -39 M44 -165 Q46 -138 58 -117 L14 -39" stroke="#27252d" stroke-width="2"/>
+ <path d="M0 -89V0" stroke="#111018" stroke-width="2.4"/><circle cy="-89" r="7" fill="#14141b"/>
+ <path d="M0 -147l18 17 -18 17 -18 -17Z M0 -139l10 9 -10 9 -10 -9Z" stroke="#191925" stroke-width="2.5"/>
+ <path d="M-76 -550 L-67 -186H67L76 -550Z" fill="url(#ebony)"/>
+ <rect x="-72" width="144" y="-221" height="45" rx="8" fill="url(#steel)"/>
+ <rect x="-74" width="148" y="-212" height="25" rx="4" fill="url(#ebony)"/>
+ <path d="M-72 -246H72M-72 -253H72" stroke="url(#steel)" stroke-width="4"/>
+ <path d="M-49 -510 L-44 -265" stroke="white" opacity=".34" stroke-width="3"/>
+</g></g></svg>

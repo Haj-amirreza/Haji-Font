@@ -865,7 +865,6 @@ dialog[open] {
   *::after {
     transition: none !important;
     animation: none !important;
-    transform: none !important;
   }
   .fade {
     animation: leave 0.1s both !important;
