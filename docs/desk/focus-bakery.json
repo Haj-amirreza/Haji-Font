@@ -2,8 +2,8 @@
   "Boresh": {
     "counts": {
       "(not finished)": 0,
-      "INFO": 16,
-      "PASS": 266,
+      "INFO": 12,
+      "PASS": 270,
       "SKIP": 162,
       "WARN": 28
     },
@@ -20,8 +20,8 @@
   "Kadr": {
     "counts": {
       "(not finished)": 0,
-      "INFO": 13,
-      "PASS": 280,
+      "INFO": 12,
+      "PASS": 281,
       "SKIP": 146,
       "WARN": 33
     },
@@ -40,8 +40,8 @@
   "Pixel": {
     "counts": {
       "(not finished)": 0,
-      "INFO": 15,
-      "PASS": 271,
+      "INFO": 12,
+      "PASS": 274,
       "SKIP": 146,
       "WARN": 40
     },
@@ -61,10 +61,10 @@
   "Rava": {
     "counts": {
       "(not finished)": 0,
-      "INFO": 13,
-      "PASS": 278,
+      "INFO": 12,
+      "PASS": 282,
       "SKIP": 150,
-      "WARN": 31
+      "WARN": 28
     },
     "findings": {
       "WARN alt_caron": 4,
@@ -73,17 +73,16 @@
       "WARN linegaps": 4,
       "WARN math_signs_width": 4,
       "WARN opentype/unitsperem": 4,
-      "WARN opentype/xavgcharwidth": 3,
       "WARN unreachable_glyphs": 4
     }
   },
   "Zarb": {
     "counts": {
       "(not finished)": 0,
-      "INFO": 13,
-      "PASS": 276,
+      "INFO": 12,
+      "PASS": 280,
       "SKIP": 146,
-      "WARN": 37
+      "WARN": 34
     },
     "findings": {
       "WARN arabic_high_hamza": 4,
@@ -92,7 +91,6 @@
       "WARN ligature_carets": 4,
       "WARN math_signs_width": 4,
       "WARN opentype/gdef_mark_chars": 4,
-      "WARN opentype/xavgcharwidth": 3,
       "WARN overlapping_path_segments": 2,
       "WARN soft_hyphen": 4,
       "WARN unreachable_glyphs": 4

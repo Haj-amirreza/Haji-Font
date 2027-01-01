@@ -1,22 +1,26 @@
 """Five bilingual trials. All paths originate in Press or pinned OFL sources."""
 
-import csv, json, string
-from pathlib import Path
-from io import BytesIO, StringIO
+import csv
+import json
+import string
 from hashlib import sha256
-from zipfile import ZipFile
+from io import BytesIO, StringIO
+from pathlib import Path
 from urllib.request import urlopen
+from zipfile import ZipFile
+
 import ots
 import uharfbuzz as hb
-from fontTools.ttLib import TTFont
 from fontTools.feaLib.builder import addOpenTypeFeaturesFromString
+from fontTools.ttLib import TTFont
 from fontTools.varLib.instancer import instantiateVariableFont
-from .audit import FA, AR, EN, shape, width
-from .press import OUT
-from .ink import dots, box, cut, glyph_for
-from .redraw import outline
+
+from .audit import AR, EN, FA, shape, width
 from .bundle import pack
+from .ink import box, cut, dots, glyph_for
 from .model import STYLES
+from .press import OUT
+from .redraw import outline
 
 SOURCES = json.loads(Path("sources/focus/inputs.json").read_text())
 # Latin font, target cap height, tracking, space scale, weight-matched Arabic point shape
@@ -155,6 +159,26 @@ def change(t, family, w, paths):
         g = "hf" + ch
         assert g not in mtx.metrics
         path = outline(src, gid).transform(scale, 0, 0, scale, track * up / 2, 0)
+        if family == "Boresh" and ch == "0":
+            # A condensed O and the donor zero nearly coincide at 14 px.
+            # Cut an oblique, chamfered counter with a diagonal bridge.
+            from .ink import merge, polygon
+
+            adv = src["hmtx"][gid][0] * scale + track * up
+            height = cap * up
+            width = adv - 0.095 * up
+            ink = (0.090 + 0.00016 * (w - 600)) * up
+            shell = box(0, 0, width, height, 0.115 * up, True)
+            opening = box(ink, ink, width - 2 * ink, height - 2 * ink, 0.040 * up, True)
+            divider = polygon(
+                (ink * 0.65, height * 0.36),
+                (ink * 0.65, height * 0.48),
+                (width - ink * 0.65, height * 0.64),
+                (width - ink * 0.65, height * 0.52),
+            )
+            path = merge(cut(shell, opening), divider).transform(
+                1, 0, 0.117, 1, (adv - width - height * 0.117) / 2, 0
+            )
         put(g, path, src["hmtx"][gid][0] * scale + track * up)
         for sub in t["cmap"].tables:
             if sub.isUnicode() and sub.format in (4, 12):
@@ -175,6 +199,7 @@ def change(t, family, w, paths):
     t["head"].fontRevision = 0.4
     t["OS/2"].sCapHeight = gly["hfH"].yMax
     t["OS/2"].sxHeight = gly["hfx"].yMax
+    t["OS/2"].recalcAvgCharWidth(t)
     return filename.name, pairs
 
 

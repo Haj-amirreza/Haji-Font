@@ -1,13 +1,15 @@
 """One ordered shortlist for the website and the installable family collections."""
 
-import csv, json
-from zipfile import ZipFile
-from pathlib import Path
+import csv
+import json
 from io import StringIO
+from pathlib import Path
+from zipfile import ZipFile
+
 from .bundle import pack
+from .focus import FIVE
 from .model import DIRS
 from .press import OUT
-from .focus import FIVE
 
 CUTS = (40, 14, 12, 7, 6, 5, 3, 1)
 FIRST = [
@@ -23,9 +25,37 @@ FIRST = [
     "Atlas34",
 ]
 # Curatorial order within each use case. No inferred user score.
-NEXT = "23 43 41 06 42 39 15 27 03 24 47 49 53 51 48 50 04 01 11 12 16 21 45 54".split()
-ORDER = FIRST + ["Atlas" + i for i in NEXT] + ["Proof", "SignalCode"]
+NEXT = [
+    "23",
+    "43",
+    "41",
+    "06",
+    "42",
+    "39",
+    "15",
+    "27",
+    "03",
+    "24",
+    "47",
+    "49",
+    "53",
+    "51",
+    "48",
+    "50",
+    "04",
+    "01",
+    "11",
+    "12",
+    "16",
+    "21",
+    "45",
+    "54",
+    "02",
+    "05",
+]
+ORDER = FIRST + ["Atlas" + i for i in NEXT]
 ORDER += ["Atlas" + k for k in DIRS if "Atlas" + k not in ORDER]
+ORDER += ["Proof", "SignalCode"]
 assert len(set(ORDER)) == len(ORDER) == 65
 
 
@@ -83,6 +113,8 @@ def build(dest):
             )
             for file, content in sub.items():
                 package[f"{i:02d}-{k}/" + file] = content
+            if i <= max(CUTS):
+                assert n == 4, (k, n)
             if i in CUTS:
                 label = "5plus1" if i == 6 else str(i)
                 pack(
@@ -92,5 +124,41 @@ def build(dest):
     (OUT / "rank.csv").write_text(table.getvalue())
 
 
+def verify(dest):
+    from hashlib import sha256
+
+    hashes = {
+        row["font"].replace(".ttf", "." + ext): row[ext + "_sha256"]
+        for row in csv.DictReader((OUT / "focus.csv").read_text().splitlines())
+        for ext in ("ttf", "woff2")
+    }
+    ranks = list(csv.DictReader((OUT / "rank.csv").read_text().splitlines()))
+    previous = set()
+    for count in reversed(CUTS):
+        label = "5plus1" if count == 6 else str(count)
+        with ZipFile(dest / f"Haji-Top{label}.zip") as z:
+            assert z.testzip() is None
+            assert (
+                list(csv.DictReader(z.read("rank.csv").decode().splitlines()))
+                == ranks[:count]
+            )
+            members = {n for n in z.namelist() if n.endswith((".ttf", ".woff2"))}
+            assert members > previous
+            for row in ranks[:count]:
+                prefix = f"{int(row['rank']):02d}-{row['id']}/"
+                group = [n for n in members if n.startswith(prefix)]
+                assert len(group) == 8
+                for ext in (".ttf", ".woff2"):
+                    assert sum(n.endswith(ext) for n in group) == 4
+                if row["id"] in FIVE:
+                    for n in group:
+                        assert sha256(z.read(n)).hexdigest() == hashes[Path(n).name]
+            assert len(members) == count * 8
+            previous = members
+            print(label, len(members), "verified")
+
+
 if __name__ == "__main__":
-    build(Path("build/selections"))
+    target = Path("build/selections")
+    build(target)
+    verify(target)

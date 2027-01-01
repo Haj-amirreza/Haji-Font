@@ -1,15 +1,18 @@
 """Press 0.310. Use only our published Next kit. Do not fetch any commercial files."""
 
-from pathlib import Path
-from io import BytesIO, StringIO
+import csv
+import json
 from hashlib import sha256
+from io import BytesIO, StringIO
+from pathlib import Path
 from zipfile import ZipFile
-import csv, json
-from fontTools.ttLib import TTFont
+
 import ots
+from fontTools.ttLib import TTFont
+
+from .audit import AR, EN, FA, shape
 from .bundle import pack
-from .audit import shape, FA, AR, EN
-from .ink import box, cut, merge, glyph_for
+from .ink import box, cut, glyph_for, merge
 from .redraw import outline
 
 OUT = Path("docs/desk")
@@ -45,7 +48,7 @@ def recut(t, key, w):
         metrics[g] = (width(c), gly[g].xMin)
 
     def center(c, path, dy=0):
-        l, b, x, h = path.bounds
+        l, _b, x, _h = path.bounds
         return path.transform(1, 0, 0, 1, (width(c) - x - l) / 2, dy)
 
     for c in "۰٠":
@@ -70,7 +73,7 @@ def recut(t, key, w):
         setpath(c, center(c, symbol, up * (0.25 if key == "Pixel" else 0.263) - b / 2))
     for fa, ar in zip("۷۸", "٧٨"):
         path = outline(t, m[ord(fa)])
-        left, bot, right, top = path.bounds
+        left, _bot, right, _top = path.bounds
         scale = min(1, (min(width(fa), width(ar)) - 0.025 * up) / (right - left))
         if key == "Pixel":
             scale = 1
