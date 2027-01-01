@@ -1,0 +1,204 @@
+/* Each tool is a separate HTML document. Only the UI follows the desk palette.
+   Poster pixels, game content and print/export keep their original values. */
+@media screen {
+  :root {
+    --desk-paper: #f5f5f6;
+    --desk-surface: #fff;
+    --desk-text: #121215;
+    --desk-line: #e6e6e9;
+    --desk-mute: #62626c;
+    --desk-selected: #e9eeff;
+    --desk-accent: #3156ee;
+    --wash: var(--desk-paper);
+    --v: var(--desk-accent);
+    --ink: var(--desk-text);
+    --muted: var(--desk-mute);
+    --lav: var(--desk-selected);
+    --line: var(--desk-line);
+    color-scheme: light;
+  }
+  :root[data-desk="dark"] {
+    color-scheme: dark;
+    --desk-paper: #101012;
+    --desk-surface: #1b1b1f;
+    --desk-text: #f6f6f9;
+    --desk-line: #323239;
+    --desk-mute: #b8bac5;
+    --desk-selected: #233455;
+    --desk-accent: #a1b5ff;
+  }
+  body,
+  body.tri-zone {
+    background: var(--wash);
+    color: var(--ink);
+  }
+  .tri-zone {
+    --base: var(--desk-surface);
+    --fg: var(--ink);
+    --dim: var(--muted);
+    --cool: var(--v);
+    --line: var(--desk-line);
+    color-scheme: inherit;
+    accent-color: var(--v);
+  }
+  :is(
+    header,
+    article,
+    dialog,
+    .surface,
+    .switch,
+    .select,
+    .usewrap .icon,
+    #library button,
+    #atlasView,
+    #display #moves,
+    #board,
+    #lexed,
+    #workbench textarea,
+    #atlasText,
+    #tools textarea,
+    .ink-set > div,
+    .ink-paper,
+    textarea,
+    input,
+    select,
+    .segments button,
+    .big #shrink
+  ) {
+    background: var(--desk-surface);
+    color: var(--ink);
+    border-color: var(--line);
+  }
+  .tri-zone .tri {
+    border-color: color-mix(in srgb, var(--fg) 26%, var(--base));
+  }
+  .tri-zone .switcher[aria-checked="true"] {
+    background: var(--desk-selected);
+    border-color: var(--v);
+  }
+  .tri-zone .slider input::-webkit-slider-runnable-track {
+    background: var(--dim);
+  }
+  .tri-zone .slider input::-moz-range-track {
+    background: var(--dim);
+  }
+  .tri-zone .slider input::-webkit-slider-thumb {
+    background: var(--fg);
+    box-shadow: 0 0 0 4px var(--base);
+  }
+  .tri-zone .slider input::-moz-range-thumb {
+    background: var(--fg);
+    box-shadow: 0 0 0 4px var(--base);
+  }
+  #ink-app,
+  #workbench.tri-zone {
+    background: var(--desk-surface);
+  }
+  .ink-paper,
+  .ink-set > div,
+  #lexed,
+  #workbench textarea,
+  #atlasText,
+  #moves,
+  #board,
+  #game {
+    background: var(--wash);
+    color: var(--ink);
+    border-color: var(--line);
+  }
+  .ink-paper.dots canvas {
+    background-image: radial-gradient(color-mix(in srgb, var(--ink) 17%, transparent) 0.9px, transparent 1px);
+  }
+  .ink-key,
+  .ink-side {
+    border-color: var(--line);
+  }
+  .ink-key b:nth-of-type(2),
+  .ink-side,
+  #notice,
+  #display h2,
+  #labStatus,
+  #lexed .key,
+  small {
+    color: var(--v);
+  }
+  .ink-side span:last-child,
+  .lab-title > span,
+  #display p,
+  dialog p,
+  .icon,
+  .segments button,
+  .uses button,
+  #count,
+  #proof,
+  #docNote,
+  #studio :is(#proof, #docNote, #count),
+  #library small,
+  #lexed .comment {
+    color: var(--muted);
+  }
+  :root:not([data-desk="dark"]) #lexed .str {
+    color: #117344;
+  }
+  :root:not([data-desk="dark"]) #lexed .op {
+    color: #045888;
+  }
+  :root:not([data-desk="dark"]) #lexed .num {
+    color: #92420b;
+  }
+  #studio
+    :is(.icon, .switch button, .segments button, .uses button, .select, .chooser, .export, .primary, #print),
+  header .download {
+    color: var(--ink);
+    background: var(--desk-surface);
+    border-color: var(--line);
+  }
+  #studio
+    :is(
+      .primary,
+      .icon[aria-pressed="true"],
+      .switch button[aria-pressed="true"],
+      .segments button[aria-pressed="true"],
+      .uses button[aria-pressed="true"]
+    ),
+  header .download,
+  .uses button[aria-pressed="true"],
+  .primary,
+  .primary:hover,
+  #status,
+  .pic button {
+    background: var(--ink);
+    color: var(--desk-surface);
+  }
+  .uses button:hover,
+  .tags,
+  .pic,
+  nav:has(input),
+  #atlasCards button:hover {
+    background: var(--lav);
+    color: var(--ink);
+  }
+  #stage,
+  #stage.big {
+    background:
+      radial-gradient(var(--line) 1px, transparent 1px) 0 0/16px 16px,
+      var(--wash);
+  }
+  #atlasCards button {
+    background: var(--wash) !important;
+    color: var(--ink) !important;
+    border-color: var(--line);
+  }
+  #studio #library button:hover,
+  :focus-visible {
+    outline-color: var(--v);
+    border-color: var(--v);
+  }
+  :root[data-desk="light"] #workbench .lab-paper:not(.night) {
+    background: var(--wash);
+    color: var(--ink);
+  }
+  #atlasView::backdrop {
+    background: #10101255;
+  }
+}

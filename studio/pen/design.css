@@ -74,11 +74,6 @@ header .actions > button,
   color: var(--text);
   padding: 0 10px;
 }
-header a.buy {
-  background: var(--text);
-  color: var(--surface);
-  padding-inline: 14px;
-}
 header .profile {
   display: none;
 }
@@ -501,48 +496,37 @@ footer nav {
   overflow-wrap: anywhere;
 }
 .scene.code {
-  background: #202232;
-  color: #c8f6df;
+  --scene: #202232;
 }
 .scene.game {
-  background: #c2f460;
-  color: #162120;
+  --scene: #c2f460;
 }
 .scene.quest {
-  background: #38314a;
-  color: #ffe9bc;
+  --scene: #38314a;
 }
 .scene.poster {
-  background: #f96e43;
-  color: #29160d;
+  --scene: #f96e43;
 }
 .scene.paper {
-  background: #f5eede;
-  color: #3b2b1d;
+  --scene: #f5eede;
 }
 .scene.short {
-  background: #e2d9fe;
-  color: #26162f;
+  --scene: #e2d9fe;
 }
 .scene.phone {
-  background: #b4d7ff;
-  color: #152541;
+  --scene: #b4d7ff;
 }
 .scene.movie {
-  background: #111626;
-  color: #fff;
+  --scene: #111626;
 }
 .scene.motion {
-  background: #fff195;
-  color: #162c37;
+  --scene: #fff195;
 }
 .scene.lesson {
-  background: #c2ebce;
-  color: #193e37;
+  --scene: #c2ebce;
 }
 .scene.web {
-  background: #304ac3;
-  color: #fff;
+  --scene: #304ac3;
 }
 .posterName {
   font-size: 1.2em;
@@ -796,10 +780,6 @@ button,
   #hamb {
     background: none;
     padding: 0 6px;
-  }
-  header a.buy {
-    background: var(--text);
-    padding: 0 10px;
   }
   .featureRow,
   .sceneGrid,

@@ -1,0 +1,61 @@
+<!doctype html>
+<html dir="rtl" lang="fa">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حاجی تصویرساز</title>
+<style>
+@font-face{font-family:Picture;src:url(data:font/woff2;base64,{{FONT}})}
+*{box-sizing:border-box}
+:root{color-scheme:light;--surface:white;--paper:#f4f5f7;--text:#11121a;--line:#dddfe4;--mute:#55586a;--accent:#3156ee}
+.dark{color-scheme:dark;--paper:#101012;--surface:#1b1b1f;--text:#f6f6f9;--line:#393940;--mute:#b8bac5;--accent:#9fb1ff}
+body{margin:0 auto;max-width:880px;padding:16px;background:var(--paper);color:var(--text);font:16px/1.9 Tahoma,Arial,sans-serif}
+header,.row,.actions{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+header,.row{justify-content:space-between}
+header{margin-bottom:14px}
+h2{margin:0;font-size:21px}
+.stack{display:grid;gap:15px;background:var(--surface);border-radius:24px;padding:clamp(12px,3vw,28px)}
+button,input{border-radius:14px;background:var(--surface);color:inherit;border:1px solid var(--line);font:inherit;min-height:46px;padding:6px 13px;cursor:pointer}
+button:hover,button:focus-visible{border-color:var(--accent)}
+button:disabled{opacity:.5}
+button.primary,button[data-act]{background:var(--text);color:var(--surface)}
+input{width:100%;display:block;cursor:text}
+small{color:var(--mute)}
+summary{cursor:pointer}
+#alert{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);border-radius:20px;background:var(--text);color:var(--surface);padding:8px 18px}
+#alert:empty{display:none}
+{{STYLE}}
+</style>
+<header><strong>حاجی فونت</strong><button id="switch">تغییر تم</button></header>
+<main></main><div role="status" id="alert"></div>
+<script id="pictureTiles" type="application/json">{{TILES}}</script>
+<script>
+{{CODE}}
+const root=document.documentElement
+const pref=matchMedia("(prefers-color-scheme:dark)")
+let mode=null, timer
+function theme(){
+ root.classList.toggle("dark",mode??pref.matches)
+ window.dispatchEvent(new Event("desk-theme"))
+}
+document.getElementById("switch").onclick=()=>{mode=!root.classList.contains("dark");theme()}
+pref.addEventListener("change",theme)
+theme()
+function save(blob, name){
+ const a=document.createElement("a")
+ a.download=name
+ a.href=URL.createObjectURL(blob)
+ a.click()
+ setTimeout(()=>URL.revokeObjectURL(a.href),10000)
+}
+Picture(document.querySelector("main"),save,message=>{
+ const el=document.getElementById("alert")
+ el.textContent=message
+ clearTimeout(timer)
+ timer=setTimeout(()=>el.textContent="",3500)
+})
+document.querySelector("[data-act=install]").onclick=()=>{
+ const bytes=Uint8Array.from(atob("{{ZIP}}"),c=>c.charCodeAt(0))
+ save(new Blob([bytes],{type:"application/zip"}),"Haji-Picture.zip")
+}
+</script>
+</html>

@@ -238,14 +238,6 @@ nav summary {
   font-size: 14px;
   border: 1px solid var(--line);
 }
-.buy {
-  background: var(--selected);
-  color: var(--accent);
-}
-#qty {
-  font-size: 14px;
-  font-weight: 700;
-}
 #hamb {
   display: none;
 }
@@ -685,9 +677,6 @@ pre {
   }
   header .actions .icon {
     font-size: 22px;
-  }
-  .buy {
-    padding: 6px;
   }
   .grid,
   .cols .grid {

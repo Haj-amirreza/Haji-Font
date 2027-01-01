@@ -10,12 +10,14 @@
   const groups = [...new Set(items.map((f) => f.base))]
   const views = new Map(),
     storage = "haji-desk-v1"
-  let state = { saved: [], cart: [], hidden: [], notes: {}, nick: "", effects: true }
+  let state = { saved: [], hidden: [], notes: {}, nick: "", effects: true }
   try {
     const stored = JSON.parse(localStorage.getItem(storage))
     if (stored) {
-      for (const k of ["saved", "cart", "hidden"])
+      for (const k of ["saved", "hidden"])
         if (Array.isArray(stored[k])) state[k] = [...new Set(stored[k].filter(get))]
+      // Bring older downloads into saved fonts without losing their order.
+      if (Array.isArray(stored.cart)) state.saved = [...new Set([...state.saved, ...stored.cart.filter(get)])]
       for (const f of items)
         if (typeof stored.notes?.[f.id] === "string") state.notes[f.id] = stored.notes[f.id].slice(0, 600)
       state.nick = String(stored.nick || "").slice(0, 40)
@@ -28,7 +30,6 @@
     /* Browser policy may disallow persistence for file URLs. */
   }
   function persist() {
-    $("qty").textContent = fa(state.cart.length)
     try {
       localStorage.setItem(storage, JSON.stringify(state))
       return true
@@ -152,13 +153,13 @@
     $("theme").innerHTML = DeskDesign.icon(state.dark ? "sun" : "moon")
     $("theme").setAttribute("aria-pressed", !!state.dark)
     body.classList.toggle("quiet", !state.effects)
+    window.dispatchEvent(new Event("desk-theme"))
   }
   $("theme").onclick = () =>
     InkTheme(state, $("theme"), () => {
       state.reader.mode = state.dark ? "light" : "dark"
       theme()
       persist()
-      window.dispatchEvent(new Event("desk-theme"))
     })
   const favorites = (f) =>
     action(
@@ -168,22 +169,14 @@
       "icon",
       'aria-label="علاقه‌مندی ' + esc(f.name) + '" aria-pressed="' + state.saved.includes(f.id) + '"',
     ).replace("</button>", DeskDesign.icon("heart") + "</button>")
-  const cart = (f) =>
-    action(
-      "cart",
-      f.id,
-      state.cart.includes(f.id) ? "حذف از سبد" : "افزودن به سبد",
-      "",
-      'aria-pressed="' + state.cart.includes(f.id) + '"',
-    )
   function poster(f, custom = "", size = 0) {
     const file = f.files[heavy(f)]
-    return `<div class="poster" style="background:#${f.paper};color:#${f.ink}">
+    return `<div class="poster" style="--tint:#${f.paper};--print:#${f.ink}">
     ${sample(file, f.name, "posterName")}${sample(file, custom || f.sample, "artText", size)}</div>`
   }
   function card(f, custom = "", size = 0) {
     return `<article class="card" data-row="${f.id}"><a href="#font/${f.id}" aria-label="مشاهدهٔ ${esc(f.name)}">
-    ${poster(f, custom, size)}</a><div class="pad"><div class="row">${cart(f)}${favorites(f)}</div></div></article>`
+    ${poster(f, custom, size)}</a><div class="pad"><div class="row">${favorites(f)}</div></div></article>`
   }
   const active = () => items.filter((f) => !state.hidden.includes(f.id))
   const section = (t, more = "") => '<div class="row section"><h2>' + esc(t) + "</h2>" + more + "</div>"
@@ -344,7 +337,6 @@
         ? action("install", f.kit, "نصب و وب · ZIP", "primary")
         : action("download", f.id, "دریافت خانواده", "primary")) +
       link("studio/maker/" + f.id, "ساخت پوستر") +
-      cart(f) +
       favorites(f) +
       "</div></div></section>" +
       (f.kit ? '<div id="orbitDesk"></div>' : "") +
@@ -532,7 +524,7 @@
     const list = state[k].map(get)
     root.innerHTML =
       '<div class="stack"><div class="row"><h1>' +
-      (k === "cart" ? "سبد دریافت" : "علاقه‌مندی‌ها") +
+      "ذخیره‌ها" +
       "</h1>" +
       (list.length ? action("bundle", k, "دریافت همهٔ وزن‌ها", "primary") : link("fonts", "انتخاب فونت")) +
       "</div><p>بستهٔ وب شامل WOFF2 و مجوزهاست. برای حذف، ردیف را به راست بکشید یا دکمهٔ حذف را بزنید.</p>" +
@@ -632,10 +624,6 @@
         "حساب محلی",
         "این نمایه روی همین مرورگر است. حساب آنلاین یا تأیید هویت بانکی ندارد. فقط اطلاعات تمرینی وارد کنید.",
       ],
-      gift: [
-        "هدیه و تخفیف",
-        "همهٔ خانواده‌ها رایگان‌اند. یک سبد بسازید و بستهٔ مجاز آن را با دیگران به اشتراک بگذارید.",
-      ],
       blog: [
         "مجله و آموزش",
         "برای ارزیابی، یک متن را در دو قلم با اندازهٔ مشترک بنویسید. در موبایل از ۱۴ و ۱۶ پیکسل شروع کنید. برای تیتر عمودی، وزن ۸۰۰ برش و ۹۰۰ ضرب را مقایسه کنید.",
@@ -703,11 +691,9 @@
       box.innerHTML =
         k === "license"
           ? link("verify", "تطبیق فایل") + link("designers", "سازندگان")
-          : k === "gift"
-            ? link("cart", "سبد دریافت")
-            : k === "faq"
-              ? faq()
-              : link("compare", "مقایسه") + link("numbers", "آزمون اعداد") + faq(2)
+          : k === "faq"
+            ? faq()
+            : link("compare", "مقایسه") + link("numbers", "آزمون اعداد") + faq(2)
   }
   function menu() {
     $("mega").innerHTML =
@@ -763,6 +749,7 @@
     }
     const f = get(arg) || items[0]
     if ($("dialog").open) $("dialog").close()
+    if (page === "cart" || page === "gift") page = "saved"
     page ||= "home"
     const desk = {
       selected: get(focusId),
@@ -794,7 +781,7 @@
     else if (page === "top") root.innerHTML = ranking(+arg)
     else if (page === "font") detail(f)
     else if (page === "lab" || page === "compare") compare(f, page === "lab")
-    else if (page === "cart" || page === "saved") collection(page)
+    else if (page === "saved") collection(page)
     else if (page === "admin") admin()
     else if (page === "numbers") cleanup = DeskCharts(root)
     else if (page === "controls")
@@ -895,7 +882,7 @@
       }
       return
     }
-    if (!["saved", "cart", "hidden"].includes(act)) return
+    if (!["saved", "hidden"].includes(act)) return
     const list = state[act],
       i = list.indexOf(id),
       row = b.closest(".collection")
@@ -909,7 +896,7 @@
       } else if (act === "hidden") refresh()
       else
         root.querySelectorAll('[data-act="' + act + '"][data-id="' + id + '"]').forEach((el) => {
-          el.outerHTML = act === "saved" ? favorites(f) : cart(f)
+          el.outerHTML = favorites(f)
         })
     }
     if (row && i >= 0) DeskWidgets.vanish(row, state.effects)
@@ -927,7 +914,6 @@
     if (state.reader.mode === "system") theme()
   })
   theme()
-  $("qty").textContent = fa(state.cart.length)
   for (const weight of [400, 700]) {
     const face = new FontFace("Desk", bytes(get("Kadr").files[weight]), { weight: String(weight) })
     document.fonts.add(face)

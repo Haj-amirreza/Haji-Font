@@ -107,7 +107,7 @@ def exercise(br, w):
             p.fill("#note", "آزمون")
             click("#memo button")
             assert p.inner_text("#comment") == "آزمون"
-            click("[data-act=cart]")
+            click("[data-act=saved]")
         if route == "profile":
             p.fill("#pin", "۱۲۳۴۵۶")
             p.fill("#iban", "IR062960000000100324200001")
@@ -166,7 +166,7 @@ def exercise(br, w):
     click("#emptySet")
     p.wait_for_timeout(150)
     assert "وجود ندارد" in p.inner_text("#statusLine")
-    go("cart")
+    go("saved")
     click(".danger")
     assert not p.locator(".collection:not(.dissolve):not(.fade)").count()
     click("#undo")

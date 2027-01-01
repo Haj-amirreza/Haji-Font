@@ -64,12 +64,13 @@ def test(br):
     assert p.locator("#dock a").count() == 4
     capture("home")
     assert p.locator(".spot a").count() == 3
-    assert p.locator(".featured").first.locator("article").count() == 12
+    assert p.locator(".chosen article").count() == 9
+    assert p.locator(".featured").nth(1).locator("article").count() == 12
     assert not p.locator('use[href="#i-arrow-up-left"],.featured small').count()
     p.locator(".featured .icon").first.tap()
     assert p.locator(".spot").is_visible()
     p.locator(".featured .icon").first.tap()
-    p.locator(".featured a").first.press("Enter")
+    p.locator('.chosen a[href="#font/IranBlock"]').press("Enter")
     p.wait_for_selector("#spec")
     assert "راهنمای ایران" in p.locator(".signGuide").inner_text()
     p.locator(".signGuide summary").tap()

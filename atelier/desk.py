@@ -1,5 +1,6 @@
 """Generate an offline Persian catalog from checked-in OFL archives, with no external page assets."""
 
+import csv
 import json
 import re
 from base64 import b64encode
@@ -80,7 +81,7 @@ def workbenches():
     sections = [
         f'<script type="application/octet-stream" id="install-pack">{focus}</script>'
     ]
-    for key in [d.latin for d in SERIES] + ["Maze", "Arcade", "Markup"]:
+    for key in [d.latin for d in SERIES] + ["Maze", "Arcade", "Markup", "Picture"]:
         directory = Path("docs/next") if key == "Arcade" else WEB
         body = b64encode((directory / f"Haji-{key}.zip").read_bytes()).decode()
         sections.append(
@@ -121,9 +122,20 @@ def workbenches():
             image.src=link.href""",
             )
             data = data.replace("<a ", '<a target="_blank" rel="noopener noreferrer" ')
+        # Append after legacy styles. The shell sends its palette without
+        # reloading the iframe, preserving the user's text and live strokes.
+        panel = (SRC.parent / "pen/frame.css").read_text()
+        pos = data.rfind("</style>", 0, data.find("<body"))
+        assert pos >= 0, key
+        data = data[:pos] + "\n" + panel + data[pos:]
         safe = json.dumps(data, ensure_ascii=False).replace("<", "\\u003c")
         sections.append(
             f'<script id="part-{key}" type="application/json">{safe}</script>'
+        )
+    with ZipFile(WEB / "Haji-Picture.zip") as z:
+        tiles = z.read("tiles.json").decode()
+        sections.append(
+            f'<script id="pictureTiles" type="application/json">{tiles}</script>'
         )
     return "\n".join(sections)
 
@@ -262,6 +274,7 @@ def main():
     ).read_text()
     pen = SRC.parent / "pen"
     style += (pen / "design.css").read_text() + (pen / "orbit.css").read_text()
+    style += (pen / "theme.css").read_text()
     credits = "\n".join(p.read_text() for p in sorted(pen.glob("LICENSE-*.txt")))
     main = main.replace(
         "{{ICONS}}",
@@ -286,12 +299,28 @@ def main():
         pen / "guide.js",
         pen / "orbit.js",
         pen / "typing.js",
+        pen / "inspiration.js",
+        pen / "picture.js",
+        pen / "motion.js",
         pen / "app.js",
         pen / "design.js",
         SRC / "desk.js",
     ]
+    with Path("sources/orbits/inspiration.csv").open(encoding="utf8") as source:
+        references = list(csv.DictReader(source))
+    assert len({r["id"] for r in references}) == len(references)
+    for ref in references:
+        face = next(f for f in catalog if f["id"] == ref["font"])
+        assert ref["weight"] in map(str, face["files"])
+        assert re.fullmatch(r"[a-f0-9]{6}", ref["tone"])
     payload = json.dumps(
-        {"items": catalog, "files": data, "hashes": hashes, "notices": notices},
+        {
+            "inspiration": references,
+            "items": catalog,
+            "files": data,
+            "hashes": hashes,
+            "notices": notices,
+        },
         ensure_ascii=False,
         separators=(",", ":"),
     ).replace("<", "\\u003c")
@@ -304,7 +333,7 @@ def main():
     js = js.replace(
         "{{REEL}}", b64encode(Path("docs/pen/Five.mp4").read_bytes()).decode()
     )
-    for name in ("Maze", "Markup"):
+    for name in ("Maze", "Markup", "Picture"):
         with ZipFile(WEB / f"Haji-{name}.zip") as z:
             body = b64encode(z.read(f"Haji{name}-Regular.woff2")).decode()
             style += (

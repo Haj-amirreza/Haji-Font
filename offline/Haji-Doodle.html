@@ -372,14 +372,18 @@ if(typeof module!=='undefined')module.exports=inkPatterns
    for(let i=1;i<points.length;i++)c.lineTo(...points[i])
    c.stroke()
  }
+ window.addEventListener('desk-theme',redraw)
  function redraw(){
+   const theme = getComputedStyle(canvas)
+   const ink = theme.getPropertyValue('--desk-text').trim() || '#111114'
+   const accent = theme.getPropertyValue('--desk-accent').trim() || '#7434df'
    ctx.clearRect(0,0,W,H)
-   for(const p of state.strokes)paint(ctx,p,'#111114')
-   if(choices[chosen])paint(ctx,choices[chosen].extra,'#7434df')
+   for(const p of state.strokes)paint(ctx,p,ink)
+   if(choices[chosen])paint(ctx,choices[chosen].extra,accent)
    if(el('edit').getAttribute('aria-checked')==='true'){
      for(const i of anchors()){
-       ctx.beginPath();ctx.arc(...last()[i],12,0,Math.PI*2);ctx.fillStyle='#fff';ctx.fill()
-       ctx.lineWidth=4;ctx.strokeStyle='#15151a';ctx.stroke()
+       ctx.beginPath();ctx.arc(...last()[i],12,0,Math.PI*2);ctx.fillStyle=theme.getPropertyValue('--desk-surface').trim() || '#fff';ctx.fill()
+       ctx.lineWidth=4;ctx.strokeStyle=ink;ctx.stroke()
      }
    }
  }

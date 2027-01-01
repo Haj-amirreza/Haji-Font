@@ -5,17 +5,20 @@ function PenStudio(desk, tab) {
   const $ = (id) => document.getElementById(id)
   const entries = [
     ["help", "book-open", "راهنمای قلم‌ها"],
+    ["picture", "image", "فونت تصویرساز"],
     ["hand", "signature", "ساخت فونت دست‌خط"],
     ["type", "keyboard", "اصلاح تایپ"],
     ["movie", "film", "حرکت قلم"],
     ["maker", "image", "پوستر، چاپ و ویدیو"],
     ["atlas", "layers", "اطلس ۵۵"],
     ["doodle", "paintbrush", "تکمیل نقاشی"],
+    ["plain", "square-pen", "ساده‌نویسی فارسی"],
     ["markup", "square-pen", "نشانه · Markdown"],
     ["maze", "gamepad-2", "هزارتو"],
     ["arcade", "gamepad-2", "آرکید"],
     ["editor", "square-pen", "نگارش فارسی"],
     ["syntax", "square-terminal", "تحلیل کد"],
+    ["inspiration", "library-big", "بانک الهام"],
     ["archive", "library-big", "بانک نمونه‌ها"],
     ["classic", "folder", "نسخهٔ کلاسیک"],
   ]
@@ -29,18 +32,30 @@ function PenStudio(desk, tab) {
     ["verify", "badge-check", "تطبیق فایل"],
   ]
   const current = entries.find((x) => x[0] === tab)
-  // Compact nav-pills list adapted from Bootstrap 5.3.3 Sidebars.
-  const directory = ([id, i, t], url = "studio/" + id) => `<a href="#${url}">${icon(i)}${t}</a>`
   if (!current) {
     const group = (title, ids) =>
-      `<h2>${title}</h2><div class="launch section">${ids.map((id) => directory(entries.find((x) => x[0] === id))).join("")}</div>`
-    root.innerHTML = `<div class="row"><h1>استودیو</h1><a href="#studio/help">راهنمای قلم‌ها</a></div>${group("ابزارهای هوشمند", ["hand", "doodle", "type", "editor", "syntax", "maker"])}
-    <div class="actions"><a href="#studio/markup">قلم نشانه · Markdown</a><a href="#font/Proof">قلم زیرخط نگارشی</a><a href="#font/SignalCode">قلم کد رنگی</a></div>
-    ${group("فونت‌های بازی‌دار", ["maze", "arcade"])}${group("گالری و نسخه‌ها", ["movie", "atlas", "archive", "classic"])}<h2>ابزارهای کارگاه</h2><nav class="section" aria-label="ابزارها"><ul class="nav nav-pills flex-column mb-auto">${more.map(([id, n, t]) => `<li class="nav-item"><a href="#${id}" class="nav-link">${icon(n)}${t}</a></li>`).join("")}</ul></nav>`
+      `<h2>${title}</h2><div class="toolGrid">${ids
+        .map((id) => {
+          const [, i, t] = entries.find((x) => x[0] === id)
+          return Motion("studio/" + id, i, t)
+        })
+        .join("")}</div>`
+    root.innerHTML = `<div class="row"><h1>استودیو</h1><a href="#studio/help">راهنمای قلم‌ها</a></div>
+    ${group("ابزارهای هوشمند", ["hand", "doodle", "picture", "maker", "type", "editor"])}
+    ${group("کد و نگارش", ["syntax", "markup", "plain"])}
+    <div class="actions"><a href="#font/Proof">قلم زیرخط نگارشی</a><a href="#font/SignalCode">قلم کد رنگی</a></div>
+    ${group("فونت‌های بازی‌دار", ["maze", "arcade"])}
+    ${group("گالری و نسخه‌ها", ["movie", "atlas", "inspiration", "archive", "classic"])}
+    <h2>ابزارهای کارگاه</h2><nav class="toolGrid" aria-label="ابزارها">${more.map((row) => Motion(...row)).join("")}</nav>`
     return () => {}
   }
   root.innerHTML = `<div class="row"><h1>${current[2]}</h1><a href="#studio">همهٔ ابزارها ${icon("arrow-left")}</a></div><div class="section" id="workbench"></div>`
   const area = $("workbench")
+  if (tab === "inspiration") {
+    Inspiration(area, desk)
+    return () => {}
+  }
+  if (tab === "picture") return Picture(area, save, toast)
   if (tab === "help") {
     area.innerHTML = `<section class="panel stack signGuide" id="guideIndex">
       <h2>انتخاب و امتحان قلم</h2>
@@ -61,6 +76,7 @@ h1 {
   font-weight: 700;
 }</pre>
       <h2>قلم‌های تعاملی</h2>
+      <p>با <a href="#studio/picture">قلم تصویرساز</a> واژه‌های <bdi>peak sun pine home</bdi> را به منظره یا ارقام را به نمودار تبدیل کن. برای دیدن نمونه‌های طراحی به <a href="#studio/inspiration">بانک الهام</a> برو.</p>
       <p>در <a href="#studio/markup">نشانه</a> عبارت **سلام** را بنویس و calt را خاموش و روشن کن. در <a href="#studio/maze">هزارتو</a> با فلش‌ها حرکت کن. برای بازی‌های دیگر، راهنمای <a href="#studio/arcade">آرکید</a> را باز کن.</p>
       <p>در <a href="#studio/hand">ساخت فونت دست‌خط</a> یک حرف لاتین یا رقم را بکش و نمونه‌های پیشنهادی را ببین. برای تغییر شکل‌های هندسی به <a href="#studio/doodle">تکمیل نقاشی</a> برو.</p>
       </section>`
@@ -154,6 +170,96 @@ h1 {
     $("saveFilm").href = area.querySelector("video").src = "data:video/mp4;base64,{{REEL}}"
     return () => area.querySelector("video").pause()
   }
+  if (tab === "plain") {
+    area.innerHTML = `<section class="work stack">
+    <label>متن فارسی<textarea id="plainText" dir="auto" rows="5" maxlength="6000">در حال حاضر امکان دریافت قلم‌ها وجود دارد. به منظور مقایسه، دو قلم انتخاب کنید.</textarea></label>
+    <p>روی عبارت زیرخط‌دار بزن تا جایگزین پیشنهادی را ببینی. این پیشنهادها از یک فهرست محلی می‌آیند و به بافت جمله وابسته‌اند.</p>
+    <div id="plainProof" dir="auto"></div>
+    <div class="actions" id="plainActions"><button id="shorten" class="primary"></button><button id="undoText">واگرد</button></div>
+    <small id="plainCount" role="status"></small></section>`
+    const field = $("plainText"),
+      proof = $("plainProof"),
+      undo = $("undoText"),
+      shorten = $("shorten")
+    const history = []
+    const phrases = new Map([
+      ["در حال حاضر", "اکنون"],
+      ["به منظور", "برای"],
+      ["به دلیل اینکه", "چون"],
+      ["در صورتی که", "اگر"],
+      ["در رابطه با", "دربارهٔ"],
+      ["در خصوص", "دربارهٔ"],
+      ["از طریق", "از راه"],
+      ["به صورت روزانه", "هر روز"],
+      ["به عنوان مثال", "مثلاً"],
+      ["با توجه به اینکه", "چون"],
+      ["به عبارت دیگر", "یعنی"],
+      ["قادر است", "می‌تواند"],
+      ["می باشد", "است"],
+      ["می باشند", "هستند"],
+      ["در اسرع وقت", "هرچه زودتر"],
+      ["در راستای", "برای"],
+      ["این امکان را دارد", "می‌تواند"],
+      ["برخوردار است", "بهره دارد"],
+      ["به صورت رایگان", "رایگان"],
+      ["لازم به ذکر است که", "گفتنی است"],
+    ])
+    const norm = (s) =>
+      s
+        .replace(/ي/g, "ی")
+        .replace(/ك/g, "ک")
+        .replace(/[\u200c\t]/g, " ")
+    const re = new RegExp(
+      "(?<![\\p{L}\\p{M}])(" + [...phrases.keys()].join("|") + ")(?![\\p{L}\\p{M}])",
+      "gu",
+    )
+    function review() {
+      const value = field.value
+      proof.replaceChildren()
+      let end = 0,
+        total = 0,
+        selected
+      shorten.hidden = true
+      undo.disabled = !history.length
+      for (const m of norm(value).matchAll(re)) {
+        const start = m.index,
+          stop = start + m[0].length,
+          word = phrases.get(m[0])
+        const button = document.createElement("button")
+        button.textContent = value.slice(start, stop)
+        button.setAttribute("aria-pressed", "false")
+        button.onclick = () => {
+          selected?.setAttribute("aria-pressed", "false")
+          selected = button
+          selected.setAttribute("aria-pressed", "true")
+          shorten.hidden = false
+          shorten.textContent = "جایگزینی با «" + word + "»"
+          shorten.onclick = () => {
+            history.push(value)
+            field.setRangeText(word, start, stop, "end")
+            review()
+          }
+        }
+        proof.append(value.slice(end, start), button)
+        end = stop
+        total++
+      }
+      proof.append(value.slice(end))
+      $("plainCount").textContent = total ? fa(total) + " پیشنهاد برای بررسی" : "عبارتی از فهرست پیدا نشد."
+    }
+    field.oninput = () => {
+      history.length = 0
+      review()
+    }
+    undo.onclick = () => {
+      if (history.length) {
+        field.value = history.pop()
+        review()
+      }
+    }
+    review()
+    return () => {}
+  }
   if (tab === "type") {
     area.innerHTML = `<section class="work stack"><h2>تایپ هم‌زمان</h2><label>یک کلمه بنویس یا کلیدهای حروفش را با هم فشار بده<input id="typo" dir="auto" maxlength="28" value="pelas" autocomplete="off" spellcheck="false"></label><div class="actions"><button id="faTry">سلما</button><button id="enTry">pelas</button><button id="backword" disabled>${icon("undo-2")} واگرد</button></div><div id="options" role="status"></div><label>واژه‌های دلخواه با فاصله<textarea id="extra" maxlength="700" rows="2"></textarea></label><small>واژه‌نامه محدود است. پیشنهادها تنها با انتخاب تو جایگزین می‌شوند. برای جمله از ابزار نگارش فارسی استفاده کن.</small><a href="#studio/editor">نگارش فارسی</a></section>`
     const input = $("typo"),
@@ -217,6 +323,11 @@ h1 {
         "afterbegin",
         `<details class="panel"><summary>راهنمای فونت آرکید</summary><p>TTF را نصب و Haji Arcade را در متن انگلیسی انتخاب کن. در خطی تازه snake برای مار، sokoban برای جعبه یا guess برای حدس واژه بنویس. با کلیدهای w a s d حرکت کن یا بعد از guess یک کلمهٔ انگلیسی پنج‌حرفی بنویس. برای واگرد، آخرین حرف را حذف کن. ده بازی دیگر فقط در مرورگر اجرا می‌شوند.</p></details>`,
       )
+    if (tab === "archive")
+      area.insertAdjacentHTML(
+        "afterbegin",
+        `<div class="actions"><a href="#studio/inspiration">بانک الهام و نمونه‌های زنده</a></div>`,
+      )
     const frame = area.querySelector("iframe")
     const html = JSON.parse($("part-" + id).textContent)
     // The original studio attaches tab listeners after asynchronous font loading.
@@ -260,9 +371,27 @@ h1 {
       })`,
       )
     }
-    frame.srcdoc = source
+    function syncTheme() {
+      const doc = frame.contentDocument
+      if (!doc) return
+      const mode = desk.state.dark ? "dark" : "light"
+      doc.documentElement.dataset.desk = mode
+      const palette = getComputedStyle(document.documentElement)
+      for (const key of ["surface", "paper", "text", "line", "mute", "accent", "selected", "brand"])
+        doc.documentElement.style.setProperty("--desk-" + key, palette.getPropertyValue("--" + key))
+      const night = doc.getElementById("night")
+      if (night) {
+        night.setAttribute("aria-checked", String(desk.state.dark))
+        doc.getElementById("comparison")?.classList.toggle("night", desk.state.dark)
+      }
+      frame.contentWindow.dispatchEvent(new Event("desk-theme"))
+    }
+    frame.onload = syncTheme
+    window.addEventListener("desk-theme", syncTheme)
+    frame.srcdoc = source.replace("<html ", `<html data-desk="${desk.state.dark ? "dark" : "light"}" `)
     $("portable").onclick = () => save(new Blob([html], { type: "text/html" }), "Haji-" + id + ".html")
     return () => {
+      window.removeEventListener("desk-theme", syncTheme)
       frame.onload = null
       frame.remove()
     }

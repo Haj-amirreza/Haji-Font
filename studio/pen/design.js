@@ -78,18 +78,22 @@ const DeskDesign = (() => {
       top = list.filter((f) => !f.kit).slice(0, 5)
     const pair = ["Parseh", "Mahoor", "Taq"].map(get).filter((f) => fresh.includes(f))
     const spotlight = pair.length ? pair : [list[0] || items[0]]
-    const strip = (rows) =>
+    const picks = ["Zarb", "Atlas08", "Kadr", "Hoosha", "Pixel", "Pocket", "Atlas55", "IranBlock", "Paeiz"]
+      .map(get)
+      .filter((f) => list.includes(f))
+    const strip = (rows, original = false) =>
       `<div class="featured">${rows
         .map((f, i) => {
-          const file = f.files[f.id === "Bogzar" ? 400 : heavy(f)]
-          return `<article style="--delay:${i * 28}ms;--tint:#${f.paper};color:#${f.ink}">
+          const file = (original && f.other ? f.other : f.files)[f.id === "Bogzar" ? 400 : heavy(f)]
+          return `<article style="--delay:${i * 28}ms;--tint:#${f.paper};--print:#${f.ink}">
         <a href="#font/${f.id}">${sample(file, f.name, "bigName")}${sample(file, f.sample, "miniLine")}</a>${favorites(f)}</article>`
         })
         .join("")}</div>`
     root.innerHTML = `<div class="featureRow"><div class="spot">
-    ${spotlight.map((f) => `<a href="#font/${f.id}" style="--tint:#${f.paper};color:#${f.ink}"><div class="spotCopy" data-font="${f.files[heavy(f)]}"><h1>${esc(f.name)}</h1><p>${esc(f.sample)}</p></div></a>`).join("")}</div>
+    ${spotlight.map((f) => `<a href="#font/${f.id}" style="--tint:#${f.paper};--print:#${f.ink}"><div class="spotCopy" data-font="${f.files[heavy(f)]}"><h1>${esc(f.name)}</h1><p>${esc(f.sample)}</p></div></a>`).join("")}</div>
     ${ring(items)}</div>
-    ${fresh.length ? `<div class="row headrow"><h2>قلم‌های ارتقایافته</h2><a href="#fonts">همهٔ قلم‌ها</a></div>${strip(fresh.filter((f) => !pair.includes(f)))}` : ""}
+    ${picks.length ? `<section class="chosen"><div class="row headrow"><h2>منتخب شما</h2><a href="#fonts">همهٔ قلم‌ها</a></div>${strip(picks, true)}</section>` : ""}
+    ${fresh.length ? `<div class="row headrow"><h2>قلم‌های ارتقایافته</h2></div>${strip(fresh.filter((f) => !pair.includes(f)))}` : ""}
     <div class="row headrow"><h2>پنج قلم برتر</h2></div>${strip(top)}
     <div class="row headrow"><h2>اکسپلور قالب‌ها</h2><a href="#explore">همهٔ قالب‌ها</a></div>
     <div class="launchers">${scenes
@@ -105,7 +109,8 @@ const DeskDesign = (() => {
  <div class="row headrow"><h2>ابزارهای هوشمند و طراحی</h2></div>${tools()}`
   }
   function tools() {
-    return `<div class="launch">${[
+    return `<div class="toolGrid">${[
+      ["studio/picture", "image", "فونت تصویرساز"],
       ["studio/hand", "signature", "ساخت فونت دست‌خط"],
       ["studio/doodle", "paintbrush", "تکمیل نقاشی"],
       ["studio/maker", "image", "پوستر هوشمند"],
@@ -118,7 +123,7 @@ const DeskDesign = (() => {
       ["compare", "columns-2", "مقایسه"],
       ["lab", "flask-conical", "آزمایشگاه"],
     ]
-      .map(([href, i, t]) => `<a href="#${href}">${icon(i)}${t}</a>`)
+      .map((row) => Motion(...row))
       .join("")}</div>`
   }
   const scenes = [

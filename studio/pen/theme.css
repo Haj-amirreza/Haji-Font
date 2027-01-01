@@ -1,0 +1,587 @@
+/* Use the source swatch as a tint, with text contrast set by the desk. */
+.spot a,
+.featured article,
+.poster {
+  background: var(--surface);
+  color: var(--text);
+  background: color-mix(in srgb, var(--tint) 28%, var(--surface));
+  color: color-mix(in srgb, var(--print) 17%, var(--text));
+}
+.dark :is(.spot a, .featured article, .poster) {
+  background: color-mix(in srgb, var(--tint) 18%, var(--surface));
+  color: var(--text);
+}
+.chosen .featured {
+  display: flex;
+  overflow: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+  padding: 3px 0;
+}
+.chosen .featured article {
+  flex: 0 0 clamp(158px, 43%, 220px);
+  scroll-snap-align: start;
+}
+.card .pad .row {
+  justify-content: flex-end;
+}
+#playground.tri-zone {
+  --base: var(--surface);
+  --fg: var(--text);
+  --dim: var(--mute);
+  --cool: var(--accent);
+  background: radial-gradient(
+    circle at 75% 15%,
+    color-mix(in srgb, hsl(var(--hue) 70% 55%) 13%, var(--surface)),
+    var(--surface) 68%
+  );
+  color: var(--text);
+  color-scheme: inherit;
+  accent-color: var(--accent);
+}
+#playground .slider input::-webkit-slider-runnable-track {
+  background: var(--mute);
+}
+#playground .slider input::-moz-range-track {
+  background: var(--mute);
+}
+#playground .switcher[aria-checked="true"] {
+  background: var(--selected);
+}
+#playground #orb i {
+  border-color: var(--accent);
+}
+#workbench #hint,
+#workbench #written {
+  background-color: var(--paper);
+}
+.dark #workbench :is(#hint, #written) {
+  background-color: #e9e9e8;
+  filter: invert(1);
+}
+#toast {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--line);
+  box-shadow: var(--lift);
+  bottom: calc(var(--dock) + 10px);
+}
+#toast button {
+  color: var(--accent);
+}
+.scene {
+  color: var(--text);
+  background: color-mix(in srgb, var(--scene) 32%, var(--surface));
+}
+.dark .scene {
+  background: color-mix(in srgb, var(--scene) 17%, var(--surface));
+}
+#picStage {
+  container-type: inline-size;
+  background: #c7e0f9;
+  min-height: 140px;
+  border-radius: 19px;
+  overflow: hidden;
+  display: grid;
+  align-items: end;
+}
+.dark #picStage {
+  background: #343559;
+}
+#picLine,
+.picKeys b,
+.miniFont {
+  font: 400 36px/1 Picture;
+  letter-spacing: 0;
+  white-space: nowrap;
+  font-feature-settings: "rlig" 1;
+  font-synthesis: none;
+}
+#picLine {
+  text-align: center;
+}
+.picKeys {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(86px, 100%), 1fr));
+  gap: 8px;
+}
+.picKeys button {
+  display: grid;
+  justify-items: center;
+  padding: 10px 3px;
+  gap: 6px;
+  font-size: 14px;
+}
+.picKeys b {
+  background: #c7e0f9;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.dark .picKeys b {
+  background: #343559;
+}
+#picWords {
+  font-family: monospace;
+}
+.pictureLab button[disabled] {
+  cursor: not-allowed;
+}
+.pictureLab,
+.pictureLab label {
+  min-width: 0;
+}
+.toolGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: 15px;
+  margin: 16px 0 26px;
+}
+.toolGrid .toolCard {
+  --tone: #4560e2;
+  display: grid;
+  min-width: 0;
+  grid-template-rows: 1fr auto;
+  align-items: stretch;
+  justify-content: stretch;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  padding: 9px;
+  gap: 5px;
+  white-space: normal;
+  transition: transform 0.2s;
+}
+.toolCard:nth-child(4n + 2) {
+  --tone: #cf4d34;
+}
+.toolCard:nth-child(4n + 3) {
+  --tone: #007c61;
+}
+.toolCard:nth-child(4n + 4) {
+  --tone: #8a45cf;
+}
+.toolDemo {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  container-type: inline-size;
+  place-items: center;
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--tone) 10%, var(--surface));
+  color: var(--tone);
+  overflow: hidden;
+  min-height: 96px;
+  aspect-ratio: 2/1;
+  width: 100%;
+  max-height: 150px;
+}
+.dark .toolDemo {
+  background: color-mix(in srgb, var(--tone) 16%, var(--surface));
+  color: color-mix(in srgb, var(--tone) 46%, white);
+}
+.toolDemo svg {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  max-width: 330px;
+}
+.toolDemo text {
+  stroke: none;
+  fill: currentColor;
+  font-weight: 700;
+  font-family: inherit;
+}
+.toolTitle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  font-size: 16px;
+  font-weight: 650;
+  min-height: 44px;
+  text-align: center;
+  line-height: 1.6;
+}
+.toolTitle .glyph {
+  width: 19px;
+  height: 19px;
+  color: var(--mute);
+}
+.toolDemo .miniFont {
+  position: absolute;
+  bottom: 0;
+  font-size: 30cqw;
+  background: linear-gradient(transparent, #bddfff);
+  padding-top: 4cqw;
+}
+.dark .miniFont {
+  background: linear-gradient(transparent, #494986);
+}
+.toolDemo .thin {
+  stroke-width: 2.6;
+}
+.toolDemo .pop {
+  stroke: var(--text);
+}
+.toolDemo .fine {
+  stroke-width: 1.25;
+  opacity: 0.4;
+}
+.toolDemo .beforeWord,
+.toolDemo .writeNib,
+.toolDemo .cursor {
+  opacity: 0;
+}
+.toolDemo .grow,
+.toolDemo .fan,
+.toolDemo .spark {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.toolDemo .grow {
+  transform-origin: bottom;
+}
+@keyframes penStroke {
+  0%,
+  8% {
+    stroke-dashoffset: 100;
+  }
+  64%,
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes revealWord {
+  0%,
+  43% {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  55%,
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes typoWord {
+  0%,
+  34% {
+    opacity: 1;
+  }
+  43%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes toolScan {
+  0%,
+  100% {
+    transform: translateX(-13px);
+  }
+  50% {
+    transform: translateX(15px);
+  }
+}
+@keyframes typeGrow {
+  0%,
+  100% {
+    transform: scaleY(1);
+  }
+  50% {
+    transform: scaleY(0.35);
+  }
+}
+@keyframes toolFan {
+  0%,
+  100% {
+    transform: rotate(-6deg);
+  }
+  50% {
+    transform: rotate(6deg) translateY(-2px);
+  }
+}
+@keyframes toolMaze {
+  0% {
+    transform: none;
+  }
+  22% {
+    transform: translate(18px, 0);
+  }
+  44% {
+    transform: translate(18px, -12px);
+  }
+  70% {
+    transform: translate(64px, -12px);
+  }
+  100% {
+    transform: translate(64px, 10px);
+  }
+}
+@keyframes toolJump {
+  0%,
+  75%,
+  100% {
+    transform: none;
+  }
+  40% {
+    transform: translate(24px, -22px);
+  }
+}
+@keyframes toolNib {
+  0% {
+    opacity: 0;
+    transform: translate(-63px, 0);
+  }
+  16% {
+    opacity: 1;
+    transform: translate(-39px, -28px);
+  }
+  35% {
+    transform: translate(-42px, -10px);
+  }
+  62% {
+    opacity: 1;
+    transform: translate(44px, -18px);
+  }
+  69%,
+  100% {
+    opacity: 0;
+    transform: translate(44px, -18px);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.quiet) .toolDemo :is(.draw, .draw path) {
+    stroke-dasharray: 100;
+    animation: penStroke 4.5s ease-in-out infinite;
+  }
+  html:not(.quiet) .toolDemo .beforeWord {
+    animation: typoWord 4s infinite;
+  }
+  html:not(.quiet) .toolDemo .afterWord {
+    animation: revealWord 4s infinite;
+  }
+  html:not(.quiet) .toolDemo .cursor {
+    animation: typoWord 1.3s infinite;
+  }
+  html:not(.quiet) .toolDemo :is(.scan, .miniFont) {
+    animation: toolScan 6s ease-in-out infinite;
+  }
+  html:not(.quiet) .toolDemo :is(.grow, .spark) {
+    animation: typeGrow 3s infinite;
+  }
+  html:not(.quiet) .toolDemo .fan {
+    animation: toolFan 4.5s ease-in-out infinite;
+  }
+  html:not(.quiet) .toolDemo .jumpDot {
+    animation: toolJump 2.5s infinite;
+  }
+  html:not(.quiet) .toolDemo .mazeDot {
+    animation: toolMaze 4s infinite alternate;
+  }
+  html:not(.quiet) .toolDemo .writeNib {
+    animation: toolNib 4.5s infinite;
+  }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  html:not(.quiet) .toolGrid .toolCard:hover {
+    transform: translateY(-3px);
+    border-color: var(--tone);
+  }
+}
+@media (max-width: 700px) {
+  .toolGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 11px;
+  }
+  .toolGrid .toolCard {
+    border-radius: 20px;
+    padding: 7px;
+  }
+  .toolTitle {
+    font-size: 14px;
+    gap: 5px;
+    min-height: 43px;
+  }
+  .toolTitle .glyph {
+    width: 16px;
+    height: 16px;
+  }
+  .toolDemo {
+    border-radius: 14px;
+    min-height: 84px;
+  }
+}
+@media (max-width: 365px) {
+  .toolTitle .glyph {
+    display: none;
+  }
+  .toolTitle {
+    font-size: 13px;
+  }
+}
+.refFilters {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+}
+#refCards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(305px, 100%), 1fr));
+  gap: 18px;
+  align-items: start;
+}
+#refCards .refCard {
+  display: block;
+  padding: 10px;
+  border-radius: 24px;
+  white-space: normal;
+  text-align: right;
+  min-width: 0;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+.refArt {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  aspect-ratio: 1.42;
+  border-radius: 16px;
+  container-type: inline-size;
+  padding: 14px;
+  background: color-mix(in srgb, var(--tone) 16%, var(--surface));
+}
+.refCaption {
+  padding: 14px 8px 8px;
+}
+.refCaption p {
+  margin: 0.6em 0;
+  font-size: 15px;
+}
+.refCaption small {
+  display: block;
+  color: var(--mute);
+}
+.refText {
+  font-size: var(--refSize);
+  text-align: center;
+  line-height: 1.35;
+  font-synthesis: none;
+}
+[data-study="20"] .refText:nth-child(2) {
+  background: linear-gradient(transparent 30%, #ffcb58 30% 83%, transparent 83%);
+  color: #121215;
+  padding-inline: 6px;
+}
+.dark [data-study="20"] .refText:nth-child(2) {
+  color: #ffde9a;
+  background: linear-gradient(transparent 30%, #754717 30% 83%, transparent 83%);
+}
+.refArt svg {
+  width: 45%;
+  margin-top: 8px;
+}
+[data-study="15"] .refText + div {
+  font-size: 8cqw;
+}
+[data-study="16"] .refText {
+  color: var(--accent);
+}
+[data-study="11"] .refText:nth-child(odd) {
+  color: var(--mute);
+  font-size: 7cqw;
+}
+[data-study="18"] .refArt,
+[data-study="04"] .refArt,
+[data-study="06"] .refArt {
+  background-image:
+    linear-gradient(90deg, var(--line) 1px, transparent 1px),
+    linear-gradient(var(--line) 1px, transparent 1px);
+  background-size: 21px 21px;
+}
+[data-study="19"] .refArt {
+  background-image: repeating-linear-gradient(0deg, #517ac11a 0 2px, transparent 2px 4px);
+}
+@media (max-width: 500px) {
+  .refFilters {
+    grid-template-columns: 1fr;
+  }
+}
+:root.dark #picStage,
+:root.dark .picKeys b {
+  background: #8994c9;
+}
+#mazeBoard {
+  color: var(--text);
+  background: color-mix(in srgb, #75db5e 21%, var(--surface));
+}
+@font-palette-values --sunset {
+  font-family: Picture;
+  base-palette: 1;
+}
+@font-palette-values --ocean {
+  font-family: Picture;
+  base-palette: 2;
+}
+.pictureLab[data-palette="1"] :is(#picLine, .picKeys b) {
+  font-palette: --sunset;
+}
+.pictureLab[data-palette="2"] :is(#picLine, .picKeys b) {
+  font-palette: --ocean;
+}
+.pictureLab[data-palette="1"] :is(#picStage, .picKeys b) {
+  background: #ffceb5;
+}
+.pictureLab[data-palette="2"] :is(#picStage, .picKeys b) {
+  background: #afe0e8;
+}
+:root.dark .pictureLab[data-palette="1"] :is(#picStage, .picKeys b) {
+  background: #e69ba3;
+}
+:root.dark .pictureLab[data-palette="2"] :is(#picStage, .picKeys b) {
+  background: #69a8bc;
+}
+#picColors[hidden] {
+  display: none;
+}
+#picColors button {
+  flex: 1;
+}
+#picColors [aria-pressed="true"] {
+  background: var(--text);
+  color: var(--surface);
+}
+#plainProof {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: var(--paper);
+  padding: 18px;
+  border-radius: 14px;
+  font-size: 19px;
+  line-height: 2.45;
+}
+#plainProof button {
+  display: inline;
+  padding: 0 3px;
+  min-height: 0;
+  font: inherit;
+  text-decoration: underline wavy var(--accent) 1.4px;
+  text-underline-offset: 6px;
+  background: transparent;
+  color: inherit;
+  border: none;
+  border-radius: 5px;
+}
+#plainProof button[aria-pressed="true"] {
+  background: var(--selected);
+}
+#plainActions [hidden] {
+  display: none;
+}
+#playground #orb.error i {
+  border-color: var(--danger);
+}
+#playground #orb.reply i {
+  border-color: #209875;
+}

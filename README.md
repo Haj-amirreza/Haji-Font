@@ -6,7 +6,13 @@
 
 از نوار شناور بین خانه، اکسپلور، استودیو و ذخیره‌ها جابه‌جا شوید. در اکسپلور هر ۱۱ قالب را با متن خودتان امتحان کنید. برای ابزارهای نگارش، خروجی تصویر و ویدیو، دست‌خط لاتین، نقاشی، بانک دیداری و بازی‌ها به استودیو بروید.
 
-### ۱۲ خانوادهٔ تازه و راهنمای درون سایت
+### استودیو و قلم تصویرساز
+
+[دریافت تصویرساز مستقل](https://github.com/Haj-amirreza/Haji-Font/raw/refs/heads/feature/haji-readable-ui/docs/letterforms/Haji-Picture.html) · [قلم نصب‌شدنی تصویرساز](docs/letterforms/Haji-Picture.zip) · [دانلود ۷۲ برش فارسی](docs/orbits/Haji-Orbits.zip) · [مقایسه و هندسهٔ قلم‌ها](docs/orbits/)
+
+در «استودیو ← فونت تصویرساز» با نوشتن «کوه خورشید کاج خانه» یک منظره بسازید. رنگ را عوض کنید و SVG یا PNG بگیرید. برای نمودارِ درون‌متنی چند رقم بنویسید. [راهنمای کاربرد و محدودیت‌ها](docs/pen/) · [نمونهٔ موبایل](docs/pen/studio.png)
+
+### نسخهٔ اول ۱۲ خانواده و راهنمای درون سایت
 
 [دانلود ۴۸ وزن TTF و WOFF2](https://github.com/Haj-amirreza/Haji-Font/raw/refs/heads/feature/haji-readable-ui/docs/letterforms/Haji-Letterforms.zip) · [صفحهٔ سبک دوازده قلم](https://github.com/Haj-amirreza/Haji-Font/raw/refs/heads/feature/haji-readable-ui/docs/letterforms/Haji-12.html) · [فایل‌های جدا و نمونه‌ها](docs/letterforms/)
 
@@ -18,7 +24,7 @@
 
 [دریافت ۲۰ وزن TTF و WOFF2](https://github.com/Haj-amirreza/Haji-Font/raw/refs/heads/feature/haji-readable-ui/docs/desk/Haji-Focus.zip) · [دریافت سایت آفلاین](https://github.com/Haj-amirreza/Haji-Font/raw/refs/heads/feature/haji-readable-ui/offline/Haji-Desk.html) · [مستندات و نتایج آزمون](docs/desk/) · [رده‌بندی](docs/desk/rank.csv)
 
-برای تیتر ریلز از **برش** شروع کنید. **روا** برای متن و زیرنویس، **کادر** برای برنامه، **ضرب** برای پوستر و **پیکسل** برای بازی انتخاب شده‌اند. کتابخانه ۷۷ خانواده دارد. پس از دانلود، HTML را در مرورگر باز کنید و برای مقایسه متن خودتان را بنویسید. مجموعه‌های ۴۰، ۱۴، ۱۲، ۷، ۵+۱، ۵، ۳ و ۱ گزینش طراحی هستند. «جیبی» عضو افزوده برای موبایل است.
+برای تیتر ریلز از **برش** شروع کنید. **روا** برای متن و زیرنویس، **کادر** برای برنامه، **ضرب** برای پوستر و **پیکسل** برای بازی انتخاب شده‌اند. کتابخانه ۸۰ خانواده دارد. پس از دانلود، HTML را در مرورگر باز کنید و برای مقایسه متن خودتان را بنویسید. مجموعه‌های ۴۰، ۱۴، ۱۲، ۷، ۵+۱، ۵، ۳ و ۱ گزینش طراحی هستند. «جیبی» عضو افزوده برای موبایل است.
 
 ![مقایسهٔ پنج خانواده](docs/desk/focus.png)
 
