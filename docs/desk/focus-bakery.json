@@ -1,0 +1,101 @@
+{
+  "Boresh": {
+    "counts": {
+      "(not finished)": 0,
+      "INFO": 16,
+      "PASS": 266,
+      "SKIP": 162,
+      "WARN": 28
+    },
+    "findings": {
+      "WARN alt_caron": 4,
+      "WARN contour_count": 4,
+      "WARN opentype/caret_slope": 4,
+      "WARN overlapping_path_segments": 4,
+      "WARN soft_hyphen": 4,
+      "WARN unreachable_glyphs": 4,
+      "WARN valid_glyphnames": 4
+    }
+  },
+  "Kadr": {
+    "counts": {
+      "(not finished)": 0,
+      "INFO": 13,
+      "PASS": 280,
+      "SKIP": 146,
+      "WARN": 33
+    },
+    "findings": {
+      "WARN arabic_high_hamza": 4,
+      "WARN caps_vertically_centered": 4,
+      "WARN contour_count": 4,
+      "WARN ligature_carets": 4,
+      "WARN math_signs_width": 4,
+      "WARN opentype/gdef_mark_chars": 4,
+      "WARN overlapping_path_segments": 1,
+      "WARN soft_hyphen": 4,
+      "WARN unreachable_glyphs": 4
+    }
+  },
+  "Pixel": {
+    "counts": {
+      "(not finished)": 0,
+      "INFO": 15,
+      "PASS": 271,
+      "SKIP": 146,
+      "WARN": 40
+    },
+    "findings": {
+      "WARN alt_caron": 4,
+      "WARN arabic_high_hamza": 4,
+      "WARN caps_vertically_centered": 4,
+      "WARN contour_count": 4,
+      "WARN ligature_carets": 4,
+      "WARN math_signs_width": 4,
+      "WARN opentype/gdef_mark_chars": 4,
+      "WARN overlapping_path_segments": 4,
+      "WARN soft_hyphen": 4,
+      "WARN unreachable_glyphs": 4
+    }
+  },
+  "Rava": {
+    "counts": {
+      "(not finished)": 0,
+      "INFO": 13,
+      "PASS": 278,
+      "SKIP": 150,
+      "WARN": 31
+    },
+    "findings": {
+      "WARN alt_caron": 4,
+      "WARN arabic_high_hamza": 4,
+      "WARN contour_count": 4,
+      "WARN linegaps": 4,
+      "WARN math_signs_width": 4,
+      "WARN opentype/unitsperem": 4,
+      "WARN opentype/xavgcharwidth": 3,
+      "WARN unreachable_glyphs": 4
+    }
+  },
+  "Zarb": {
+    "counts": {
+      "(not finished)": 0,
+      "INFO": 13,
+      "PASS": 276,
+      "SKIP": 146,
+      "WARN": 37
+    },
+    "findings": {
+      "WARN arabic_high_hamza": 4,
+      "WARN caps_vertically_centered": 4,
+      "WARN contour_count": 4,
+      "WARN ligature_carets": 4,
+      "WARN math_signs_width": 4,
+      "WARN opentype/gdef_mark_chars": 4,
+      "WARN opentype/xavgcharwidth": 3,
+      "WARN overlapping_path_segments": 2,
+      "WARN soft_hyphen": 4,
+      "WARN unreachable_glyphs": 4
+    }
+  }
+}

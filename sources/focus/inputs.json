@@ -1,0 +1,91 @@
+{
+  "barlowcondensed": {
+    "designer": "Jeremy Tribby",
+    "license": "OFL-1.1",
+    "reserved": [],
+    "files": {
+      "barlowcondensed-OFL.txt": {
+        "url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/barlowcondensed/OFL.txt",
+        "sha256": "186d750eb496a4c17a76385f82be6aea2ac1cf2de074a811d63786cf374ea73f"
+      },
+      "barlowcondensed-BarlowCondensed-SemiBoldItalic.ttf": {
+        "url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/barlowcondensed/BarlowCondensed-SemiBoldItalic.ttf",
+        "sha256": "dc83cbbb7545a117ab9e4c10ed07d35eef6f563b77621a1d357f25a3194987d1"
+      },
+      "barlowcondensed-BarlowCondensed-BoldItalic.ttf": {
+        "url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/barlowcondensed/BarlowCondensed-BoldItalic.ttf",
+        "sha256": "d8694f65cd70c3e5e600ead37657aab0adb5f63b275d0c1f6f4a7046de222145"
+      },
+      "barlowcondensed-BarlowCondensed-ExtraBoldItalic.ttf": {
+        "url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/barlowcondensed/BarlowCondensed-ExtraBoldItalic.ttf",
+        "sha256": "331783dae9ec0c398f4d32c9fd5a56d4c602caa0c1628c2b9cbfe93f48eb68c9"
+      },
+      "barlowcondensed-BarlowCondensed-BlackItalic.ttf": {
+        "url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/barlowcondensed/BarlowCondensed-BlackItalic.ttf",
+        "sha256": "e1ed5d7e50c6a4498454d40509ce2362384a2c7870df3418fdbd010f81dffad3"
+      }
+    }
+  },
+  "lora": {
+    "designer": "Cyreal",
+    "license": "OFL-1.1",
+    "reserved": [
+      "Lora"
+    ],
+    "files": {
+      "lora-OFL.txt": {
+        "url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/lora/OFL.txt",
+        "sha256": "1d9a970809ac804b582a6ce7f0ebc4e7fefcbfd7ff6299cad35ee656a21be716"
+      },
+      "lora-Lora[wght].ttf": {
+        "url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/lora/Lora%5Bwght%5D.ttf",
+        "sha256": "822a6621ccbe8d97d20ac88c1c41f5615c9c2c202eaa75f272cd452aac6475a7"
+      }
+    }
+  },
+  "inter": {
+    "designer": "Rasmus Andersson",
+    "license": "OFL-1.1",
+    "reserved": [],
+    "files": {
+      "inter-OFL.txt": {
+        "url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/inter/OFL.txt",
+        "sha256": "5b9321a4298cfeb6b34354164a1c3afc3db114569984c502b9b35d988fd58c57"
+      },
+      "inter-Inter[opsz,wght].ttf": {
+        "url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/inter/Inter%5Bopsz,wght%5D.ttf",
+        "sha256": "29160a80ff49ddcab2c97711247e08b1fab27a484a329ce8b813d820dc559031"
+      }
+    }
+  },
+  "archivo": {
+    "designer": "Omnibus-Type",
+    "license": "OFL-1.1",
+    "reserved": [],
+    "files": {
+      "archivo-OFL.txt": {
+        "url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/archivo/OFL.txt",
+        "sha256": "108b4e57c9c796d3d38d0428ca7ee39de47ad93187302718d9b2d8864b9b716b"
+      },
+      "archivo-Archivo[wdth,wght].ttf": {
+        "url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/archivo/Archivo%5Bwdth,wght%5D.ttf",
+        "sha256": "0e094a7d3c7c4c25cf1310c4b30014f1dae9332220b1c2c88f4fa996f0b05053"
+      }
+    }
+  },
+  "oxanium": {
+    "designer": "Severin Meyer",
+    "license": "OFL-1.1",
+    "reserved": [],
+    "files": {
+      "oxanium-OFL.txt": {
+        "url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/oxanium/OFL.txt",
+        "sha256": "fe17c0f2581d71b4e1ea7e636e7f4877c29223e11bb1dd1a871e8c3f2a86336b"
+      },
+      "oxanium-Oxanium[wght].ttf": {
+        "url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/oxanium/Oxanium%5Bwght%5D.ttf",
+        "sha256": "2ce01d946e1e1ffc8d7eecfffbda8623bedd63eaf811a20488c4b69af45babb0"
+      }
+    }
+  }
+}

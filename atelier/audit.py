@@ -124,7 +124,7 @@ def run():
         )
 
 
-def bakery(folder=Path("build/bakery")):
+def bakery(folder=Path("build/bakery"),expected=10,target=None):
     result = {}
     for path in sorted(folder.glob("*.json")):
         r = json.loads(path.read_text())
@@ -134,8 +134,8 @@ def bakery(folder=Path("build/bakery")):
                 if check["result"] in ("WARN", "FAIL", "ERROR"):
                     counts[check["result"] + " " + check["key"][1].split(":")[-1].strip(">")] += 1
         result[path.stem] = dict(counts=r["result"], findings=counts)
-    assert len(result) == 10
-    (REPORT / "bakery.json").write_text(json.dumps(result, indent=2, sort_keys=True) + "\n")
+    assert len(result) == expected
+    (target or REPORT / "bakery.json").write_text(json.dumps(result, indent=2, sort_keys=True) + "\n")
 
 
 if __name__ == "__main__":
