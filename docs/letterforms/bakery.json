@@ -1,0 +1,216 @@
+{
+  "Bazar": {
+    "counts": {
+      "(not finished)": 0,
+      "INFO": 12,
+      "PASS": 282,
+      "SKIP": 166,
+      "WARN": 12
+    },
+    "findings": {
+      "WARN contour_count": 4,
+      "WARN math_signs_width": 4,
+      "WARN stylisticset_description": 4
+    }
+  },
+  "Bogzar": {
+    "counts": {
+      "(not finished)": 0,
+      "INFO": 12,
+      "PASS": 286,
+      "SKIP": 146,
+      "WARN": 28
+    },
+    "findings": {
+      "WARN caps_vertically_centered": 4,
+      "WARN contour_count": 4,
+      "WARN math_signs_width": 4,
+      "WARN opentype/caret_slope": 4,
+      "WARN overlapping_path_segments": 4,
+      "WARN unreachable_glyphs": 4,
+      "WARN valid_glyphnames": 4
+    }
+  },
+  "Hoosha": {
+    "counts": {
+      "(not finished)": 0,
+      "INFO": 16,
+      "PASS": 258,
+      "SKIP": 162,
+      "WARN": 36
+    },
+    "findings": {
+      "WARN arabic_high_hamza": 4,
+      "WARN contour_count": 4,
+      "WARN math_signs_width": 4,
+      "WARN opentype/gdef_mark_chars": 4,
+      "WARN opentype/gdef_non_mark_chars": 4,
+      "WARN opentype/post_table_version": 4,
+      "WARN opentype/unitsperem": 4,
+      "WARN overlapping_path_segments": 4,
+      "WARN soft_hyphen": 4
+    }
+  },
+  "IranBlock": {
+    "counts": {
+      "(not finished)": 0,
+      "INFO": 12,
+      "PASS": 282,
+      "SKIP": 166,
+      "WARN": 12
+    },
+    "findings": {
+      "WARN contour_count": 4,
+      "WARN math_signs_width": 4,
+      "WARN stylisticset_description": 4
+    }
+  },
+  "Kourosh": {
+    "counts": {
+      "(not finished)": 0,
+      "INFO": 12,
+      "PASS": 282,
+      "SKIP": 166,
+      "WARN": 12
+    },
+    "findings": {
+      "WARN contour_count": 4,
+      "WARN math_signs_width": 4,
+      "WARN stylisticset_description": 4
+    }
+  },
+  "Mahan": {
+    "counts": {
+      "(not finished)": 0,
+      "INFO": 12,
+      "PASS": 282,
+      "SKIP": 166,
+      "WARN": 12
+    },
+    "findings": {
+      "WARN contour_count": 4,
+      "WARN math_signs_width": 4,
+      "WARN stylisticset_description": 4
+    }
+  },
+  "Markup": {
+    "counts": {
+      "(not finished)": 0,
+      "INFO": 3,
+      "PASS": 78,
+      "SKIP": 43,
+      "WARN": 3
+    },
+    "findings": {
+      "WARN contour_count": 1,
+      "WARN math_signs_width": 1,
+      "WARN stylisticset_description": 1
+    }
+  },
+  "Maze": {
+    "counts": {
+      "(not finished)": 0,
+      "FAIL": 1,
+      "INFO": 3,
+      "PASS": 74,
+      "SKIP": 47,
+      "WARN": 2
+    },
+    "findings": {
+      "FAIL opentype/code_pages": 1,
+      "WARN contour_count": 1,
+      "WARN opentype/monospace": 1
+    }
+  },
+  "Meraj": {
+    "counts": {
+      "(not finished)": 0,
+      "INFO": 12,
+      "PASS": 282,
+      "SKIP": 166,
+      "WARN": 12
+    },
+    "findings": {
+      "WARN contour_count": 4,
+      "WARN math_signs_width": 4,
+      "WARN stylisticset_description": 4
+    }
+  },
+  "Nabz": {
+    "counts": {
+      "(not finished)": 0,
+      "INFO": 12,
+      "PASS": 286,
+      "SKIP": 154,
+      "WARN": 20
+    },
+    "findings": {
+      "WARN alt_caron": 4,
+      "WARN contour_count": 4,
+      "WARN opentype/gdef_non_mark_chars": 4,
+      "WARN opentype/xavgcharwidth": 4,
+      "WARN unreachable_glyphs": 4
+    }
+  },
+  "Paeiz": {
+    "counts": {
+      "(not finished)": 0,
+      "INFO": 12,
+      "PASS": 281,
+      "SKIP": 166,
+      "WARN": 13
+    },
+    "findings": {
+      "WARN contour_count": 4,
+      "WARN math_signs_width": 4,
+      "WARN overlapping_path_segments": 1,
+      "WARN stylisticset_description": 4
+    }
+  },
+  "Pooya": {
+    "counts": {
+      "(not finished)": 0,
+      "INFO": 12,
+      "PASS": 281,
+      "SKIP": 166,
+      "WARN": 13
+    },
+    "findings": {
+      "WARN contour_count": 4,
+      "WARN math_signs_width": 4,
+      "WARN overlapping_path_segments": 1,
+      "WARN stylisticset_description": 4
+    }
+  },
+  "Ravaq": {
+    "counts": {
+      "(not finished)": 0,
+      "INFO": 15,
+      "PASS": 279,
+      "SKIP": 158,
+      "WARN": 20
+    },
+    "findings": {
+      "WARN caps_vertically_centered": 4,
+      "WARN contour_count": 4,
+      "WARN math_signs_width": 4,
+      "WARN overlapping_path_segments": 4,
+      "WARN unreachable_glyphs": 4
+    }
+  },
+  "Sazgar": {
+    "counts": {
+      "(not finished)": 0,
+      "INFO": 12,
+      "PASS": 281,
+      "SKIP": 166,
+      "WARN": 13
+    },
+    "findings": {
+      "WARN contour_count": 4,
+      "WARN math_signs_width": 4,
+      "WARN overlapping_path_segments": 1,
+      "WARN stylisticset_description": 4
+    }
+  }
+}

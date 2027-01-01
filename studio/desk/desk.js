@@ -19,6 +19,7 @@
       for (const f of items)
         if (typeof stored.notes?.[f.id] === "string") state.notes[f.id] = stored.notes[f.id].slice(0, 600)
       state.nick = String(stored.nick || "").slice(0, 40)
+      state.inkTheme = !!stored.inkTheme
       state.effects = stored.effects !== false
       state.dark = !!stored.dark
       state.reader = DeskDesign.restore(stored.reader)
@@ -56,7 +57,15 @@
         const x = e.target
         watch.unobserve(x)
         font(x.dataset.font)
-          .then((name) => (x.style.fontFamily = name))
+          .then((name) => {
+            x.style.fontFamily = name
+            if (x.matches(".bigName") && x.scrollWidth > x.clientWidth && x.clientWidth)
+              x.style.fontSize =
+                Math.floor(
+                  (((89 * x.clientWidth) / x.scrollWidth) * parseFloat(getComputedStyle(x).fontSize)) /
+                    x.closest("article").clientWidth,
+                ) + "cqw"
+          })
           .catch(() => toast("این وزن در مرورگر بارگذاری نشد."))
       }),
     { rootMargin: "200px" },
@@ -144,12 +153,13 @@
     $("theme").setAttribute("aria-pressed", !!state.dark)
     body.classList.toggle("quiet", !state.effects)
   }
-  $("theme").onclick = () => {
-    state.reader.mode = state.dark ? "light" : "dark"
-    theme()
-    persist()
-    window.dispatchEvent(new Event("desk-theme"))
-  }
+  $("theme").onclick = () =>
+    InkTheme(state, $("theme"), () => {
+      state.reader.mode = state.dark ? "light" : "dark"
+      theme()
+      persist()
+      window.dispatchEvent(new Event("desk-theme"))
+    })
   const favorites = (f) =>
     action(
       "saved",
@@ -167,40 +177,13 @@
       'aria-pressed="' + state.cart.includes(f.id) + '"',
     )
   function poster(f, custom = "", size = 0) {
-    return (
-      '<div class="poster" style="background:#' +
-      f.paper +
-      ";color:#" +
-      f.ink +
-      '">' +
-      sample(f.files[heavy(f)], custom || f.sample, "artText", size) +
-      '<em dir="ltr">HAJI &nbsp; / &nbsp; ' +
-      f.id.toUpperCase() +
-      "</em></div>"
-    )
+    const file = f.files[heavy(f)]
+    return `<div class="poster" style="background:#${f.paper};color:#${f.ink}">
+    ${sample(file, f.name, "posterName")}${sample(file, custom || f.sample, "artText", size)}</div>`
   }
   function card(f, custom = "", size = 0) {
-    return (
-      '<article class="card" data-row="' +
-      f.id +
-      '"><a href="#font/' +
-      f.id +
-      '" aria-label="مشاهدهٔ ' +
-      esc(f.name) +
-      '">' +
-      poster(f, custom, size) +
-      '</a><div class="pad"><div class="row">' +
-      link("font/" + f.id, "حاجی " + f.name) +
-      favorites(f) +
-      '</div><div class="row meta"><span>' +
-      esc(f.tag) +
-      " · " +
-      fa(weights(f).length) +
-      ' وزن</span><span>آزاد · OFL</span></div><div class="actions">' +
-      link("font/" + f.id, "مشاهده و دریافت", "primary") +
-      cart(f) +
-      "</div></div></article>"
-    )
+    return `<article class="card" data-row="${f.id}"><a href="#font/${f.id}" aria-label="مشاهدهٔ ${esc(f.name)}">
+    ${poster(f, custom, size)}</a><div class="pad"><div class="row">${cart(f)}${favorites(f)}</div></div></article>`
   }
   const active = () => items.filter((f) => !state.hidden.includes(f.id))
   const section = (t, more = "") => '<div class="row section"><h2>' + esc(t) + "</h2>" + more + "</div>"
@@ -341,7 +324,7 @@
       '<div class="info"><small>' +
       esc(f.tag) +
       " / " +
-      (press ? (f.focus ? "۰٫۴۰۰" : "۰٫۳۱۰") : "اطلس ۰٫۳۰۰") +
+      (press ? (f.focus ? "۰٫۴۰۰" : "۰٫۳۱۰") : f.kit ? "مطالعهٔ نشان" : "اطلس ۰٫۳۰۰") +
       "</small><h1>حاجی " +
       esc(f.name) +
       "</h1><p>" +
@@ -349,12 +332,17 @@
       "</p>" +
       link("base/" + encodeURIComponent(f.base), f.base) +
       '<div class="actions">' +
-      action("download", f.id, "دریافت خانواده", "primary") +
+      (f.kit
+        ? action("install", f.id, "نصب و وب · ZIP", "primary")
+        : action("download", f.id, "دریافت خانواده", "primary")) +
+      link("studio/maker/" + f.id, "ساخت پوستر") +
       cart(f) +
       favorites(f) +
-      '</div></div></section><div class="panel stack"><h2>هر وزن با متن شما</h2><input id="spec" dir="auto" aria-label="متن نمونه" maxlength="220" value="' +
-      esc(example || tests.fa) +
-      '"><div id="samples"></div></div>' +
+      "</div></div></section>" +
+      FontGuide(f) +
+      '<div class="panel stack"><h2>هر وزن با متن شما</h2><input id="spec" dir="auto" aria-label="متن نمونه" maxlength="220" value="' +
+      esc(example || (f.kit ? f.sample : tests.fa)) +
+      '"><div class="actions" id="spell" aria-live="polite"></div><div id="samples"></div></div>' +
       section("راهنما و بازخورد") +
       '<div class="actions">' +
       action("license", f.id, "مجوز و سازندگان") +
@@ -383,10 +371,44 @@
           "</div>",
       )
       .join("")
-    $("spec").oninput = (e) =>
+    const input = $("spec"),
+      spell = $("spell")
+    const paint = () =>
       $("samples")
         .querySelectorAll(".sample")
-        .forEach((el) => (el.textContent = e.target.value))
+        .forEach((el) => (el.textContent = input.value))
+    function suggest(chord = false) {
+      paint()
+      spell.replaceChildren()
+      const raw = input.value
+      const options = Chords.options(raw, items.map((x) => x.name).join(" "), chord)
+      for (const { word, same } of options) {
+        const button = document.createElement("button")
+        button.textContent = word + " · " + (same ? "حروف یکسان با ترتیب یا تکرار متفاوت" : "یک تغییر املایی")
+        button.dataset.word = word
+        button.onclick = () => {
+          input.value = word
+          paint()
+          const undo = document.createElement("button")
+          undo.textContent = "واگرد"
+          undo.onclick = () => {
+            input.value = raw
+            suggest()
+          }
+          spell.replaceChildren(undo)
+        }
+        spell.append(button)
+      }
+    }
+    Chords.attach(input, suggest)
+    input.oninput = (e) => {
+      if (!e.isComposing) suggest()
+      else {
+        paint()
+        spell.replaceChildren()
+      }
+    }
+    input.oncompositionend = () => suggest()
   }
   function compare(f, lab = false) {
     const select = (id) => items.map((a) => option(a.id, a.name + " · " + a.tag, id)).join("")
@@ -412,7 +434,7 @@
         .map((k, i) => action("lang", k, ["فارسی", "عربی", "English", "دوزبانه"][i]))
         .join("") +
       '</div><textarea id="testText" rows="2" dir="auto" aria-label="متن مقایسه" maxlength="700">' +
-      esc(example || tests.fa) +
+      esc(example || (f.kit ? f.sample : tests.fa)) +
       '</textarea><div class="split"><label>اندازه <output id="sz"></output><input type="range" id="fontSize" min="10" max="95" value="28"></label><label>فاصلهٔ سطر <output id="lh"></output><input id="lines" type="range" min="13" max="30" value="20"></label></div></div><div class="' +
       (lab ? "stack" : "split") +
       '">' +
@@ -723,9 +745,9 @@
     cleanup()
     cleanup = refresh = () => {}
     watch.disconnect()
-    let arg
+    let arg, focusId
     try {
-      ;[page, arg] = decodeURIComponent(location.hash.slice(1)).split("/")
+      ;[page, arg, focusId] = decodeURIComponent(location.hash.slice(1)).split("/")
     } catch {
       page = "home"
     }
@@ -733,6 +755,7 @@
     if ($("dialog").open) $("dialog").close()
     page ||= "home"
     const desk = {
+      selected: get(focusId),
       root,
       items,
       get,
@@ -752,7 +775,7 @@
     }
     DeskDesign.nav(page)
     if (page === "home") DeskDesign.home(desk)
-    else if (page === "explore") cleanup = DeskDesign.explore(desk)
+    else if (page === "explore") cleanup = DeskDesign.explore(desk, arg)
     else if (page === "reader") DeskDesign.reader(desk)
     else if (page === "studio") cleanup = PenStudio(desk, arg)
     else if (page === "showcase") home()
@@ -806,8 +829,10 @@
       return
     }
     if (act === "install") {
-      const bytes = Uint8Array.from(atob($("install-pack").textContent), (c) => c.charCodeAt(0))
-      save(new Blob([bytes], { type: "application/zip" }), "Haji-Focus.zip")
+      const bytes = Uint8Array.from(atob($(id ? "kit-" + id : "install-pack").textContent), (c) =>
+        c.charCodeAt(0),
+      )
+      save(new Blob([bytes], { type: "application/zip" }), "Haji-" + (id || "Focus") + ".zip")
       return
     }
     if (act === "top") {

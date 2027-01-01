@@ -8,6 +8,8 @@ from pathlib import Path
 from zipfile import ZipFile
 
 from .focus import FIVE
+from .hand_template import tables
+from .letterforms import SERIES, WEB
 from .model import DIRS
 from .press import BASE, OUT
 from .rank import ORDER
@@ -75,6 +77,12 @@ def workbenches():
     sections = [
         f'<script type="application/octet-stream" id="install-pack">{focus}</script>'
     ]
+    for key in [d.latin for d in SERIES] + ["Maze", "Arcade", "Markup"]:
+        directory = Path("docs/next") if key == "Arcade" else WEB
+        body = b64encode((directory / f"Haji-{key}.zip").read_bytes()).decode()
+        sections.append(
+            f'<script type="application/octet-stream" id="kit-{key}">{body}</script>'
+        )
     for key, name in (
         ("next", "Next"),
         ("doodle", "Doodle"),
@@ -211,7 +219,32 @@ def main():
                 }[item["id"]]
             )
     catalog.sort(key=lambda f: ORDER.index(f["id"]))
-    assert len(catalog) == 65 and len(data) == 288
+    for d in SERIES:
+        with ZipFile(WEB / f"Haji-{d.latin}.zip") as z:
+            catalog.append(
+                {
+                    "id": d.latin,
+                    "name": d.persian,
+                    "tag": d.use,
+                    "sample": d.phrase,
+                    "note": d.design,
+                    "ink": d.ink,
+                    "paper": d.paper,
+                    "base": SOURCES[d.base].family
+                    if d.base in SOURCES
+                    else "هندسهٔ حاجی",
+                    "files": {
+                        w: add(z, d.filename(w).replace(".ttf", ".woff2"))
+                        for w in d.weights
+                    },
+                    "license": [notice(z, n) for n in ("README.txt", "OFL.txt")],
+                    "style": d.voice,
+                    "kit": True,
+                }
+            )
+    assert (
+        len(catalog) == len({row["id"] for row in catalog}) == 77 and len(data) == 336
+    )
     main = (SRC / "index.html").read_text()
     style = (SRC.parent / "controls/tri.css").read_text() + (
         SRC / "desk.css"
@@ -237,6 +270,9 @@ def main():
         SRC / "widgets.js",
         pen / "weights.js",
         pen / "model.js",
+        pen / "ink.js",
+        pen / "ink-theme.js",
+        pen / "guide.js",
         pen / "typing.js",
         pen / "app.js",
         pen / "design.js",
@@ -253,9 +289,20 @@ def main():
         + ";\n"
         + "\n;\n".join(p.read_text() for p in scripts)
     )
-    js = js.replace("{{NIB}}", (pen / "nib.svg").read_text()).replace(
+    js = js.replace(
         "{{REEL}}", b64encode(Path("docs/pen/Five.mp4").read_bytes()).decode()
     )
+    for name in ("Maze", "Markup"):
+        with ZipFile(WEB / f"Haji-{name}.zip") as z:
+            body = b64encode(z.read(f"Haji{name}-Regular.woff2")).decode()
+            style += (
+                "\n@font-face{font-family:"
+                + name
+                + ";src:url(data:font/woff2;base64,"
+                + body
+                + ")}"
+            )
+    js = "const handTables=" + tables() + ";\n" + js
     assert "</script" not in js.lower()
     target = Path("offline/Haji-Desk.html")
     target.write_text(

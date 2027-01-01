@@ -3,9 +3,10 @@ For Arabic text, an initial form continues to the left, a final to the right.
 The horizontal joining lane is [0, stroke] in every form of every family.
 """
 
-from math import tan, radians
+from math import radians, tan
+
 from .details import eyes, incisions
-from .ink import box, circle, stroke, merge, cut, polygon, cap, dots
+from .ink import box, cap, circle, cut, dots, merge, polygon, stroke
 
 RECIPES = {
     "alef": "اآأإٱ",
@@ -60,7 +61,7 @@ def forms(char):
 
 
 def glyph_name(char, form="isol"):
-    return "uni%04X" % ord(char) + ("." + form if form != "isol" else "")
+    return f"uni{ord(char):04X}" + ("." + form if form != "isol" else "")
 
 
 def hamza(x, y, width):
@@ -80,6 +81,8 @@ def hamza(x, y, width):
 
 
 class Arabic:
+    draw_points = staticmethod(dots)
+
     def __init__(self, direction, weight):
         self.d = direction
         self.s = s = direction.stroke(weight)
@@ -807,7 +810,7 @@ class Arabic:
                 dw = d if n == 1 else d * 2.04
                 if style in ["diamond", "lozenge"]:
                     dw *= 1.04
-                mark = dots(style, n, x - dw / 2, y - ygap - h if down else y + ygap, dw, h, down)
+                mark = self.draw_points(style, n, x - dw / 2, y - ygap - h if down else y + ygap, dw, h, down)
                 path = merge(path, mark)
             variants[key] = path.transform(self.width, 0, self.slant, 1, left * self.width, 0)
         return advance, variants

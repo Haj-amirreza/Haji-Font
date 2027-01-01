@@ -17,7 +17,7 @@ export default [
     },
     languageOptions: {
       globals: Object.fromEntries(
-        "console document location localStorage window navigator FontFace Blob URL TextEncoder IntersectionObserver ResizeObserver clearTimeout setTimeout matchMedia crypto CSS Option getComputedStyle atob Event performance module require DeskModel DeskWidgets DeskCharts library setupTri DeskDesign PenStudio Chords Hand penBytes cancelAnimationFrame requestAnimationFrame"
+        "console document location localStorage window navigator FontFace Blob URL TextEncoder IntersectionObserver ResizeObserver clearTimeout setTimeout matchMedia crypto CSS Option getComputedStyle atob Event performance module require DeskModel DeskWidgets DeskCharts library setupTri DeskDesign PenStudio InkTheme FontGuide Chords Hand handTables HandFont penBytes cancelAnimationFrame requestAnimationFrame"
           .split(" ")
           .map((s) => [s, "readonly"]),
       ),

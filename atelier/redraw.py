@@ -1,9 +1,11 @@
 """Re-cut Persian point groups on the original mark attachment boxes."""
 
 import re
-from .ink import dots, glyph_for, Path
+
+from .ink import Path, dots, glyph_for
 
 AXES = {
+    "72": {"DSTY": 2.45},
     "08": {"DSTY": 1.28},
     "15": {"wdth": 104},
     "27": {"DSTY": 1.28, "KSHD": 106},

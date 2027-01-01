@@ -88,6 +88,7 @@ const DeskWidgets = (() => {
   function controls(root, state, commit) {
     root.innerHTML = `<div class="stack"><h1>آزمایش کنترل‌ها</h1><div class="split"><div class="panel stack">
   <label class="row"><input type="checkbox" id="motion" ${state.effects ? "checked" : ""}>حرکت و حل‌شدن هنگام حذف</label>
+  <label class="row"><input type="checkbox" id="inkTheme" ${state.inkTheme ? "checked" : ""}>پخش جوهر هنگام تغییر تم</label><small>دکمهٔ ماه یا خورشید را بزن. در حالت کاهش حرکت یا مرورگر ناسازگار، تم بی‌درنگ عوض می‌شود.</small>
   <label class="row"><input type="checkbox" id="glass">شیشهٔ سبک آزمایشی</label><small id="support"></small>
   <label>عمق دکمه<input type="range" min="0" max="14" value="7" id="depth"></label>
   <label>رنگ زمینه<input type="range" min="0" max="360" value="213" id="hue"></label>
@@ -128,6 +129,10 @@ const DeskWidgets = (() => {
       $("orbLabel").textContent = e.target.selectedOptions[0].textContent
     }
     $("statusMode").dispatchEvent(new Event("change"))
+    $("inkTheme").onchange = (e) => {
+      state.inkTheme = e.target.checked
+      commit()
+    }
     $("motion").onchange = (e) => {
       state.effects = e.target.checked
       commit()

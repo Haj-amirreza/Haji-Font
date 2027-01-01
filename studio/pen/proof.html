@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>دوازده قلم حاجی · نمونهٔ زنده</title>
+<style>
+{{FONTS}}
+*{box-sizing:border-box}
+body{margin:0 auto;padding:0 4vw 50px;max-width:1500px;background:#faf9f7;color:#171923;font:400 16px/1.7 Hoosha,sans-serif}
+header,form,footer,article>div{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{margin:28px 0 16px} h1{font:900 clamp(26px,4.2vw,52px)/1.6 Nabz;margin:0}
+header span{font:700 13px Arial,sans-serif;letter-spacing:1px}
+form{position:sticky;top:0;z-index:1;background:#faf9f7;padding:12px 0 18px;flex-wrap:wrap}
+input,button,select{font:inherit;min-height:44px;min-width:0;border:1px solid #d5d4db;border-radius:14px;padding:8px 14px;background:white;color:#131623}
+input[type=text]{flex:1 0 36%;min-width:190px}
+button{color:white;background:#171923;cursor:pointer}
+:focus-visible{outline:3px solid #ef7028;outline-offset:2px}
+label{display:flex;align-items:center;gap:8px}
+input[type=range]{width:118px;padding:0;accent-color:#233ad8}
+main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+article{border-radius:24px;padding:20px;display:flex;flex-direction:column;justify-content:space-between;container-type:inline-size}
+article>div{gap:8px}
+article select{padding:5px 9px;font-size:14px}
+h2,p{font-family:var(--face);font-weight:var(--weight);font-synthesis:none;margin:0;overflow-wrap:anywhere;white-space:pre-wrap;line-height:2}
+h2{font-size:clamp(24px,8cqw,42px)}
+p{text-align:center;font-size:min(var(--size,46px),13cqw);padding:26px 0}
+details{margin-top:24px}summary{cursor:pointer;min-height:44px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.6 monospace}
+@media (max-width:730px){main{grid-template-columns:1fr}form{gap:6px;padding:6px 0 10px}label{flex:1}input[type=range]{flex:1}input[type=text]{flex-basis:100%}header span{display:none}header{margin:15px 0 7px}}
+@media print{form,header span,details{display:none}article{break-inside:avoid}main{display:block}}
+</style>
+<header><h1>دوازده قلم حاجی</h1><span dir="ltr">HAJI FONT &nbsp; / &nbsp; 12</span></header>
+<form>
+<input id="copy" type="text" aria-label="متن مشترک" dir="auto" maxlength="160" placeholder="یک جمله برای همهٔ قلم‌ها بنویس…">
+<label>اندازه <input id="size" type="range" min="14" max="86" value="46"></label>
+<button type="reset">بازنشانی</button>
+</form>
+<main>{{CARDS}}</main>
+<details><summary>منابع و مجوز قلم‌ها</summary><pre dir="ltr">{{NOTICE}}</pre></details>
+<script>
+const form=document.querySelector('form')
+form.onsubmit=e=>e.preventDefault()
+function render(){
+  document.body.style.setProperty('--size',document.querySelector('#size').value+'px')
+  for(const card of document.querySelectorAll('article')){
+    const p=card.querySelector('p')
+    p.textContent=document.querySelector('#copy').value||p.dataset.example
+    card.style.setProperty('--weight',card.querySelector('select').value)
+  }
+}
+document.oninput=render
+form.onreset=()=>{
+  for(const s of document.querySelectorAll('select'))s.value=s.dataset.initial
+  requestAnimationFrame(render)
+}
+render()
+</script>
+</html>

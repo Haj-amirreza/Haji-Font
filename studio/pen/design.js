@@ -68,43 +68,50 @@ const DeskDesign = (() => {
         return s
       })
       .join("")
-    return `<article class="stats"><div class="row"><h2>کتابخانهٔ من</h2><a class="orbLink" href="#fonts" aria-label="همهٔ قلم‌ها">${icon("arrow-up-left")}</a></div>
+    return `<a href="#fonts" class="stats" aria-label="همهٔ قلم‌ها"><div class="row"><h2>کتابخانهٔ من</h2></div>
  <div class="statBody"><div class="donut"><svg viewBox="0 0 200 200" stroke-linecap="round" fill="none" aria-hidden="true">${paths}</svg><b>${fa(items.length)}<small>خانواده</small></b></div>
- <ul>${data.map((d) => `<li><i style="background:${d.color}"></i>${d.name}<b>${fa(d.n)}</b></li>`).join("")}</ul></div></article>`
+ <ul>${data.map((d) => `<li><i style="background:${d.color}"></i>${d.name}<b>${fa(d.n)}</b></li>`).join("")}</ul></div></a>`
   }
   function home({ root, items, get, active, sample, heavy, favorites, cuts, label }) {
-    const top = active().slice(0, 5),
-      f = top[0] || items[0]
-    root.innerHTML = `<div class="featureRow"><section class="spot">
- {{NIB}}<div class="spotCopy"><b>${icon("sparkles")} انتخاب کارگاه</b>
- <h1 data-font="${f.files[heavy(f)]}">حاجی ${esc(f.name)}</h1>
- <p>${f.id === "Boresh" ? "تیترهای درشت برای ریلز و پوستر" : esc(f.tag)}</p>
- <a href="#font/${f.id}">مشاهدهٔ قلم ${icon("arrow-left")}</a></div></section>
- ${ring(items)}</div>
- <div class="row headrow"><h2>پنج قلم برتر</h2><a href="#fonts">همهٔ قلم‌ها ${icon("chevron-left")}</a></div>
- <div class="featured">${top
-   .map(
-     (
-       f,
-       i,
-     ) => `<article style="--delay:${i * 40}ms;--tint:${["#ddd9ff", "#f6e8ca", "#d7edff", "#ffc6aa", "#bdf659"][i]}">
- <a href="#font/${f.id}"><span dir="ltr">0${i + 1}</span>${sample(f.files[heavy(f)], f.name, "bigName")}<small>${esc(f.tag)} <b>${icon("arrow-up-left")}</b></small></a>${favorites(f)}</article>`,
-   )
-   .join("")}</div>
- <div class="row headrow"><h2>اکسپلور قالب‌ها</h2><a href="#explore">مشاهدهٔ همه ${icon("chevron-left")}</a></div>
- <div class="launchers">${scenes
-   .slice(0, 3)
-   .map(
-     (s, i) =>
-       `<a href="#explore/${s[0]}"><span class="scene ${s[0]}">${back(s[0])}<span class="live" data-font="${get(s[3]).files[s[4]]}">${esc(s[5])}</span></span><b>${icon(s[2])} ${s[1]} ${icon("arrow-up-left")}</b></a>`,
-   )
-   .join("")}</div>
+    const list = active(),
+      fresh = list.filter((f) => f.kit),
+      top = list.filter((f) => !f.kit).slice(0, 5)
+    const pair = ["Nabz", "Hoosha"].map(get).filter((f) => fresh.includes(f))
+    const spotlight = pair.length ? pair : [list[0] || items[0]]
+    const strip = (rows) =>
+      `<div class="featured">${rows
+        .map((f, i) => {
+          const file = f.files[f.id === "Bogzar" ? 400 : heavy(f)]
+          return `<article style="--delay:${i * 28}ms;--tint:#${f.paper};color:#${f.ink}">
+        <a href="#font/${f.id}">${sample(file, f.name, "bigName")}${sample(file, f.sample, "miniLine")}</a>${favorites(f)}</article>`
+        })
+        .join("")}</div>`
+    root.innerHTML = `<div class="featureRow"><div class="spot">
+    ${spotlight.map((f) => `<a href="#font/${f.id}" style="--tint:#${f.paper};color:#${f.ink}"><div class="spotCopy" data-font="${f.files[heavy(f)]}"><h1>${esc(f.name)}</h1><p>${esc(f.sample)}</p></div></a>`).join("")}</div>
+    ${ring(items)}</div>
+    ${fresh.length ? `<div class="row headrow"><h2>قلم‌های تازه</h2><a href="#fonts">همهٔ قلم‌ها</a></div>${strip(fresh.filter((f) => !pair.includes(f)))}` : ""}
+    <div class="row headrow"><h2>پنج قلم برتر</h2></div>${strip(top)}
+    <div class="row headrow"><h2>اکسپلور قالب‌ها</h2><a href="#explore">همهٔ قالب‌ها</a></div>
+    <div class="launchers">${scenes
+      .slice(0, 3)
+      .map(([id, title, i, fid, w, text]) => {
+        const f = get(fid)
+        return `<a href="#explore/${id}"><span class="scene ${id}" data-font="${f.files[w]}"><span class="specName">${esc(f.name)}</span><span class="live" dir="auto">${esc(text)}</span></span><b>${icon(i)} ${title}</b></a>`
+      })
+      .join("")}</div>
+    <div class="row headrow"><h2>فونت‌های بازی‌دار</h2></div>
+    <div class="launch games"><a href="#studio/maze">${icon("gamepad-2")} هزارتو</a><a href="#studio/arcade">${icon("gamepad-2")} آرکید · سه بازی تایپی</a></div>
  <div class="row headrow"><h2>بسته‌های منتخب</h2><div class="packActions"><button class="installPack" data-act="install">${icon("download")} نصب ۵ برتر · TTF</button><button data-act="top" data-id="5">نسخهٔ وب · WOFF2</button></div></div><div class="tags levels">${cuts.map((n) => `<a href="#top/${n}">${label(n)}</a>`).join("")}</div>
- <div class="row headrow"><h2>ابزارهای نوشتن</h2></div>${tools()}`
+ <div class="row headrow"><h2>ابزارهای هوشمند و طراحی</h2></div>${tools()}`
   }
   function tools() {
     return `<div class="launch">${[
-      ["studio/hand", "signature", "دست‌خط"],
+      ["studio/hand", "signature", "ساخت فونت دست‌خط"],
+      ["studio/doodle", "paintbrush", "تکمیل نقاشی"],
+      ["studio/maker", "image", "پوستر هوشمند"],
+      ["studio/editor", "square-pen", "نگارش فارسی"],
+      ["studio/syntax", "square-terminal", "تحلیل کد"],
+      ["studio/markup", "square-pen", "قلم Markdown"],
       ["studio/type", "keyboard", "اصلاح تایپ"],
       ["studio/movie", "film", "حرکت قلم"],
       ["reader", "book-open", "حالت مطالعه"],
@@ -134,20 +141,6 @@ const DeskDesign = (() => {
     ["lesson", "جزوه و آموزش", "graduation-cap", "Kadr", 600, "نمودار پیشرفت دوره"],
     ["web", "وب و داشبورد", "panels-top-left", "Kadr", 500, "گزارش این هفته"],
   ]
-  function back(k) {
-    if (k === "game")
-      return `<span class="scoreline">♥ ♥ ♥ 　+۱۲۰</span><svg class="pixelField" viewBox="0 0 320 100" aria-hidden="true" shape-rendering="crispEdges"><path fill="#172944" d="M0 50h20V32h25V12h20v20h20v18h18v20h110V48h22V25h20V5h20v20h22v25h23v50H0z"/><path fill="#090f22" d="M0 73h320v27H0z"/><path fill="#bcfa54" d="M0 73h320v5H0zM125 71v-17h7V44h17v10h6v17h-9v-6h-12v6z"/><path stroke="#ffd04d" stroke-width="8" d="M187 40v12m20-23v12m20-1v12"/></svg>`
-    if (k === "quest" || k === "movie")
-      return `<svg class="land" viewBox="0 0 480 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="267" cy="90" r="34" fill="#ffefc0"/><path fill="#383c4e" opacity=".62" d="M0 80L100 35l75 60 39-12 70 35 65-42 21 9 110-53v220H0Z"/><path fill="#191f31" d="M0 23l70 55 74 35 62 57 59-18 50-10 77-46 88-26v176H0Z"/><path fill="#0c1222" d="M0 90l90 50 100 28 107-1 75-30 108-28v150H0Z"/><path fill="#0c1222" d="M225 172l9-38h11l9 38Z"/><circle cx="240" cy="129" r="6" fill="#0c1222"/></svg>${k === "quest" ? '<span class="scoreline">◇ ایستگاه شمالی</span>' : ""}`
-    if (k === "code")
-      return '<span class="editorTop" dir="ltr">●　●　●　　 main.js</span><span class="source" dir="ltr"><i>01</i> function nextLevel() {<br><i>02</i><br><i>03</i>　 return score + 1;<br><i>04</i> }</span>'
-    if (k === "lesson" || k === "web")
-      return '<span class="bars"><i></i><i></i><i></i><i></i><i></i><i></i></span>'
-    if (k === "phone") return '<span class="device">۹:۴۱　　　　　　　 ● ● ●<br> <br>پیام‌ها</span>'
-    if (k === "paper") return '<span class="pageNo">فصل یک　 /　 ۱۲</span>'
-    return `<span class="sign">HAJI　/　${k.toUpperCase()}</span>`
-  }
-  // Drafts stay in memory while switching tabs and are never saved to storage.
   const drafts = new Map()
   function explore({ root, get, active, favorites, font, heavy }, selected) {
     const order = [...scenes].sort((a, b) => Number(b[0] === selected) - Number(a[0] === selected))
@@ -162,9 +155,9 @@ const DeskDesign = (() => {
       const list = active(),
         initial = list.find((f) => f.id === (draft?.family || fid)) || list[0] || get(fid)
       if (!list.length) list.push(initial)
-      panel.innerHTML = `<div class="row"><h2>${icon(i)} ${title}</h2><div class="mark"></div></div><div class="scene ${id}" aria-label="پیش‌نمایش ${title}">${back(id)}<div data-managed class="live" dir="auto"></div></div>
+      panel.innerHTML = `<div class="row"><h2>${icon(i)} ${title}</h2><div class="mark"></div></div><a class="scene ${id}"><span class="specName"></span><span data-managed class="live" dir="auto"></span></a>
  <input aria-label="متن ${title}" maxlength="${id === "paper" ? 140 : 60}" dir="auto">
- <div class="selectors"><select aria-label="قلم ${title}">${list.map((f) => `<option value="${f.id}">${esc(f.name)}</option>`).join("")}</select><select aria-label="وزن ${title}"></select><a aria-label="مشاهدهٔ قلم ${title}">${icon("arrow-up-left")}</a></div>`
+ <div class="selectors"><select aria-label="قلم ${title}">${list.map((f) => `<option value="${f.id}">${esc(f.name)}</option>`).join("")}</select><select aria-label="وزن ${title}"></select></div>`
       grid.append(panel)
       const [family, weight] = panel.querySelectorAll("select"),
         field = panel.querySelector("input"),
@@ -172,6 +165,13 @@ const DeskDesign = (() => {
       family.value = initial.id
       field.value = draft?.text ?? text
       function fit() {
+        const title = panel.querySelector(".specName")
+        title.style.fontSize = ""
+        if (title.scrollWidth > title.clientWidth)
+          title.style.fontSize =
+            Math.floor(
+              (parseFloat(getComputedStyle(title).fontSize) * title.clientWidth) / title.scrollWidth,
+            ) + "px"
         preview.textContent = field.value
         preview.style.fontSize = ""
         let size = parseFloat(getComputedStyle(preview).fontSize)
@@ -189,7 +189,7 @@ const DeskDesign = (() => {
         font(name)
           .then((face) => {
             if (preview.dataset.font === name) {
-              preview.style.fontFamily = face
+              preview.parentElement.style.fontFamily = face
               fit()
             }
           })
@@ -201,7 +201,8 @@ const DeskDesign = (() => {
         const preferred = draft?.family === f.id ? draft.weight : w
         weight.value = String(f.files[preferred] ? preferred : heavy(f))
         panel.querySelector(".mark").innerHTML = favorites(f)
-        panel.querySelector("a").href = "#font/" + f.id
+        panel.querySelector(".specName").textContent = f.name
+        panel.querySelector(".scene").href = "#font/" + f.id
         set()
       }
       family.onchange = change

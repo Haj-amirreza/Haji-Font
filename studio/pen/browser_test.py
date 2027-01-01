@@ -63,6 +63,58 @@ def test(br):
     p.wait_for_selector(".spot")
     assert p.locator("#dock a").count() == 4
     capture("home")
+    assert p.locator(".spot a").count() == 2
+    assert p.locator(".featured").first.locator("article").count() == 10
+    assert not p.locator('use[href="#i-arrow-up-left"],.featured small').count()
+    p.locator(".featured .icon").first.tap()
+    assert p.locator(".spot").is_visible()
+    p.locator(".featured .icon").first.tap()
+    p.locator(".featured a").first.press("Enter")
+    p.wait_for_selector("#spec")
+    assert "راهنمای ایران" in p.locator(".signGuide").inner_text()
+    p.locator(".signGuide summary").tap()
+    assert "HajiIranBlock-Black.woff2" in p.locator(".signGuide pre").inner_text()
+    assert p.evaluate("""() => library.items.length===77 && library.items.every(f=>{
+      const el=document.createElement('div')
+      el.innerHTML=FontGuide(f)
+      const css=el.querySelector('pre').textContent
+      return el.querySelector('h2').textContent.includes(f.name) &&
+        Object.entries(f.files).some(([w,path])=>css.includes(path) && css.includes('font-weight: '+w+';'))
+    })""")
+    check("77 font guides")
+    p.fill("#spec", "pelas")
+    p.locator("#spell [data-word=please]").tap()
+    assert p.locator("#samples .sample").first.text_content() == "please"
+    p.locator("#spell button").tap()
+    assert p.input_value("#spec") == "pelas"
+    with p.expect_download() as kit:
+        p.locator("[data-act=install]").tap()
+    assert (
+        kit.value.path().read_bytes()
+        == Path("docs/letterforms/Haji-IranBlock.zip").read_bytes()
+    )
+    p.locator('a[href="#studio/maker/IranBlock"]').tap()
+    p.wait_for_selector("iframe")
+    p.frame_locator("iframe").locator('#face option[value="DeskIranBlock"]').wait_for(
+        state="attached"
+    )
+    assert p.frame_locator("iframe").locator("#face").input_value() == "DeskIranBlock"
+    go("studio/maze", "#mazeBoard")
+    initial = p.locator("#mazeBoard").screenshot()
+    p.keyboard.press("ArrowRight")
+    assert p.input_value("#track") == "d"
+    assert initial != p.locator("#mazeBoard").screenshot()
+    p.locator("#backStep").tap()
+    assert initial == p.locator("#mazeBoard").screenshot()
+    p.fill("#track", "ddssaasssswwddssddwwddwwaawwdd")
+    assert initial != p.locator("#mazeBoard").screenshot()
+    with p.expect_download() as kit:
+        p.locator("[data-id=Maze]").tap()
+    assert (
+        kit.value.path().read_bytes()
+        == Path("docs/letterforms/Haji-Maze.zip").read_bytes()
+    )
+    dock("home")
     with p.expect_download() as file:
         p.locator("[data-act=install]").tap()
     assert (
@@ -116,6 +168,14 @@ def test(br):
     with p.expect_download() as dl:
         p.locator("#handSave").tap()
     assert dl.value.path().read_bytes().startswith(b"\x89PNG")
+    assert "4" in p.inner_text("#savedSigns")
+    with p.expect_download() as dl:
+        p.locator("#makeInk").tap()
+    payload = dl.value.path().read_bytes()
+    assert payload[:4] == bytes.fromhex("00010000")
+    out = Path("build/letterforms/handwritten.ttf")
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_bytes(payload)
     p.locator("#handText").fill("گل")
     assert p.locator("#handSave").is_disabled()
     go("studio/movie", "video")
@@ -137,6 +197,27 @@ def test(br):
             frame.locator(".show").first.click()
             frame.locator("article img").first.wait_for()
         check("embedded " + route)
+    go("studio/help", "#guideIndex")
+    go("studio/markup", "#mdView")
+    p.fill("#rawMD", "**سلام**")
+    p.evaluate("document.fonts.ready")
+    assert p.evaluate("document.fonts.check('30px Markup')")
+    before = p.locator("#mdView").screenshot()
+    p.locator("#caltMD").uncheck()
+    assert before != p.locator("#mdView").screenshot()
+    assert p.locator("#mdView").text_content() == "**سلام**"
+    with p.expect_download() as kit:
+        p.locator("[data-id=Markup]").tap()
+    assert (
+        kit.value.path().read_bytes()
+        == Path("docs/letterforms/Haji-Markup.zip").read_bytes()
+    )
+    go("controls", "#inkTheme")
+    p.locator("#inkTheme").check()
+    for _ in range(2):
+        p.locator("#theme").tap()
+        p.wait_for_timeout(720)
+    p.locator("#inkTheme").uncheck()
     go("reader", "#reading")
     p.locator("[data-mode=dark]").tap()
     p.locator("#strong").tap()
