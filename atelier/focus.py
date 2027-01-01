@@ -235,7 +235,7 @@ def main():
             family = next(x for x in json.loads(z.read("catalog.json")) if x["id"] == k)
             src = FIVE[k][0]
             paths = list(fetch(src))
-            data["licenses/" + src + "-OFL.txt"] = next(
+            data["licenses/latin-" + src + "-OFL.txt"] = next(
                 p.read_bytes() for p in paths if p.suffix == ".txt"
             )
             for w, original in family["files"].items():

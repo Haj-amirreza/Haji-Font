@@ -138,6 +138,7 @@ def verify(dest):
         label = "5plus1" if count == 6 else str(count)
         with ZipFile(dest / f"Haji-Top{label}.zip") as z:
             assert z.testzip() is None
+            assert len({n.casefold() for n in z.namelist()}) == len(z.namelist())
             assert (
                 list(csv.DictReader(z.read("rank.csv").decode().splitlines()))
                 == ranks[:count]
