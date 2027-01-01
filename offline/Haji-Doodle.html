@@ -101,6 +101,12 @@
  .ink-head .tri-tabs button{flex:1}
  .ink-set>div{padding:15px}
 }
+/* Canvas pixels do not follow the user's system colors. Keep a paper backing. */
+@media(forced-colors:active){
+ .ink-paper canvas{forced-color-adjust:none;background:white!important}
+ .ink-app .tri[aria-selected=true]{outline:2px solid Highlight;outline-offset:-5px}
+ .ink-app .tri:focus-visible{outline:3px solid Highlight;outline-offset:3px}
+}
 </style><body><main><div class="ink-app tri-zone" id="ink-app">
   <div class="ink-head">
     <strong><span class="rgb" aria-hidden="true"><b></b><b></b><b></b></span> کارگاه خط</strong>

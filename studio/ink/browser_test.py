@@ -83,12 +83,51 @@ def main():
             tap("undo")
             tap("edit")
             assert get("edit").get_attribute("aria-checked") == "true"
+            # Move the first edit handle with browser pen events and undo the edit.
+            canvas = get("canvas")
+            canvas.scroll_into_view_if_needed()
+            session = p.context.new_cdp_session(p)
+            start = canvas.evaluate("""el=>{
+              const rect=el.getBoundingClientRect(), p=inkPatterns[0].points
+              const xs=p.map(a=>a[0]),ys=p.map(a=>a[1])
+              const w=Math.max(...xs)-Math.min(...xs),h=Math.max(...ys)-Math.min(...ys)
+              const k=Math.min(710/w,518/h)
+              el.addEventListener("pointerdown",e=>el.dataset.device=e.pointerType)
+              return {x:rect.left+rect.width/2,y:rect.top+rect.height*(.5+(p[0][1]-Math.min(...ys)-h/2)*k/700)}
+            }""")
+            original = canvas.evaluate("el=>el.toDataURL()")
+            for event, dx in [
+                ("mousePressed", 0),
+                ("mouseMoved", 18),
+                ("mouseReleased", 18),
+            ]:
+                session.send(
+                    "Input.dispatchMouseEvent",
+                    dict(
+                        type=event,
+                        pointerType="pen",
+                        button="left",
+                        buttons=0 if event == "mouseReleased" else 1,
+                        x=start["x"] + dx,
+                        y=start["y"],
+                        clickCount=1,
+                    ),
+                )
+            assert canvas.get_attribute("data-device") == "pen"
+            assert canvas.evaluate("el=>el.toDataURL()") != original
+            tap("undo")
+            assert canvas.evaluate("el=>el.toDataURL()") == original
+            p.emulate_media(forced_colors="active")
+            assert (
+                canvas.evaluate("el=>getComputedStyle(el).backgroundColor")
+                == "rgb(255, 255, 255)"
+            )
+            p.emulate_media(forced_colors="none")
             tap("edit")
             tap("clear")
             canvas = get("canvas")
             canvas.scroll_into_view_if_needed()
             # Browser touch stream dispatched through the normal Pointer Events path.
-            session = p.context.new_cdp_session(p)
             points = p.evaluate("""()=>{const r=document.getElementById('ink-canvas').getBoundingClientRect()
               return inkPatterns[0].points.slice(0,55).map(([x,y])=>({x:r.left+r.width*(.5+x/52),y:r.top+r.height*(.5+y/43)}))}""")
             for i, point in enumerate(points):
@@ -125,7 +164,7 @@ def main():
             assert not errors, errors
             print(
                 width,
-                "touch, save, preview, undo, keyboard, reduced motion OK",
+                "pen, contrast, touch, save, preview, undo, keyboard, reduced motion OK",
                 flush=True,
             )
             p.close()
