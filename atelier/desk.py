@@ -1,0 +1,202 @@
+"""Generate an offline Persian catalog from checked-in OFL archives, with no external page assets."""
+
+import json
+from base64 import b64encode
+from hashlib import sha256
+from pathlib import Path
+from zipfile import ZipFile
+
+from .focus import FIVE
+from .model import DIRS
+from .press import BASE, OUT
+from .rank import ORDER
+from .sources import SOURCES
+
+SRC = Path("studio/desk")
+# use, sample, optical decision, color
+PLAN = {
+    "Kadr": (
+        "رابط",
+        "تنظیمات دستگاه",
+        "صفر با گوشهٔ نرم و دونقطهٔ هم‌مرکز برای منو",
+        "d1ebfa",
+    ),
+    "Rava": (
+        "سند",
+        "کمی آهسته‌تر بخوان.",
+        "صفر بیضی و نقطهٔ کوچک روی خط برای متن پیوسته",
+        "eee4cf",
+    ),
+    "Pixel": ("بازی", "مرحلهٔ بعد", "نقطهٔ مربعی و صفر پله‌ای بر شبکهٔ ۳۲تایی", "caff96"),
+    "Zarb": (
+        "پوستر",
+        "یک شهر، هزار صدا",
+        "صفر پهن با گوشهٔ بریده و نقطهٔ سنگین",
+        "ffba93",
+    ),
+    "Boresh": (
+        "ریلز",
+        "همین حالا ببین!",
+        "صفر باریک و دو نقطهٔ مایل در قاب عمودی",
+        "c9c4ff",
+    ),
+    "Moj": ("موشن", "هم‌موج شو", "اعداد پهن و قوس مایل با فاصلهٔ آزادتر", "ffe08c"),
+    "Pocket": (
+        "رابط",
+        "موجودی ۲۵۰٬۷۸۰",
+        "عددهای فارسی هم‌عرض برای ساعت و مبلغ",
+        "c4efda",
+    ),
+    "Code": (
+        "کدنویسی",
+        "const id = 0x78",
+        "ASCII هم‌عرض و فارسی پیوسته در توضیحات",
+        "cedaff",
+    ),
+    "Proof": (
+        "نگارش",
+        "یک  فاصلهٔ اضافه",
+        "زیرخط زمینه‌ای اختیاری برای فاصله‌های مشکوک",
+        "ffdfdb",
+    ),
+    "SignalCode": (
+        "کدنویسی",
+        "if (x != 8)",
+        "رنگ زمینه‌ای آزمایشی با COLRv1 و calt",
+        "e6d1ff",
+    ),
+}
+
+
+def main():
+    data = {}
+    hashes = {}
+    notices = {}
+    catalog = []
+
+    def add(z, n):
+        b = z.read(n)
+        name = Path(n).name
+        assert name not in data
+        data[name] = b64encode(b).decode()
+        hashes[sha256(b).hexdigest()] = name
+        return name
+
+    def notice(z, n):
+        text = z.read(n).decode()
+        key = sha256(text.encode()).hexdigest()[:16]
+        notices[key] = text
+        return key
+
+    with ZipFile(OUT / "Haji-Press.zip") as p, ZipFile(BASE) as old:
+        prev = json.loads(old.read("catalog.json"))
+        notes = [
+            notice(p, n)
+            for n in p.namelist()
+            if n.startswith("licenses/")
+            or n in ("README.txt", "catalog.json", "proof.csv")
+        ]
+        for row, prior in zip(json.loads(p.read("catalog.json")), prev, strict=True):
+            k = row["id"]
+            assert k == prior["id"]
+            use, text, desc, paper = PLAN[k]
+
+            def web(z, r):
+                return {
+                    w: add(z, n.replace("ttf", "woff2")) for w, n in r["files"].items()
+                }
+
+            catalog.append(
+                {
+                    "id": k,
+                    "name": row["label"].split(" · ")[0],
+                    "tag": use,
+                    "sample": text,
+                    "note": desc,
+                    "paper": paper,
+                    "ink": "171929",
+                    "base": row["base"] + (" + JetBrains Mono" if "Code" in k else ""),
+                    "files": web(p, row),
+                    "before": {} if k in FIVE else web(old, prior),
+                    "license": notes,
+                    "style": "کانونی" if k in ("Zarb", "Boresh", "Moj") else "متن",
+                }
+            )
+    with ZipFile("docs/next/Haji-Atlas.zip") as z:
+        for d in DIRS.values():
+            sub = d.id + "-Haji" + d.latin + "/"
+            names = {
+                w: add(z, sub + d.filename(w).replace("ttf", "woff2"))
+                for w in d.weights
+            }
+            catalog.append(
+                {
+                    "id": "Atlas" + d.id,
+                    "name": d.persian,
+                    "tag": d.use,
+                    "sample": d.phrase,
+                    "note": d.design,
+                    "ink": d.ink,
+                    "paper": d.paper,
+                    "base": SOURCES[d.base].family
+                    if d.base in SOURCES
+                    else "هندسهٔ حاجی",
+                    "files": names,
+                    "license": [notice(z, sub + n) for n in ("README.txt", "OFL.txt")],
+                    "style": d.voice,
+                }
+            )
+    with ZipFile(OUT / "Haji-Focus.zip") as focus:
+        notes = [
+            notice(focus, n)
+            for n in focus.namelist()
+            if not n.endswith((".ttf", ".woff2"))
+        ]
+        for record in json.loads(focus.read("catalog.json")):
+            item = next(f for f in catalog if f["id"] == record["id"])
+            item["before"] = item["files"]
+            item["files"] = web(focus, record)
+            item["license"] = notes
+            item["focus"] = True
+            item["base"] += (
+                " + "
+                + {
+                    "Boresh": "Barlow Condensed",
+                    "Rava": "Lora",
+                    "Kadr": "Inter",
+                    "Zarb": "Archivo",
+                    "Pixel": "Oxanium",
+                }[item["id"]]
+            )
+    catalog.sort(key=lambda f: ORDER.index(f["id"]))
+    assert len(catalog) == 65 and len(data) == 288
+    main = (SRC / "index.html").read_text()
+    style = (SRC.parent / "controls/tri.css").read_text() + (
+        SRC / "desk.css"
+    ).read_text()
+    scripts = [
+        SRC.parent / "controls/tri.js",
+        SRC / "model.js",
+        SRC / "charts.js",
+        SRC / "widgets.js",
+        SRC / "desk.js",
+    ]
+    payload = json.dumps(
+        {"items": catalog, "files": data, "hashes": hashes, "notices": notices},
+        ensure_ascii=False,
+        separators=(",", ":"),
+    ).replace("<", "\\u003c")
+    js = (
+        "const library="
+        + payload
+        + ";\n"
+        + "\n;\n".join(p.read_text() for p in scripts)
+    )
+    assert "</script" not in js.lower()
+    target = Path("offline/Haji-Desk.html")
+    target.write_text(main.replace("{{STYLE}}", style).replace("{{CODE}}", js))
+    print(target, target.stat().st_size)
+
+
+if __name__ == "__main__":
+    main()

@@ -1,5 +1,13 @@
 # کارگاه فونت حاجی | Haji Font
 
+## پنج قلم منتخب ۰٫۴۰۰ و کتابخانهٔ فارسی
+
+[دریافت ۲۰ وزن TTF و WOFF2](https://github.com/Haj-amirreza/Haji-Font/raw/refs/heads/feature/haji-readable-ui/docs/desk/Haji-Focus.zip) · [دریافت سایت آفلاین](https://github.com/Haj-amirreza/Haji-Font/raw/refs/heads/feature/haji-readable-ui/offline/Haji-Desk.html) · [مستندات و نتایج آزمون](docs/desk/) · [رده‌بندی](docs/desk/rank.csv)
+
+برای تیتر ریلز از **برش** شروع کنید. **روا** برای متن و زیرنویس، **کادر** برای برنامه، **ضرب** برای پوستر و **پیکسل** برای بازی انتخاب شده‌اند. کتابخانه ۶۵ خانواده دارد. پس از دانلود، HTML را در مرورگر باز کنید و برای مقایسه متن خودتان را بنویسید. مجموعه‌های ۴۰، ۱۴، ۱۲، ۷، ۵+۱، ۵، ۳ و ۱ گزینش طراحی هستند. «جیبی» عضو افزوده برای موبایل است.
+
+![مقایسهٔ پنج خانواده](docs/desk/focus.png)
+
 ## نسخهٔ آزمایشی ۰٫۳۰۰
 
 [دانلود استودیوی آفلاین](https://github.com/Haj-amirreza/Haji-Font/raw/refs/heads/feature/haji-readable-ui/offline/Haji-Next.html) · [دموی سه‌رنگ و تکمیل نقاشی](https://github.com/Haj-amirreza/Haji-Font/raw/refs/heads/feature/haji-readable-ui/offline/Haji-Doodle.html) · [آرکید آفلاین](https://github.com/Haj-amirreza/Haji-Font/raw/refs/heads/feature/haji-readable-ui/offline/Haji-Arcade.html)

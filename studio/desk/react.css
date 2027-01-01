@@ -1,0 +1,33 @@
+.haji-depth {
+  font: inherit;
+  min-height: 44px;
+  min-width: 44px;
+  color: white;
+  background: hsl(var(--hue) 75% 32%);
+  border: 1px solid currentColor;
+  border-radius: 14px;
+  padding: 8px 18px;
+  box-shadow: 0 var(--drop) hsl(var(--hue) 68% 18%);
+  transform: translateY(calc(-1 * var(--drop)));
+  transition:
+    transform var(--speed),
+    box-shadow var(--speed);
+}
+.haji-depth:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: -6px;
+}
+.haji-depth:active {
+  transform: none;
+  box-shadow: none;
+}
+.haji-depth:disabled {
+  opacity: 0.55;
+}
+@media (prefers-reduced-motion: reduce) {
+  .haji-depth {
+    transition: none;
+    transform: none;
+    box-shadow: none;
+  }
+}
