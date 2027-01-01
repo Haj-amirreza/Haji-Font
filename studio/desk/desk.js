@@ -324,7 +324,15 @@
       '<div class="info"><small>' +
       esc(f.tag) +
       " / " +
-      (press ? (f.focus ? "۰٫۴۰۰" : "۰٫۳۱۰") : f.kit ? "مطالعهٔ نشان" : "اطلس ۰٫۳۰۰") +
+      (press
+        ? f.focus
+          ? "۰٫۴۰۰"
+          : "۰٫۳۱۰"
+        : f.kit
+          ? f.optical
+            ? "سری تازه"
+            : "نسخهٔ دوم"
+          : "اطلس ۰٫۳۰۰") +
       "</small><h1>حاجی " +
       esc(f.name) +
       "</h1><p>" +
@@ -333,12 +341,13 @@
       link("base/" + encodeURIComponent(f.base), f.base) +
       '<div class="actions">' +
       (f.kit
-        ? action("install", f.id, "نصب و وب · ZIP", "primary")
+        ? action("install", f.kit, "نصب و وب · ZIP", "primary")
         : action("download", f.id, "دریافت خانواده", "primary")) +
       link("studio/maker/" + f.id, "ساخت پوستر") +
       cart(f) +
       favorites(f) +
       "</div></div></section>" +
+      (f.kit ? '<div id="orbitDesk"></div>' : "") +
       FontGuide(f) +
       '<div class="panel stack"><h2>هر وزن با متن شما</h2><input id="spec" dir="auto" aria-label="متن نمونه" maxlength="220" value="' +
       esc(example || (f.kit ? f.sample : tests.fa)) +
@@ -409,6 +418,7 @@
       }
     }
     input.oncompositionend = () => suggest()
+    if (f.kit) Orbit($("orbitDesk"), f, font, action)
   }
   function compare(f, lab = false) {
     const select = (id) => items.map((a) => option(a.id, a.name + " · " + a.tag, id)).join("")

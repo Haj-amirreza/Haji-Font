@@ -1,0 +1,275 @@
+{
+  "BazarV2": {
+    "counts": {
+      "(not finished)": 0,
+      "INFO": 12,
+      "PASS": 282,
+      "SKIP": 166,
+      "WARN": 12
+    },
+    "findings": {
+      "WARN contour_count": 4,
+      "WARN math_signs_width": 4,
+      "WARN stylisticset_description": 4
+    }
+  },
+  "BogzarV2": {
+    "counts": {
+      "(not finished)": 0,
+      "INFO": 12,
+      "PASS": 290,
+      "SKIP": 146,
+      "WARN": 24
+    },
+    "findings": {
+      "WARN contour_count": 4,
+      "WARN math_signs_width": 4,
+      "WARN opentype/caret_slope": 4,
+      "WARN overlapping_path_segments": 4,
+      "WARN unreachable_glyphs": 4,
+      "WARN valid_glyphnames": 4
+    }
+  },
+  "HooshaV2": {
+    "counts": {
+      "(not finished)": 0,
+      "INFO": 16,
+      "PASS": 258,
+      "SKIP": 162,
+      "WARN": 36
+    },
+    "findings": {
+      "WARN arabic_high_hamza": 4,
+      "WARN contour_count": 4,
+      "WARN math_signs_width": 4,
+      "WARN opentype/gdef_mark_chars": 4,
+      "WARN opentype/gdef_non_mark_chars": 4,
+      "WARN opentype/post_table_version": 4,
+      "WARN opentype/unitsperem": 4,
+      "WARN overlapping_path_segments": 4,
+      "WARN soft_hyphen": 4
+    }
+  },
+  "IranBlockV2": {
+    "counts": {
+      "(not finished)": 0,
+      "INFO": 12,
+      "PASS": 282,
+      "SKIP": 166,
+      "WARN": 12
+    },
+    "findings": {
+      "WARN contour_count": 4,
+      "WARN math_signs_width": 4,
+      "WARN stylisticset_description": 4
+    }
+  },
+  "KouroshV2": {
+    "counts": {
+      "(not finished)": 0,
+      "INFO": 12,
+      "PASS": 281,
+      "SKIP": 166,
+      "WARN": 13
+    },
+    "findings": {
+      "WARN contour_count": 4,
+      "WARN math_signs_width": 4,
+      "WARN overlapping_path_segments": 1,
+      "WARN stylisticset_description": 4
+    }
+  },
+  "MahanV2": {
+    "counts": {
+      "(not finished)": 0,
+      "INFO": 12,
+      "PASS": 282,
+      "SKIP": 166,
+      "WARN": 12
+    },
+    "findings": {
+      "WARN contour_count": 4,
+      "WARN math_signs_width": 4,
+      "WARN stylisticset_description": 4
+    }
+  },
+  "Mahoor": {
+    "counts": {
+      "(not finished)": 0,
+      "INFO": 12,
+      "PASS": 280,
+      "SKIP": 166,
+      "WARN": 14
+    },
+    "findings": {
+      "WARN contour_count": 4,
+      "WARN math_signs_width": 4,
+      "WARN overlapping_path_segments": 2,
+      "WARN stylisticset_description": 4
+    }
+  },
+  "MahoorSmall": {
+    "counts": {
+      "(not finished)": 0,
+      "INFO": 12,
+      "PASS": 280,
+      "SKIP": 166,
+      "WARN": 14
+    },
+    "findings": {
+      "WARN contour_count": 4,
+      "WARN math_signs_width": 4,
+      "WARN overlapping_path_segments": 2,
+      "WARN stylisticset_description": 4
+    }
+  },
+  "MerajV2": {
+    "counts": {
+      "(not finished)": 0,
+      "INFO": 12,
+      "PASS": 282,
+      "SKIP": 166,
+      "WARN": 12
+    },
+    "findings": {
+      "WARN contour_count": 4,
+      "WARN math_signs_width": 4,
+      "WARN stylisticset_description": 4
+    }
+  },
+  "NabzV2": {
+    "counts": {
+      "(not finished)": 0,
+      "INFO": 12,
+      "PASS": 286,
+      "SKIP": 154,
+      "WARN": 20
+    },
+    "findings": {
+      "WARN alt_caron": 4,
+      "WARN contour_count": 4,
+      "WARN opentype/gdef_non_mark_chars": 4,
+      "WARN opentype/xavgcharwidth": 4,
+      "WARN unreachable_glyphs": 4
+    }
+  },
+  "PaeizV2": {
+    "counts": {
+      "(not finished)": 0,
+      "INFO": 12,
+      "PASS": 280,
+      "SKIP": 166,
+      "WARN": 14
+    },
+    "findings": {
+      "WARN contour_count": 4,
+      "WARN math_signs_width": 4,
+      "WARN overlapping_path_segments": 2,
+      "WARN stylisticset_description": 4
+    }
+  },
+  "Parseh": {
+    "counts": {
+      "(not finished)": 0,
+      "INFO": 12,
+      "PASS": 282,
+      "SKIP": 166,
+      "WARN": 12
+    },
+    "findings": {
+      "WARN contour_count": 4,
+      "WARN math_signs_width": 4,
+      "WARN stylisticset_description": 4
+    }
+  },
+  "ParsehSmall": {
+    "counts": {
+      "(not finished)": 0,
+      "INFO": 12,
+      "PASS": 282,
+      "SKIP": 166,
+      "WARN": 12
+    },
+    "findings": {
+      "WARN contour_count": 4,
+      "WARN math_signs_width": 4,
+      "WARN stylisticset_description": 4
+    }
+  },
+  "PooyaV2": {
+    "counts": {
+      "(not finished)": 0,
+      "INFO": 12,
+      "PASS": 281,
+      "SKIP": 166,
+      "WARN": 13
+    },
+    "findings": {
+      "WARN contour_count": 4,
+      "WARN math_signs_width": 4,
+      "WARN overlapping_path_segments": 1,
+      "WARN stylisticset_description": 4
+    }
+  },
+  "RavaqV2": {
+    "counts": {
+      "(not finished)": 0,
+      "INFO": 16,
+      "PASS": 278,
+      "SKIP": 158,
+      "WARN": 20
+    },
+    "findings": {
+      "WARN caps_vertically_centered": 4,
+      "WARN contour_count": 4,
+      "WARN math_signs_width": 4,
+      "WARN overlapping_path_segments": 4,
+      "WARN unreachable_glyphs": 4
+    }
+  },
+  "SazgarV2": {
+    "counts": {
+      "(not finished)": 0,
+      "INFO": 12,
+      "PASS": 281,
+      "SKIP": 166,
+      "WARN": 13
+    },
+    "findings": {
+      "WARN contour_count": 4,
+      "WARN math_signs_width": 4,
+      "WARN overlapping_path_segments": 1,
+      "WARN stylisticset_description": 4
+    }
+  },
+  "Taq": {
+    "counts": {
+      "(not finished)": 0,
+      "INFO": 12,
+      "PASS": 280,
+      "SKIP": 166,
+      "WARN": 14
+    },
+    "findings": {
+      "WARN contour_count": 4,
+      "WARN math_signs_width": 4,
+      "WARN overlapping_path_segments": 2,
+      "WARN stylisticset_description": 4
+    }
+  },
+  "TaqSmall": {
+    "counts": {
+      "(not finished)": 0,
+      "INFO": 12,
+      "PASS": 279,
+      "SKIP": 166,
+      "WARN": 15
+    },
+    "findings": {
+      "WARN contour_count": 4,
+      "WARN math_signs_width": 4,
+      "WARN overlapping_path_segments": 3,
+      "WARN stylisticset_description": 4
+    }
+  }
+}

@@ -11,6 +11,9 @@ from .focus import FIVE
 from .hand_template import tables
 from .letterforms import SERIES, WEB
 from .model import DIRS
+from .orbit_site import details
+from .orbits import NEW, edition
+from .orbits import WEB as ORBITS
 from .press import BASE, OUT
 from .rank import ORDER
 from .sources import SOURCES
@@ -83,6 +86,13 @@ def workbenches():
         sections.append(
             f'<script type="application/octet-stream" id="kit-{key}">{body}</script>'
         )
+    for d in (*NEW, *SERIES):
+        for alt in [False, True] if d in NEW else [False]:
+            key = edition(d, alt).latin
+            body = b64encode((ORBITS / f"Haji-{key}.zip").read_bytes()).decode()
+            sections.append(
+                f'<script type="application/octet-stream" id="kit-{key}">{body}</script>'
+            )
     for key, name in (
         ("next", "Next"),
         ("doodle", "Doodle"),
@@ -219,38 +229,39 @@ def main():
                 }[item["id"]]
             )
     catalog.sort(key=lambda f: ORDER.index(f["id"]))
-    for d in SERIES:
-        with ZipFile(WEB / f"Haji-{d.latin}.zip") as z:
+    for d in (*NEW, *SERIES):
+        cut = edition(d)
+        alt = edition(d, True) if d in NEW else d
+        with ZipFile((ORBITS if d in NEW else WEB) / f"Haji-{alt.latin}.zip") as z:
+            other = {
+                w: add(z, alt.filename(w).replace(".ttf", ".woff2"))
+                for w in alt.weights
+            }
+        with ZipFile(ORBITS / f"Haji-{cut.latin}.zip") as z:
             catalog.append(
                 {
-                    "id": d.latin,
-                    "name": d.persian,
-                    "tag": d.use,
-                    "sample": d.phrase,
-                    "note": d.design,
-                    "ink": d.ink,
-                    "paper": d.paper,
+                    **details(d),
                     "base": SOURCES[d.base].family
                     if d.base in SOURCES
                     else "هندسهٔ حاجی",
                     "files": {
-                        w: add(z, d.filename(w).replace(".ttf", ".woff2"))
+                        w: add(z, cut.filename(w).replace(".ttf", ".woff2"))
                         for w in d.weights
                     },
                     "license": [notice(z, n) for n in ("README.txt", "OFL.txt")],
                     "style": d.voice,
-                    "kit": True,
+                    "other": other,
                 }
             )
     assert (
-        len(catalog) == len({row["id"] for row in catalog}) == 77 and len(data) == 336
+        len(catalog) == len({row["id"] for row in catalog}) == 80 and len(data) == 408
     )
     main = (SRC / "index.html").read_text()
     style = (SRC.parent / "controls/tri.css").read_text() + (
         SRC / "desk.css"
     ).read_text()
     pen = SRC.parent / "pen"
-    style += (pen / "design.css").read_text()
+    style += (pen / "design.css").read_text() + (pen / "orbit.css").read_text()
     credits = "\n".join(p.read_text() for p in sorted(pen.glob("LICENSE-*.txt")))
     main = main.replace(
         "{{ICONS}}",
@@ -273,6 +284,7 @@ def main():
         pen / "ink.js",
         pen / "ink-theme.js",
         pen / "guide.js",
+        pen / "orbit.js",
         pen / "typing.js",
         pen / "app.js",
         pen / "design.js",

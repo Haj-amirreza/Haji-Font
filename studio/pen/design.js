@@ -76,7 +76,7 @@ const DeskDesign = (() => {
     const list = active(),
       fresh = list.filter((f) => f.kit),
       top = list.filter((f) => !f.kit).slice(0, 5)
-    const pair = ["Nabz", "Hoosha"].map(get).filter((f) => fresh.includes(f))
+    const pair = ["Parseh", "Mahoor", "Taq"].map(get).filter((f) => fresh.includes(f))
     const spotlight = pair.length ? pair : [list[0] || items[0]]
     const strip = (rows) =>
       `<div class="featured">${rows
@@ -89,7 +89,7 @@ const DeskDesign = (() => {
     root.innerHTML = `<div class="featureRow"><div class="spot">
     ${spotlight.map((f) => `<a href="#font/${f.id}" style="--tint:#${f.paper};color:#${f.ink}"><div class="spotCopy" data-font="${f.files[heavy(f)]}"><h1>${esc(f.name)}</h1><p>${esc(f.sample)}</p></div></a>`).join("")}</div>
     ${ring(items)}</div>
-    ${fresh.length ? `<div class="row headrow"><h2>قلم‌های تازه</h2><a href="#fonts">همهٔ قلم‌ها</a></div>${strip(fresh.filter((f) => !pair.includes(f)))}` : ""}
+    ${fresh.length ? `<div class="row headrow"><h2>قلم‌های ارتقایافته</h2><a href="#fonts">همهٔ قلم‌ها</a></div>${strip(fresh.filter((f) => !pair.includes(f)))}` : ""}
     <div class="row headrow"><h2>پنج قلم برتر</h2></div>${strip(top)}
     <div class="row headrow"><h2>اکسپلور قالب‌ها</h2><a href="#explore">همهٔ قالب‌ها</a></div>
     <div class="launchers">${scenes

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>حاجی فونت · میز مقایسه</title>
+<style>
+{{STYLE}}
+*{box-sizing:border-box}
+:root{color-scheme:light;--surface:#fff;--text:#15211f;--mute:#4c5856;--line:#dbdedb;--paper:#f5f6f2;--brand:#165bda}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--surface:#202321;--text:#f7f6f1;--mute:#d0d4cd;--line:#484a48;--paper:#141715;--brand:#95b4ff}}
+body{margin:0 auto;padding:15px clamp(14px,4vw,52px) 80px;max-width:1220px;background:var(--paper);color:var(--text);font:16px/1.9 HooshaV2500,sans-serif}
+h1,h2,h3,strong,b{font-family:HooshaV2700,sans-serif;font-weight:400;margin:0}
+header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding:8px 0 18px;gap:10px}
+a{color:inherit} h1{font:clamp(24px,4vw,42px)/1.5 NabzV2900}
+h2{font-size:20px}
+h3{margin:24px 0 12px}
+header a{display:inline-block;color:var(--surface);background:var(--text);text-decoration:none;font-size:14px;border-radius:30px;padding:8px 16px;text-align:center}
+nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+nav button{border:0;display:flex;justify-content:center;align-items:center;cursor:pointer;border-radius:18px;min-height:90px;line-height:1.7;padding:10px 3px}
+nav button[aria-pressed=true]{outline:2px solid var(--text);outline-offset:2px}
+button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+#hero button{min-height:clamp(95px,14vw,165px);font-size:clamp(25px,5vw,60px)}
+#more{grid-template-columns:repeat(4,minmax(0,1fr))}
+#more button{font-size:clamp(26px,4vw,44px)}
+#more+details{margin:26px 0}
+pre{white-space:pre-wrap;overflow-wrap:anywhere}
+summary{cursor:pointer}
+#work{scroll-margin-top:18px}
+@media(max-width:600px){#more{grid-template-columns:repeat(2,minmax(0,1fr))}header a{font-size:12px;padding:8px 11px}}
+</style>
+<header><h1>حاجی فونت</h1><a href="https://github.com/Haj-amirreza/Haji-Font/raw/refs/heads/feature/haji-readable-ui/docs/orbits/Haji-Orbits.zip">دانلود ۷۲ وزن</a></header>
+<h3>سری تازه</h3><nav id="hero" aria-label="سری تازه"></nav>
+<div id="work"></div>
+<h3>مقایسهٔ نسخهٔ اول و دوم</h3>
+<nav id="more" aria-label="خانواده‌های ارتقایافته"></nav>
+<details><summary>راهنما و مجوزها</summary>
+<p>روی نام قلم بزن، یک متن بنویس و وزن را انتخاب کن. برای تنظیم اندازه، پیچ را با انگشت یا ماوس بکش یا از کلیدهای جهت استفاده کن. پیش‌نمایش آفلاین است. لینک‌های دریافت فایل به گیت‌هاب وصل می‌شوند. برای نصب، فایل TTF داخل بسته را باز کن و برای وب از WOFF2 استفاده کن.</p>
+<pre dir="ltr">{{LICENSE}}</pre></details>
+<script>
+{{CODE}}
+const rows={{DATA}}
+const panel=document.querySelector('#work')
+function downloadLink(_,id,title){
+ const folder=rows.some(f=>!f.optical && f.otherKit===id)?"letterforms":"orbits"
+ return `<a class="takeCut" href="https://github.com/Haj-amirreza/Haji-Font/raw/refs/heads/feature/haji-readable-ui/docs/${folder}/Haji-${id}.zip">${title}</a>`
+}
+function show(f,b,scroll){
+ for(const el of document.querySelectorAll("nav button"))el.setAttribute("aria-pressed",String(el===b))
+ Orbit(panel,f,async(name)=>{await document.fonts.load("24px "+name);return name},downloadLink)
+ panel.querySelector('h2').textContent="مقایسهٔ "+f.name
+ panel.querySelector('p').textContent=f.note+" · "+f.change
+ if(scroll)panel.scrollIntoView({block:"nearest"})
+}
+for(const f of rows){
+ const b=document.createElement("button")
+ b.style.background="#"+f.paper;b.style.color="#"+f.ink
+ b.style.fontFamily=Object.values(f.files).at(f.id==="Ravaq"||f.id==="Bogzar"?1:-1)
+ b.textContent=f.name
+ b.onclick=()=>show(f,b,true)
+ document.querySelector(f.optical?"#hero":"#more").append(b)
+ if(f.id==="Mahoor")show(f,b,false)
+}
+</script>
+</html>

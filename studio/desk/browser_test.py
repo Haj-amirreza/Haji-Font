@@ -179,7 +179,7 @@ def exercise(br, w):
             p.evaluate("""async()=>{let count=0;for(const value of Object.values(library.files)){
      const face=new FontFace("temp",Uint8Array.from(atob(value),c=>c.charCodeAt(0)));await face.load();count++
     }return count}""")
-            == 336
+            == 408
         )
     print(w, "OK", flush=True)
     p.close()

@@ -1,0 +1,243 @@
+.machine {
+  margin: 18px 0;
+  padding: clamp(14px, 3vw, 28px);
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 26px;
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+.machine .cutHeader,
+.toolsCuts,
+.dialLine,
+.keysCuts {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.machine h2,
+.machine p {
+  margin: 0;
+}
+.machine p {
+  font-size: 14px;
+  line-height: 1.85;
+  color: var(--mute);
+}
+.machine .cutHeader {
+  position: static;
+  padding: 0;
+  min-height: 0;
+  box-shadow: none;
+  background: none;
+  border: none;
+  width: 100%;
+  border-radius: 0;
+  backdrop-filter: none;
+}
+.machine .typeCuts {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--paper);
+  color: inherit;
+  font: inherit;
+  padding: 10px 14px;
+}
+.machine button,
+.machine a {
+  cursor: pointer;
+  font: inherit;
+}
+.machine .resetCuts,
+.machine .takeCut {
+  background: none;
+  box-shadow: none;
+  border: 0;
+  padding: 0 3px;
+  color: var(--mute);
+  font-size: 13px;
+  min-height: 42px;
+}
+.machine .takeCut {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.machine .keysCuts {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  box-shadow: inset 0 2px 4px #15162512;
+  gap: 5px;
+  border-radius: 18px;
+  padding: 5px 5px 8px;
+  flex-wrap: nowrap;
+}
+.machine .keysCuts button {
+  background: linear-gradient(#ffffff19, #88888809), var(--surface);
+  color: var(--text);
+  min-height: 42px;
+  min-width: 41px;
+  flex: 1;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 0 5px;
+  box-shadow:
+    0 3px 0 var(--line),
+    0 4px 5px #15162514;
+  transition:
+    transform 0.15s,
+    box-shadow 0.15s;
+}
+.machine .keysCuts button[aria-pressed="true"],
+.machine .keysCuts button:active {
+  transform: translateY(3px);
+  box-shadow: inset 0 2px 4px #0002;
+  background: var(--text);
+  color: var(--surface);
+  border-color: transparent;
+}
+.machine .dialLine {
+  gap: 6px;
+  flex-wrap: nowrap;
+  white-space: nowrap;
+  color: var(--mute);
+  font-size: 14px;
+}
+.machine .knob {
+  flex: none;
+  height: 62px;
+  width: 62px;
+  position: relative;
+  border-radius: 50%;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  background: repeating-conic-gradient(from 0deg, #909397 0deg 1.6deg, transparent 1.6deg 12deg);
+}
+.machine .knob i {
+  display: block;
+  position: absolute;
+  inset: 6px;
+  background: radial-gradient(circle at 35% 25%, #fff, #f5f5f4 57%, #ddd 100%);
+  box-shadow:
+    inset 0 1px 0 #fff,
+    0 2px 0 #b6b7b7,
+    0 5px 8px #14172530;
+  border-radius: 50%;
+  border: 1px solid #d6d6d4;
+}
+.machine .knob i:before {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  border-radius: 50%;
+  transform: rotate(var(--spin));
+  background: linear-gradient(#272927, #272927) center top / 3px 11px no-repeat;
+  transition: transform 0.12s ease-out;
+}
+.machine .knob.engaged {
+  cursor: grabbing;
+}
+.machine .knob.engaged i:before {
+  transition: none;
+}
+.machine .knob:focus-visible,
+.machine button:focus-visible {
+  outline: 3px solid var(--brand, #3268db);
+  outline-offset: 4px;
+}
+.cutPair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.cutPair section {
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 6px 15px 15px;
+  background: var(--paper);
+  min-width: 0;
+}
+.cutPair section:first-child {
+  background: var(--surface);
+}
+.cutText {
+  font-size: var(--cutSize);
+  font-weight: 400;
+  font-synthesis: none;
+  line-height: 2.1;
+  overflow-wrap: anywhere;
+  text-align: center;
+  padding: 6px 0;
+}
+.spot .spotCopy h1 {
+  font-size: clamp(30px, 29cqw, 94px);
+}
+.spot .spotCopy p {
+  font-size: clamp(11px, 8cqw, 24px);
+}
+@media (max-width: 670px) {
+  .cutPair {
+    grid-template-columns: 1fr;
+  }
+  .machine .keysCuts {
+    flex: 1;
+  }
+  .machine .dialLine {
+    flex: 1;
+    justify-content: flex-end;
+  }
+  .spot {
+    min-height: 142px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .machine *,
+  .machine .knob i:before {
+    transition: none !important;
+  }
+}
+.quiet .machine *,
+.quiet .machine .knob i:before {
+  transition: none !important;
+}
+.machine .drawing summary {
+  cursor: pointer;
+  padding: 9px 0;
+  min-height: 44px;
+}
+.machine .plan {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px;
+  padding: 14px;
+  line-height: 2;
+  font-size: 14px;
+}
+.machine .plan svg {
+  display: block;
+  width: min(185px, 100%);
+  height: auto;
+}
+
+@media (max-width: 460px) {
+  .machine .dialLine {
+    font-size: 12px;
+  }
+  .machine .keysCuts {
+    gap: 3px;
+  }
+}
+.machine .blueprint summary {cursor:pointer;padding:10px 0}
+.machine .blueprint label,.machine .plateLink{display:inline-flex;align-items:center;gap:8px;font-size:15px;cursor:pointer;min-height:44px}
+.machine .guides {appearance:auto;accent-color:var(--brand);width:19px;height:19px;min-height:0;margin:0}
+.machine .plate svg {display:block;width:100%;height:auto;border-radius:12px;margin:10px 0}

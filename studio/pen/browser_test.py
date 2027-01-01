@@ -63,8 +63,8 @@ def test(br):
     p.wait_for_selector(".spot")
     assert p.locator("#dock a").count() == 4
     capture("home")
-    assert p.locator(".spot a").count() == 2
-    assert p.locator(".featured").first.locator("article").count() == 10
+    assert p.locator(".spot a").count() == 3
+    assert p.locator(".featured").first.locator("article").count() == 12
     assert not p.locator('use[href="#i-arrow-up-left"],.featured small').count()
     p.locator(".featured .icon").first.tap()
     assert p.locator(".spot").is_visible()
@@ -73,25 +73,53 @@ def test(br):
     p.wait_for_selector("#spec")
     assert "راهنمای ایران" in p.locator(".signGuide").inner_text()
     p.locator(".signGuide summary").tap()
-    assert "HajiIranBlock-Black.woff2" in p.locator(".signGuide pre").inner_text()
-    assert p.evaluate("""() => library.items.length===77 && library.items.every(f=>{
+    assert "HajiIranBlockV2-Black.woff2" in p.locator(".signGuide pre").inner_text()
+    assert p.evaluate("""() => library.items.length===80 && library.items.every(f=>{
       const el=document.createElement('div')
       el.innerHTML=FontGuide(f)
       const css=el.querySelector('pre').textContent
       return el.querySelector('h2').textContent.includes(f.name) &&
         Object.entries(f.files).some(([w,path])=>css.includes(path) && css.includes('font-weight: '+w+';'))
     })""")
-    check("77 font guides")
+    check("80 font guides")
+    assert p.locator(".cutText").count() == 2
+    p.fill(".typeCuts", "رویای من")
+    assert p.locator(".cutText").all_text_contents() == ["رویای من"] * 2
+    p.locator("[data-cut='600']").tap()
+    p.wait_for_function(
+        """()=>[...document.querySelectorAll('.cutText')].every(n=>n.style.fontFamily)"""
+    )
+    assert (
+        len(
+            set(
+                p.locator(".cutText").evaluate_all(
+                    "els=>els.map(n=>n.style.fontFamily)"
+                )
+            )
+        )
+        == 2
+    )
+    p.locator(".knob").press("End")
+    assert p.locator(".knob").get_attribute("aria-valuenow") == "96"
+    p.locator(".knob").press("ArrowLeft")
+    assert p.locator(".knob").get_attribute("aria-valuenow") == "95"
+    p.locator(".resetCuts").tap()
+    with p.expect_download() as older:
+        p.locator("[data-id=IranBlock].takeCut").tap()
+    assert (
+        older.value.path().read_bytes()
+        == Path("docs/letterforms/Haji-IranBlock.zip").read_bytes()
+    )
     p.fill("#spec", "pelas")
     p.locator("#spell [data-word=please]").tap()
     assert p.locator("#samples .sample").first.text_content() == "please"
     p.locator("#spell button").tap()
     assert p.input_value("#spec") == "pelas"
     with p.expect_download() as kit:
-        p.locator("[data-act=install]").tap()
+        p.locator("[data-id=IranBlockV2]").first.tap()
     assert (
         kit.value.path().read_bytes()
-        == Path("docs/letterforms/Haji-IranBlock.zip").read_bytes()
+        == Path("docs/orbits/Haji-IranBlockV2.zip").read_bytes()
     )
     p.locator('a[href="#studio/maker/IranBlock"]').tap()
     p.wait_for_selector("iframe")
@@ -99,6 +127,17 @@ def test(br):
         state="attached"
     )
     assert p.frame_locator("iframe").locator("#face").input_value() == "DeskIranBlock"
+    go("font/Mahoor", ".machine")
+    p.locator(".drawing summary").tap()
+    assert p.locator(".plan circle").count() == 3
+    p.locator("[data-cut='700']").tap()
+    assert "۷۰۰" in p.locator(".plan").inner_text()
+    with p.expect_download() as small:
+        p.locator("[data-id=MahoorSmall]").tap()
+    assert (
+        small.value.path().read_bytes()
+        == Path("docs/orbits/Haji-MahoorSmall.zip").read_bytes()
+    )
     go("studio/maze", "#mazeBoard")
     initial = p.locator("#mazeBoard").screenshot()
     p.keyboard.press("ArrowRight")
