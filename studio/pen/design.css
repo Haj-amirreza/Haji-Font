@@ -1132,3 +1132,8 @@ body[data-page="studio"] .launch svg {
   text-decoration: underline;
   text-underline-offset: 4px;
 }
+
+#mdView bdi {
+  display: block;
+  min-height: 2em;
+}

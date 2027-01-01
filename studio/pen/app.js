@@ -77,7 +77,17 @@ h1 {
     <details open><summary>راهنمای نصب و محدودیت‌ها</summary><p>پس از باز کردن ZIP، فایل TTF را نصب و قلم Haji Markup را انتخاب کن. جایگزینی‌های زمینه‌ای را فعال کن. متن اصلی با نشانه‌ها کپی می‌شود. اگر نشانه‌ها روی صفحه ماندند، برنامه ممکن است calt را پشتیبانی نکند یا متن را به چند بخش بشکند.</p><p>هر قطعه حداکثر ۲۴ گلیف در یک مسیر شکل‌دهی دارد. قالب‌های تودرتو، ترکیب جهت‌ها، پیوندها و عنوان‌های Markdown در این نسخه پشتیبانی نمی‌شوند.</p></details></section>`
     const renderMD = () => {
       const view = $("mdView")
-      view.textContent = $("rawMD").value
+      // A new paragraph gives leading punctuation the script of its own line.
+      // Delimiters remain literal, for the font to substitute during shaping.
+      const lines = $("rawMD").value.split("\n")
+      view.replaceChildren(
+        ...lines.map((line, i) => {
+          const run = document.createElement("bdi")
+          run.dir = "auto"
+          run.textContent = line + (i < lines.length - 1 ? "\n" : "")
+          return run
+        }),
+      )
       view.style.fontFeatureSettings = '"calt" ' + Number($("caltMD").checked)
     }
     $("rawMD").oninput = $("caltMD").onchange = renderMD

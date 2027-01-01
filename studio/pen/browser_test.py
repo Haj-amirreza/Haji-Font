@@ -199,6 +199,15 @@ def test(br):
         check("embedded " + route)
     go("studio/help", "#guideIndex")
     go("studio/markup", "#mdView")
+    assert p.locator("#mdView").text_content() == p.input_value("#rawMD")
+    assert p.locator("#mdView bdi").evaluate_all(
+        "lines=>lines.map(e=>getComputedStyle(e).direction)"
+    ) == ["rtl", "rtl", "rtl", "ltr"]
+    p.evaluate("document.fonts.ready")
+    english = p.locator("#mdView bdi").last.screenshot()
+    p.locator("#caltMD").uncheck()
+    assert english != p.locator("#mdView bdi").last.screenshot()
+    p.locator("#caltMD").check()
     p.fill("#rawMD", "**سلام**")
     p.evaluate("document.fonts.ready")
     assert p.evaluate("document.fonts.check('30px Markup')")
